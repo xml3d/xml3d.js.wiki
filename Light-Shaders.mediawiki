@@ -13,7 +13,7 @@ A simple point light with attenuation.
 |-
 | intensity || &lt;float3&gt; || 1 1 1 || The ''RGB'' intensity of the point light.
 |-
-| attenuation || &lt;float3&gt; || 0 0 1 || The attenuation of the point light given as its [constant, linear, quadratic] components.
+| attenuation || &lt;float3&gt; || 0 0 1 || The attenuation of the point light given as its constant, linear, e.g quadratic component.
 |}
 
 The point light derives its position from the position of the referencing light element.
