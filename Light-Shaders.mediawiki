@@ -1,0 +1,56 @@
+xml3d.js has two predefined light shaders:
+
+=== Point Light ===
+A simple point light with attenuation.
+;'''URN'''
+: urn:xml3d:lightshader:point
+
+;'''Supported parameters (&lt;lightshader&gt; element)'''
+:
+{| class="wikitable"
+|-
+! Name !! Type !! Default !! Description
+|-
+| intensity || <float3> || 1 1 1 || The ''RGB'' intensity of the point light.
+|-
+| attenuation || <float3> || 0 0 1 || The attenuation of the point light given as its [constant, linear, quadratic] components.
+|}
+;'''Supported attributes (&lt;light&gt; element)'''
+:
+{| class="wikitable"
+|-
+! Name !! Type !! Default !! Description
+|-
+| position || &lt;float3 || "0 0 0" || The position of the point light.
+|-
+| visible || &lt;bool&gt; || true || A light with visible set to "false" will not contribute to the scene.
+|}
+
+=== Directional Light ===
+A simple directional light.
+
+;'''URN'''
+: urn:xml3d:lightshader:directional
+
+;'''Supported parameters (&lt;lightshader&gt; element)'''
+:
+{| class="wikitable"
+|-
+! Name !! Type !! Default !! Description
+|-
+| intensity || &lt;float3&gt; || 1 1 1 || The ''RGB'' intensity of the directional light.
+|}
+;'''Supported attributes (&lt;light&gt; element)'''
+:
+{| class="wikitable"
+|-
+! Name !! Type !! Default !! Description
+|-
+| direction || float3 || "0 0 -1" || The direction vector the light is pointing in.
+|-
+| intensity || float || "1" || A scaling factor for the intensity of the light source.
+|-
+| visible || bool || "true" || A light with visible set to "false" will not contribute to the scene.
+|}
+
+Custom lightshaders are not yet available.
