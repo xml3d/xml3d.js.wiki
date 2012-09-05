@@ -34,6 +34,6 @@ A simple directional light.
 |}
 
 
-The point light derives its direction from the orientation of the referencing light element. The default orientation is along the negative z-axis.
+The directional light derives its direction from the orientation of the referencing light element. The default orientation is along the negative z-axis.
 
 Custom lightshaders are not yet available.
