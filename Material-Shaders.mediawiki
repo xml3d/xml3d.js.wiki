@@ -1,0 +1,92 @@
+xml3d.js has three predefined shaders, which are probably sufficient for most of the use-cases. If not, it's easy to add custom shaders.
+
+=== Matte ===
+Renders an object with a solid color, without taking into account any light sources.
+
+;'''URN'''
+: urn:xml3d:shader:matte
+
+;'''Supported parameters'''
+: 
+{| class="wikitable"
+|-
+! Name !! Type !! Default !! Description
+|-
+| diffuseColor || <float3> || [1, 1, 1] || The object's ''RGB'' diffuse color component.
+|-
+| useVertexColor || <bool> || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
+|}
+
+;'''Supported textures'''
+: None
+
+=== Diffuse ===
+Renders a diffuse shaded object without specular highlights. This shader does not assume an implicit light source in scenes with no lights defined. 
+
+:'''URN'''
+::urn:xml3d:shader:diffuse 
+
+:'''Supported parameters'''
+::{| class="wikitable"
+|-
+! Name !! Type !! Default !! Description
+|-
+| diffuseColor || <float3> || [1, 1, 1] || The object's ''RGB'' diffuse color component.
+|-
+| emissiveColor || <float3> || [0, 0, 0] || The object's ''RGB'' emissive color component.
+|-
+| ambientIntensity || <float> || 0 || The ambient lighting component of the object, to be multiplied with its diffuseColor.
+|-
+| transparency || <float> || 0 || The transparency of the object, with 0 being opaque and 1 being fully transparent.
+|-
+| useVertexColor || <bool> || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
+|}
+
+:'''Supported textures'''
+::{| class="wikitable"
+|-
+! Name !! Behavior
+|-
+| diffuseTexture || ''RGB'' multiplied with diffuseColor, ''A'' multiplied with (1 - transparency)
+|-
+| emissiveTexture || ''RGB'' multiplied with emissiveColor, ''A'' ignored
+|}
+
+=== Phong ===
+Renders a phong shaded object with specular highlights. In scenes without any visible lights defined this shader will effectively render the object with only its emissive color and/or texture.
+
+:'''URN'''
+::urn:xml3d:shader:phong
+
+:'''Supported parameters'''
+::{| class="wikitable"
+|-
+! Name !! Type !! Default
+|-
+| diffuseColor || <float3> || [1, 1, 1] || The object's ''RGB'' diffuse color component.
+|-
+| emissiveColor || <float3> || [0, 0, 0] || The object's ''RGB'' emissive color component.
+|-
+| specularColor || <float3> || [0, 0, 0] || The object's ''RGB'' specular color component.
+|-
+| shininess|| <float> || 0.5 || A scalar for the object's specular exponent, to be multiplied by 128 (eg. a value of 0.5 will give a specular exponent of 64)
+|-
+| ambientIntensity || <float> || 0 || The ambient lighting component of the object, to be multiplied with its diffuseColor.
+|-
+| transparency || <float> || 0 || The transparency of the object, with 0 being opaque and 1 being fully transparent.
+|-
+| useVertexColor || <bool> || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
+|}
+
+:'''Supported textures'''
+::{| class="wikitable"
+|-
+! Name !! Behavior
+|-
+| diffuseTexture || ''RGB'' multiplied with diffuseColor, ''A'' multiplied with (1 - transparency)
+|-
+| emissiveTexture || ''RGB'' multiplied with emissiveColor, ''A'' ignored
+|-
+| specularTexture || ''RGB'' multiplied with specularColor, ''A'' ignored
+|}
+
