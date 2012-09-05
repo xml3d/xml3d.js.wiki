@@ -12,7 +12,7 @@ Renders an object with a solid color, without taking into account any light sour
 |-
 ! Name !! Type !! Default !! Description
 |-
-| diffuseColor || &lt;float3&gt; || [1, 1, 1] || The object's ''RGB'' diffuse color component.
+| diffuseColor || &lt;float3&gt; || 1 1 1 || The object's ''RGB'' diffuse color component.
 |-
 | useVertexColor || &lt;bool&gt; || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
 |}
@@ -32,9 +32,9 @@ Renders a diffuse shaded object without specular highlights. This shader does no
 |-
 ! Name !! Type !! Default !! Description
 |-
-| diffuseColor || &lt;float3&gt; || [1, 1, 1] || The object's ''RGB'' diffuse color component.
+| diffuseColor || &lt;float3&gt; || 1 1 1 || The object's ''RGB'' diffuse color component.
 |-
-| emissiveColor || &lt;float3&gt; || [0, 0, 0] || The object's ''RGB'' emissive color component.
+| emissiveColor || &lt;float3&gt; || 0 0 0 || The object's ''RGB'' emissive color component.
 |-
 | ambientIntensity || &lt;float&gt; || 0 || The ambient lighting component of the object, to be multiplied with its diffuseColor.
 |-
@@ -66,11 +66,11 @@ Renders a phong shaded object with specular highlights. In scenes without any vi
 |-
 ! Name !! Type !! Default
 |-
-| diffuseColor || &lt;float3&gt; || [1, 1, 1] || The object's ''RGB'' diffuse color component.
+| diffuseColor || &lt;float3&gt; || 1 1 1 || The object's ''RGB'' diffuse color component.
 |-
-| emissiveColor || &lt;float3&gt; || [0, 0, 0] || The object's ''RGB'' emissive color component.
+| emissiveColor || &lt;float3&gt; || 0 0 0 || The object's ''RGB'' emissive color component.
 |-
-| specularColor || &lt;float3&gt; || [0, 0, 0] || The object's ''RGB'' specular color component.
+| specularColor || &lt;float3&gt; || 0 0 0 || The object's ''RGB'' specular color component.
 |-
 | shininess|| &lt;float&gt; || 0.5 || A scalar for the object's specular exponent, to be multiplied by 128 (eg. a value of 0.5 will give a specular exponent of 64)
 |-
