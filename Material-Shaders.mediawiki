@@ -97,7 +97,7 @@ Renders a phong shaded object with specular highlights. In scenes without any vi
 
 == Custom shaders ==
 
-Registering a custom shader to the system is easy, here shown for an eyelight shader:
+Registering a custom shader to the system is easy, here shown for a simple eyelight shader:
 
 <pre>
 XML3D.shaders.register("eyelight", {
@@ -164,9 +164,10 @@ XML3D.shaders.register("eyelight", {
         "}"
     ].join("\n"),
 
-    addDirectives: function(directives, lights, params) { },
-
-    uniforms: {
+    addDirectives: function(directives, lights, params) {
+      // Add directives to the shader, depending on lights and parameters
+    },
+    uniforms: { // Used shader parameters with default values
         diffuseColor    : [1.0, 1.0, 1.0],
         emissiveColor   : [0.0, 0.0, 0.0],
         specularColor   : [1.0, 1.0, 1.0],
@@ -176,6 +177,17 @@ XML3D.shaders.register("eyelight", {
         useVertexColor : false
     },
 
-    samplers: { }
+    samplers: { // Add name of samplers the shader needs
+    }
 });
 </pre>
+
+Now one can refer to the new shader via the URN: <tt>urn:xml3d:shader:eyelight</tt>, e.g. like this:
+
+<pre>
+  <shader id="eyelight-blue" script="urn:xml3d:shader:eyelight">
+     <float3 name="diffuseColor">0 0 0.8</float3>
+  </shader>
+</pre>
+
+The predefined shaders work the same way. For a more complex example, see the [https://github.com/xml3d/xml3d.js/blob/develop/src/renderer/shader/phong.js phong shader definition].
