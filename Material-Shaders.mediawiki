@@ -23,11 +23,12 @@ Renders an object with a solid color, without taking into account any light sour
 === Diffuse ===
 Renders a diffuse shaded object without specular highlights. This shader does not assume an implicit light source in scenes with no lights defined. 
 
-:'''URN'''
-::urn:xml3d:shader:diffuse 
+;'''URN'''
+: urn:xml3d:shader:diffuse 
 
-:'''Supported parameters'''
-::{| class="wikitable"
+;'''Supported parameters'''
+: 
+{| class="wikitable"
 |-
 ! Name !! Type !! Default !! Description
 |-
@@ -42,8 +43,9 @@ Renders a diffuse shaded object without specular highlights. This shader does no
 | useVertexColor || <bool> || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
 |}
 
-:'''Supported textures'''
-::{| class="wikitable"
+;'''Supported textures'''
+:
+{| class="wikitable"
 |-
 ! Name !! Behavior
 |-
@@ -55,11 +57,12 @@ Renders a diffuse shaded object without specular highlights. This shader does no
 === Phong ===
 Renders a phong shaded object with specular highlights. In scenes without any visible lights defined this shader will effectively render the object with only its emissive color and/or texture.
 
-:'''URN'''
-::urn:xml3d:shader:phong
+;'''URN'''
+: urn:xml3d:shader:phong
 
-:'''Supported parameters'''
-::{| class="wikitable"
+;'''Supported parameters'''
+:
+{| class="wikitable"
 |-
 ! Name !! Type !! Default
 |-
@@ -78,8 +81,9 @@ Renders a phong shaded object with specular highlights. In scenes without any vi
 | useVertexColor || <bool> || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
 |}
 
-:'''Supported textures'''
-::{| class="wikitable"
+;'''Supported textures'''
+:
+{| class="wikitable"
 |-
 ! Name !! Behavior
 |-
