@@ -5,7 +5,7 @@ A simple point light with attenuation.
 ;'''URN'''
 : urn:xml3d:lightshader:point
 
-;'''Supported parameters (&lt;lightshader&gt; element)'''
+;'''Supported parameters'''
 :
 {| class="wikitable"
 |-
@@ -24,7 +24,7 @@ A simple directional light.
 ;'''URN'''
 : urn:xml3d:lightshader:directional
 
-;'''Supported parameters (&lt;lightshader&gt; element)'''
+;'''Supported parameters'''
 :
 {| class="wikitable"
 |-
