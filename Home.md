@@ -1,20 +1,20 @@
 Welcome to the xml3d.js wiki!
 
-# Installation / How to use
+## Installation / How to use
 
 * [[Getting Started]]
 
-# Documentation
+## Documentation
 
 Find more detailed documentation about xml3d.js
 
 * [[Light Shaders]]
 * [[Material Shaders]]
 
-# Tutorials
+## Tutorials
 
 Here we will add tutorials in the future
 
-# Bugs 
+## Bugs 
 
 * [[Known issues]]
