@@ -2,6 +2,8 @@ Welcome to the xml3d.js wiki!
 
 # Installation / How to use
 
+* [[Getting Started]]
+
 # Documentation
 
 Find more detailed documentation about xml3d.js
