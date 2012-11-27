@@ -65,7 +65,7 @@ Renders a phong shaded object with specular highlights. In scenes without any vi
 :
 {| class="wikitable"
 |-
-! Name !! Type !! Default
+! Name !! Type !! Default !! Description
 |-
 | diffuseColor || &lt;float3&gt; || 1 1 1 || The object's ''RGB'' diffuse color component.
 |-
