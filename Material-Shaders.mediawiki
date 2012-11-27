@@ -73,7 +73,7 @@ Renders a phong shaded object with specular highlights. In scenes without any vi
 |-
 | specularColor || &lt;float3&gt; || 0 0 0 || The object's ''RGB'' specular color component.
 |-
-| shininess|| &lt;float&gt; || 0.5 || A scalar for the object's specular exponent, to be multiplied by 128 (eg. a value of 0.5 will give a specular exponent of 64)
+| shininess || &lt;float&gt; || 0.5 || A scalar for the object's specular exponent, to be multiplied by 128 (eg. a value of 0.5 will give a specular exponent of 64)
 |-
 | ambientIntensity || &lt;float&gt; || 0 || The ambient lighting component of the object, to be multiplied with its diffuseColor.
 |-
