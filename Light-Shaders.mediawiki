@@ -36,4 +36,27 @@ A simple directional light.
 
 The directional light derives its direction from the orientation of the referencing light element. The default orientation is along the negative z-axis.
 
+=== Spot Light ===
+A simple spot light.
+
+;'''URN'''
+: urn:xml3d:lightshader:spot
+
+;'''Supported parameters'''
+:
+{| class="wikitable"
+|-
+! Name !! Type !! Default !! Description
+|-
+| intensity || &lt;float3&gt; || 1 1 1 || The ''RGB'' intensity of the directional light.
+|-
+| attenuation || &lt;float3&gt; || 0 0 1 || The attenuation of the point light given as its constant, linear, e.g quadratic component.
+|-
+| falloffAngle || &lt;float&gt; || Math.PI/4 || Spot angle in radians. Controls the size of the outer cone of a spot light, i.e. the circular area a spot light covers.
+|-
+| softness || &lt;float&gt; || 0 || Softness of the spot light in the range [0;1].
+|}
+The spot light derives its position and orientation from the position and orientation of the referencing light element. The default orientation is along the negative z-axis.
+
+
 Custom lightshaders are not yet available.
