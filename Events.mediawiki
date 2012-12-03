@@ -8,3 +8,5 @@ onload event is triggered when xml3d document is completely loaded,
 i.e. after DOM elements, all images and external resources referenced by the document are loaded.
 When onload event is triggered an inline code of the onload attribute is executed with the DOM Event object
 as the argument.
+
+    <xml3d xmlns="http://www.xml3d.org/2009/xml3d" onload="alert('XML3D Document Loaded')"></xml3d>
