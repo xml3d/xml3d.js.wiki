@@ -2,6 +2,7 @@ xml3d.js supports following HTML events:
 
 === onload ===
 
-Elements: xml3d
+On elements: xml3d
 
-onload event is triggered when xml3d document is completely loaded.
+onload event is triggered when xml3d document is completely loaded, 
+i.e. after DOM elements, all images and external resources referenced by the document are loaded.
