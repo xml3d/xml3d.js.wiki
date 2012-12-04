@@ -8,7 +8,7 @@ Welcome to the xml3d.js wiki!
 ## Documentation
 
 Find more detailed documentation about xml3d.js
-
+* [[External Resources]]
 * [[Light Shaders]]
 * [[Material Shaders]]
 * [[Events]]
