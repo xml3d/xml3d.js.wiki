@@ -186,4 +186,6 @@ File '''resource/morphData.json''':
 ```
 
 === XML3D XML Format ===
+XML3D supports external xml files. 
+The format of external XML files is identical the XML3D code inside the (X)HTML document.
 
