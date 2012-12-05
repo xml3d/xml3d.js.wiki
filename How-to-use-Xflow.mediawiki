@@ -1,7 +1,7 @@
 == Data Compositing ==
 First we will describe how data is declared and connected to the scene graph.
 
-=== Declaring generic data nodes ===
+=== Declaring generic DataContainers ===
 Several elements inside the scene graph, including <code><mesh></code>, <code><shader></code> and <code><lightshader></code> use '''generic data content''', e.g. like this:
 
 ```xml
@@ -13,9 +13,9 @@ Several elements inside the scene graph, including <code><mesh></code>, <code><s
 </mesh>
 ```
 
-Generic data is declared with a list of typed '''Value Elements''', e.g. <code><float></code>, <code><float3></code>, <code><int></code> and so on. Each Value Element is assigned with a name via its ''name'' attribute. 
+Generic data is declared with a list of typed '''ValueElements''', e.g. <code><float></code>, <code><float3></code>, <code><int></code> and so on. Each ValueElement is assigned with a name to define a named '''DataField'''.
 
-In XML3D, it is also possible to declare generic data that is not directly used inside the scene graph. For this, we use the <code><data></code> element:
+In XML3D, it is also possible to declare generic '''DataContainers''' that are not directly linked to any semantic. For this, we use the <code><data></code> element:
 
 ```xml
 <data id="cubeMeshData" >
@@ -35,12 +35,94 @@ In XML3D, it is also possible to declare generic data that is not directly used 
 </group>
 ```
 
-Here, we declared the generic data inside a <code><data></code> element and reused it for two meshes, by referring the <code><data></code> node via its document id ''cubeMeshData'' inside the '''src''' attribute of <code><mesh></code>.
+Here, we declared the generic data inside a <code><data></code> element and reused it for two meshes by referring the <code><data></code> node via its document id inside the '''src''' attribute of <code><mesh></code>.
 
 
-=== Combination of data containers ===
+=== Combination of data===
+It is possible to combine multiple DataContainers and ValueElements by declaring them as children of another <code><data></code> element.
 
+```xml
+<data id="meshBaseData">
+  <int name="index">0 1 2 2 3 0 4 ... </int>
+  <float3 name="position">-1.0 -1.0 -1.0 ... </float3>
+  <float3 name="normal">0.0 0.0 -1.0 0.0 0.0 ... </float3>
+</data>
 
+<data id="meshData1" >
+   <data src="#meshBaseData" />
+   <float3 name="color" >1 0 0 ...</float3>
+</data>
+
+<data id="meshData2" >
+   <data src="#meshBaseData" />
+   <float3 name="color" >0 0 1 ...</float3>
+</data>
+```
+
+Here we combined ''#meshBaseData'' with two different color ValueElements.
+
+It is also possible to combine multiple DataContainers:
+
+```xml
+<data id="meshBaseData">
+  <int name="index">0 1 2 2 3 0 4 ... </int>
+  <float3 name="position">-1.0 -1.0 -1.0 ... </float3>
+  <float3 name="normal">0.0 0.0 -1.0 0.0 0.0 ... </float3>
+</data>
+
+<data id="meshOptionalData">
+   <float3 name="texcoord" >1 0 0 ...</float3>
+   <float3 name="color" >1 0 0 ...</float3>
+</data>
+
+<data id="meshFullData" >
+   <data src="#meshBaseData" />
+   <data src="#meshOptionalData" />
+</data>
+```
+
+Note: A <code><data></code> node using the ''src'' attribute '''never contains any children'''. This is because those nodes '''ignore all children''' and only reuse the data of the referred node.
+
+When combining DataContainers and ValueElements, it is possible that we get multiple DataFields with the same name. However, '''a DataContainer only contains one DataField per name'''. Multiple DataFields with the same name are reduced to one via the following replacement rules:
+
+# A DataField of a ValueElement '''always replaces''' a DataField of a sibling DataContainer
+# If two child nodes are both DataCotainers or ValueElements, the DataField of the later child replaces the DataField of the former.
+
+A few examples:
+
+```xml
+<data>
+  <float name="A" >2</float><!-- <<<< will be replaced -->
+  <float name="A" >3</float> 
+</data>
+
+<data>
+  <data>
+    <float name="A" >0</float>
+    <float name="B" >1</float><!-- <<<< will be replaced --> 
+  </data>
+  <data>
+    <float name="B" >2</float>
+    <float name="C" >3</float>
+  </data>
+</data>
+
+<data>
+  <data>
+    <float name="A" >0</float><!-- <<<< will be replaced --> 
+    <float name="B" >1</float>
+  </data>
+  <int name="A">42<int>  
+</data>
+
+<data>
+  <int name="A">23<int>  
+  <data>
+    <float name="A" >0</float><!-- <<<< will be replaced --> 
+    <float name="B" >1</float>
+  </data>
+</data>
+```
 
 === Renaming/filtering of values ===
 
