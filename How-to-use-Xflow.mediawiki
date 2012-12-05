@@ -172,6 +172,28 @@ Examples:
 ```
 
 === Declaring data sequences ===
+In certain cases we need arbitrary long sequences of data, e.g. key frame data for mesh animations.
+In that case it is possible to declare multiple values under the same name, using the ''key'' attribute of ValueElements:
+
+```xml
+<data id="keyFrameData">    
+    <float3 name="position" key="0" >-5 0 5 ... </float3>
+    <float3 name="normal" key="0" >0 -1 0 ... </float3>
+
+    <float3 name="position" key="1" >-2.886751 2.113249 2.886751 ... </float3>
+    <float3 name="normal" key="1">-0.554395 -0.620718 0.554395 ... </float3>
+
+    <float3 name="position" key="2">-1.341089 4.649148 1.341089 ... </float3>
+    <float3 name="normal" key="2">-0.696886 0.169412 0.696886 ... </float3>
+
+    <float3 name="position" key="3" >-6.158403 1.408833 6.158403 ... </float3>
+    <float3 name="normal" key="3">-0.141341 -0.979819 0.141341 ... </float3>
+
+    ...
+</data>
+```
+
+The replacement rules of DataFields always apply to sequence entries with the '''same name and key'''. If two DataFields have the same name and type, but different key values, they are always combined into a sequence. If no key is provided, the value 0 is assumed.
 
 == Data Processing ==
 
