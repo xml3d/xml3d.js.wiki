@@ -86,8 +86,9 @@ Compute inverse transformation matrix from basic transformation steps.
 
 === xflow.morph ===
 
+morph a float3 value, by adding a weighted offset value.
 
-morph a float3 value.
+result = value + valueAdd * weight
 
 ''' Signature '''
  result = xflow.morph(value, valueAdd, weight)
@@ -101,9 +102,8 @@ morph a float3 value.
 
 === xflow.lerpSeq ===
 
-
 Linear interpolation of float3 values 
-Output is a linear interpolation of two float3 of the sequence depending on the weight.
+Output is a linear interpolation of two float3 of the sequence depending on the input key.
 
 ''' Signature '''
  result = xflow.lerpSeq(sequence, key)
@@ -116,7 +116,7 @@ Output is a linear interpolation of two float3 of the sequence depending on the 
 
 
 Spherical Linear interpolation (slerp) of rotation values.
-Output is a linear interpolation of two rotations of the sequence depending on the weight.
+Output is a linear interpolation of two rotations of the sequence depending on the input key.
 
 ''' Signature '''
  result = xflow.slerpSeq(sequence, key)
