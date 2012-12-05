@@ -125,8 +125,8 @@ A few examples:
 ```
 
 === Renaming/filtering of values ===
-The DataFields inside a DataContainer can be renamed in filtered with the '''filter''' attribute.
-The filter attribute provides 3 options:
+The DataFields inside a DataContainer can be renamed and filtered with the '''filter''' attribute.
+The filter attribute provides 3 modi:
 
 * remove: provide a list of names of DataFields that should be removed from the DataContainer
 * keep: provide a list of names of DataFields that should stay in the DataContainer. Remove all other DataFields
