@@ -1,11 +1,9 @@
 XFlow is a declarative language for data processing based on XML. It is part of the XML3D specification, but can also be used separately. In XML3D, it is currently only used for '''mesh processing'''. Image Processing, Surface Shading and general data processing on large data sets are other possible applications in the future.
 
-== How to use Xflow ==
-
-=== Data Compositing ===
+== Data Compositing ==
 First we will describe how data is declared and connected to the scene graph.
 
-==== Declaring generic data nodes ====
+=== Declaring generic data nodes ===
 Several elements inside the scene graph, including <code><mesh></code>, <code><shader></code> and <code><lightshader></code> use '''generic data content''', e.g. like this:
 
 ```xml
@@ -42,17 +40,17 @@ In XML3D, it is also possible to declare generic data that is not directly used 
 Here, we declared the generic data inside a <code><data></code> element and reused it for two meshes, by referring the <code><data></code> node via its document id ''cubeMeshData'' inside the '''src''' attribute of <code><mesh></code>.
 
 
-==== Combination of data containers ====
+=== Combination of data containers ===
 
 
 
-==== Renaming/filtering of values ====
+=== Renaming/filtering of values ===
 
-==== Declaring data sequences ====
+=== Declaring data sequences ===
 
-=== Data Processing ===
+== Data Processing ==
 
-=== Prototyping ===
+== Prototyping ==
 
 
 
