@@ -196,5 +196,71 @@ In that case it is possible to declare multiple values under the same name, usin
 The replacement rules of DataFields always apply to sequence entries with the '''same name and key'''. If two DataFields have the same name and type, but different key values, they are always combined into a sequence. If no key is provided, the value 0 is assumed.
 
 == Data Processing ==
+Xflow allows to process data by attaching '''operators''' on DataContainers.
+Several DataContainers can nested and attached with operators to create a complex dataflow.
+
+=== Applying operators on DataContainers ===
+The syntax to apply xflow operators is similar to a JavaScript function call.
+The operator call is declared inside the ''compute'' attribute of the DataContainer:
+
+```xml
+<data compute="position = xflow.add(position, posAdd)">
+    <float3 name="position" > 2 2 2 </float3>
+    <float3 name="posAdd" > 1 -1 1 </float3>
+</data>	
+```
+
+Here, the operator is '''xflow.add''', the input arguments are '''position''' and '''posAdd''', the result is assigned to the name '''position'''. 
+The operator ''xflow.add'' will simply add the two vectors together. The resulting DataContainer has the following values:
+
+* posAdd - the forwarded input, still with the value 1 -1 1
+* position - a newly computed value that replaced the original input position. Value: 3 1 3
+
+DataContainers with operators can be nested to create a dataflow.
+
+Example: A mesh with two blend shapes
+
+```xml
+<data id="meshData" >
+    <float3 name="position" >2 2 2 ...</float3>
+    <float3 name="normal" >1 0 0 ...</float3>
+    
+    <float3 name="blendPos1" >3 3 3 ...</float3>
+    <float3 name="blendNormal1" >0 1 0 ...</float3>
+    
+    <float3 name="blendPos2" >2 3 4 ...</float3>
+    <float3 name="blendNormal2" >0 0 1 ...</float3>
+</data>
+
+<data compute="position = xflow.morph(position, posAdd2, weight2)" >
+    <data compute="position = xflow.morph(position, posAdd1, weight1)">
+        <data compute="normal = xflow.morph(normal, normalAdd2, weight2)">
+            <data compute="normal = xflow.morph(normal, normalAdd1, weight1)">
+            
+                <float name="weight1" >0.5</float>
+                <float name="weight2" >0.2</float>
+                
+                <data src="#meshData" filter="keep(position, normal)" />
+            
+                <data compute="posAdd1 = xflow.sub(blendPos1, position)" >
+                    <data src="#meshData" filter="keep(position, blendPos1)" />
+                </data>
+                <data compute="posAdd2 = xflow.sub(blendPos2, position)" >
+                    <data src="#meshData" filter="keep(position, blendPos2)" />
+                </data>
+                <data compute="normalAdd1 = xflow.sub(blendNormal1, normal)" >
+                    <data src="#meshData" filter="keep(normal, blendNormal1)" />
+                </data>
+                <data compute="normalAdd2 = xflow.sub(blendNormal2, normal)" >
+                    <data src="#meshData" filter="keep(normal, blendNormal2)" />
+                </data>
+                
+            </data>
+        </data>             
+    </data>						
+</data>
+```
+
+=== Adding custom operators ===
 
 == Prototyping ==
