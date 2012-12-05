@@ -125,6 +125,51 @@ A few examples:
 ```
 
 === Renaming/filtering of values ===
+The DataFields inside a DataContainer can be renamed in filtered with the '''filter''' attribute.
+The filter attribute provides 3 options:
+
+* remove: provide a list of names of DataFields that should be removed from the DataContainer
+* keep: provide a list of names of DataFields that should stay in the DataContainer. Remove all other DataFields
+* rename: rename DataFields as specified. The syntax for the name mapping is similar to the JavaScript object notation: <br><nowiki>{ [destination name 1] : [source name 1], [destination name 2] : [source name 2], ...}</nowiki>
+
+Note: it's also possible to provide a name mapping for ''keep'' and ''remove'', though it won't make any difference in case of remove.
+
+Examples:
+
+```xml
+<data filter="keep(A,D)">
+    <float name="A" >0</float> 
+    <float name="B" >1</float><!-- <<< will be removed -->
+    <float name="C" >1</float><!-- <<< will be removed -->
+    <float name="D" >1</float>
+</data>
+
+<data filter="remove(D)">
+    <float name="A" >0</float> 
+    <float name="B" >1</float>
+    <float name="C" >1</float>
+    <float name="D" >1</float><!-- <<< will be removed -->
+</data>
+
+<data filter="rename( {A2 : A, B2 : B} )">
+    <float name="A" >0</float><!-- <<< will be renamed into A2 --> 
+    <float name="B" >1</float><!-- <<< will be renamed into B2 --> 
+    <float name="C" >1</float>
+    <float name="D" >1</float>
+</data>
+
+
+<data filter="keep( {A2 : A, B2 : B} )">
+    <float name="A" >0</float><!-- <<< will be renamed into A2 --> 
+    <float name="B" >1</float><!-- <<< will be renamed into B2 --> 
+    <float name="C" >1</float><!-- <<< will be removed -->
+    <float name="D" >1</float><!-- <<< will be removed -->
+</data>
+
+<data filter="rename( {A1 : A, A2 : A, A3: A} )">
+    <float name="A" >0</float><!-- <<< will be provided under the names A1, A2 and A3 --> 
+</data>
+```
 
 === Declaring data sequences ===
 
