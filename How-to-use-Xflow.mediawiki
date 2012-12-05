@@ -263,4 +263,6 @@ Example: A mesh with two blend shapes
 
 === Adding custom operators ===
 
+TODO: Write this section.
+
 == Prototyping ==
