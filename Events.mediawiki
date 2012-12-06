@@ -10,3 +10,17 @@ When onload event is triggered an inline code of the onload attribute is execute
 as the argument.
 
     <xml3d xmlns="http://www.xml3d.org/2009/xml3d" onload="alert('XML3D Document Loaded')"></xml3d>
+
+=== canplaythrough ===
+
+On elements: video
+
+See https://developer.mozilla.org/en-US/docs/DOM/Media_events for details.
+Note: this event can only be added via addEventListener, oncanplaythrough attribute does not work.
+
+=== ended ===
+
+On elements: video
+
+See https://developer.mozilla.org/en-US/docs/DOM/Media_events for details.
+Note: this event can only be added via addEventListener, onended attribute does not work.
