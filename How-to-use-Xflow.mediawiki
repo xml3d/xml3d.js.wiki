@@ -266,3 +266,132 @@ Example: A mesh with two blend shapes
 TODO: Write this section.
 
 == Prototyping ==
+
+We often want to declare a dataflow and reuse it for different data entries, just like we write functions to reuse code for different inputs. Xflow provides this feature with '''prototypes'''.
+Prototypes can be declared partely or entirely with empty input fields that can be filled on instantiation.
+
+Here a prototype declaration of the previous blend shape dataflow:
+
+```xml
+<proto id="doubleBlendShape" >
+    <data compute="position = xflow.morph(position, posAdd2, weight2)" >
+        <data compute="position = xflow.morph(position, posAdd1, weight1)">
+            <data compute="normal = xflow.morph(normal, normalAdd2, weight2)">
+                <data compute="normal = xflow.morph(normal, normalAdd1, weight1)">
+                
+                    <float param="true" name="weight1" ></float>
+                    <float param="true" name="weight2" ></float>
+                    
+                    <float3 param="true" name="position"></float3>
+                    <float3 param="true" name="normal"></float3>
+                
+                    <data compute="posAdd1 = xflow.sub(blendPos1, position)" >
+                        <float3 param="true" name="position"></float3>
+                        <float3 param="true" name="blendPos1"></float3>
+                    </data>
+                    <data compute="posAdd2 = xflow.sub(blendPos2, position)" >
+                        <float3 param="true" name="position"></float3>
+                        <float3 param="true" name="blendPos2"></float3>
+                    </data>
+                    <data compute="normalAdd1 = xflow.sub(blendNormal1, normal)" >
+                        <float3 param="true" name="normal"></float3>
+                        <float3 param="true" name="blendNormal1"></float3>
+                    </data>
+                    <data compute="normalAdd2 = xflow.sub(blendNormal2, normal)" >
+                        <float3 param="true" name="normal"></float3>
+                        <float3 param="true" name="blendNormal2"></float3>
+                    </data>
+                    
+                </data>
+            </data>             
+        </data>						
+    </data>
+</proto>
+```
+The <code><proto></code> element defines the prototype. Each source element with the ''param'' attribute is used as input parameter for the prototype, which are identified via the name. Note that we can refer input parameters with the same name multiple times in the dataflow. All these input parameters will receive the same value on instantiation, no data is copied. 
+
+Here is how the prototype gets instantiated:
+
+```xml
+<data proto="#doubleBlendShape" >
+    <float name="weight1" >0</float>
+    <float name="weight2" >1.0</float>
+    
+    <float3 name="position">...</float3>
+    <float3 name="normal">...</float3>
+    <float3 name="blendPos1">...</float3>
+    <float3 name="blendPos2">...</float3>
+    <float3 name="blendNormal1" >...</float3>
+    <float3 name="blendNormal2" >...</float3>
+</data>
+```
+
+This DataContainer refers the prototype via document id and includes all values that are required as input parameters. Since this a generic DataContainer, we can use all technique of Xflow to combine and process the prototype input data. For instance, we can separate the mesh data (position, normal, blendPose1, ... etc.) from the configuration of the pose (weight1, weight2) and even reuse the former for several instances: 
+
+```xml
+<data id="blendData" >
+    <int name="index" >...</int>
+    <float3 name="position">...</float3>
+    <float3 name="normal">...</float3>
+    <float3 name="blendPos1">...</float3>
+    <float3 name="blendPos2">...</float3>
+    <float3 name="blendNormal1" >...</float3>
+    <float3 name="blendNormal2" >...</float3>
+</data> 
+
+<group style="transform: translate(5px, 0, 0)" >
+    <mesh type="triangles" proto="#doubleBlendShape" >
+        <float name="weight1" >0</float>
+        <float name="weight2" >0.4</float>
+        <data src="blendData" />
+    </mesh>
+</group>
+
+<group style="transform: translate(-5px, 0, 0)" >
+    <mesh type="triangles" proto="#doubleBlendShape" >
+        <float name="weight1" >0.8</float>
+        <float name="weight2" >0.2</float>
+        <data src="blendData" />
+    </mesh>
+</group>
+```
+In this example we directly use <code><mesh></code> elements to refer the prototype. The blend data now also includes an index source elementto correctly display the mesh. The index is ignored by the prototype but still part of the result, because the output of the prototype is combined with the original output of the <code><data></code>/<code><mesh></code> element, just as with operators.
+
+It is also possible to use the prototype twice to blend 4 different shapes into the mesh:
+
+```xml
+
+<data id="baseData" >
+    <int name="index" >...</int>
+    <float3 name="position">...</float3>
+    <float3 name="normal">...</float3>
+</data> 
+<data id="blendSet1" >
+    <float3 name="blendPos1">...</float3>
+    <float3 name="blendPos2">...</float3>
+    <float3 name="blendNormal1" >...</float3>
+    <float3 name="blendNormal2" >...</float3>
+</data>
+<data id="blendSet2" >
+    <float3 name="blendPos1">...</float3>
+    <float3 name="blendPos2">...</float3>
+    <float3 name="blendNormal1" >...</float3>
+    <float3 name="blendNormal2" >...</float3>
+</data>
+
+<mesh type="triangles" proto="#doubleBlendShape" >
+    <float name="weight1" >0</float>
+    <float name="weight2" >0.4</float>
+    <data src="blendSet2" />
+
+    <data filter="keep(index, position, normal)" 
+         proto="#doubleBlendShape" >
+        <float name="weight1" >0.2</float>
+        <float name="weight2" >0.5</float>
+        <data src="blendSet1" />
+        <data src="baseData" />
+    </data>
+</mesh>
+```
+
+
