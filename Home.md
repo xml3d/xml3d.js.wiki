@@ -21,6 +21,7 @@ Here we will add tutorials in the future
 
 ## How-Tos
 * [[How to add a frame counter to XML3D?]]
+* [[Format XML3D nicely?]]
 
 ## Bugs 
 
