@@ -19,6 +19,9 @@ Find more detailed documentation about xml3d.js
 
 Here we will add tutorials in the future
 
+## How-Tos
+* [[How to add a frame counter to XML3D?]]
+
 ## Bugs 
 
 * [[Known issues]]
