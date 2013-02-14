@@ -2,6 +2,7 @@ XFlow is a declarative language for data processing based on XML. It is part of 
 
 * [[How to use Xflow]]
 * [[Xflow Operator List]]
+* [[Xflow Image Processing Operator List]]
 
 
 
