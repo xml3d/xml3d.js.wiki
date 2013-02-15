@@ -1,0 +1,9 @@
+== Basic Pixel-Wise Operations ==
+
+=== xflow.grayscale ===
+
+Returns the grayscale image of the input color image.
+
+''' Signature '''
+
+ output = xflow.grayscale(input)
