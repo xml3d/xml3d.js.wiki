@@ -355,7 +355,7 @@ image, respectively.
  @param     texture     input       grayscale input image
  @return    texture     output      DFT of the input image (1st ch.: amplitude, 2nd ch.: phase, Float32)
 
-== xflow.applyDFTInv ==
+=== xflow.applyDFTInv ===
 
 Calculates Inverse Discrete Fourier Transform (DFTInv) of an input texture in the frequency domain.
 The input texture must have the same format as the output of xflow.applyDFT.
@@ -366,7 +366,7 @@ The input texture must have the same format as the output of xflow.applyDFT.
  @param     texture     input       DFT texture (1st ch.: amplitude, 2nd ch.: phase, Float32)
  @return    texture     output      output grayscale image in the spatial domain
 
-== xflow.applyFFT ==
+=== xflow.applyFFT ===
 
 Calculates Fast Fourier Transform (FFT) of an grayscale input image. Output is a Float32 texture which
 its first and second channels are the amplitude and the phase components of the transformed input
@@ -382,7 +382,7 @@ Therefore, the width and height of the input image must be powers of 2.
  @return    texture     output      FFT of the input image (1st ch.: amplitude, 2nd ch.: phase, Float32)
 
 
-== xflow.applyFFTInv ==
+=== xflow.applyFFTInv ===
 
 Calculates Inverse Fast Fourier Transform (FFTInv) of an input texture in the frequency domain.
 The input texture must have the same format as the output of xflow.applyFFT.
@@ -393,7 +393,7 @@ The input texture must have the same format as the output of xflow.applyFFT.
  @param     texture     input       FFT texture (1st ch.: amplitude, 2nd ch.: phase)
  @return    texture     output      output grayscale image in the spatial domain
 
-== xflow.createSpectrumImage ==
+=== xflow.createSpectrumImage ===
 
 Creates grayscale spectrum of a DFT / FFT texture in log10 scale.
 
@@ -403,7 +403,7 @@ Creates grayscale spectrum of a DFT / FFT texture in log10 scale.
  @param     texture     input       DFT / FFT texture (1st ch.: amplitude, 2nd ch.: phase, Float32)
  @return    texture     output      log-scaled spectrum of the transformation
 
-== xflow.applyGaussianLPF ==
+=== xflow.applyGaussianLPF ===
 
 Applies the frequency domain Gaussian low pass filter (LPF) of a given sigma on the input image.
 Generated filter has the same size as input image.
@@ -415,7 +415,7 @@ Generated filter has the same size as input image.
  @param     float       sigma       sigma of the Gaussian function (positive)
  @return    texture     output      output DFT / FFT texture multiplied by the Gaussian LPF
 
-== xflow.applyGaussianHPF ==
+=== xflow.applyGaussianHPF ===
 
 Applies the frequency domain Gaussian high pass filter (HPF) of a given sigma on the input image.
 Generated filter has the same size as the input image.
