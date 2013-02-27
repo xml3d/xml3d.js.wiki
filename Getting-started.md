@@ -46,7 +46,7 @@ You can write XML3D for _3D content_:
 1. The ```<xml3d>``` element is displayed as an inline-block element like ```<canvas>``` and can be styled exactly the same way.
 
 
-Beyond that it's all about understanding the set of XML3D elements. Good news: there are only few of them. Currently _less then 25_.
+Beyond that it's all about understanding the set of XML3D elements. Good news: there are only few of them. Currently _less then 20_.
 
 ### How to learn XML3D further
 
