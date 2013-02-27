@@ -30,40 +30,16 @@ Just make sure, that you **include xml3d.js as the very first js library** in yo
 
 ## Write XML3D 
 
-XML3D is an extension to **HTML**. Just as you write HTML for _text and images_ like so:
+XML3D is an extension to **HTML**. It defines a small set of element that need to be written inside your XHTML document in order to display 3D content.
 
-```html
-<p>
-   This is some generic paragraph <span>with a twist</span>
-   <img src="yayColors.png" alt="and an image" />
-</p>
-```
+To work with XML3D, you need to understand the set of __XML3D elements__. 
+Good news: there are only few of them. Currently _less then 20_.
 
-You can write XML3D for _3D content_:
-
-```xml
-<p>Following this paragraphs we will break the second dimension!</p>
-<xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
-   <mesh src="yayVertices.xml" />
-</xml3d>
-<p>... did you see it?</p>
-```
-
-### The very basics of XML3D
-
-1. All XML3D elements inside of XHTML use the _http://www.xml3d.org/2009/xml3d_ namespace
-1. All 3D content is declared inside an ```<xml3d>``` element, which defines the canvas through which the 3D scene is displayed.
-1. The ```<xml3d>``` element is displayed as an inline-block element like ```<canvas>``` and can be styled exactly the same way.
-
-
-Beyond that it's all about understanding the set of XML3D elements. Good news: there are only few of them. Currently _less then 20_.
-
-### How to learn XML3D further
+### Here some options on how to learn XML3D:
 
 * [[Tutorial: XML3D - the basics]]
 * Browse our [XML3D examples](http://xml3d.github.com/xml3d-examples/) and look at the source code
 * Read the [specification](http://www.xml3d.org/xml3d/specification/current/)
-
 
 
 ## Using Camera Controller
