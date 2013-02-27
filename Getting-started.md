@@ -37,7 +37,7 @@ Good news: there are only few of them. Currently _less then 20_.
 
 ### Here some options on how to learn XML3D:
 
-* Tutorial: [[The Basics of XML3D]
+* Tutorial: [[The Basics of XML3D]]
 * Browse our [XML3D examples](http://xml3d.github.com/xml3d-examples/) and look at the source code
 * Read the [specification](http://www.xml3d.org/xml3d/specification/current/)
 
