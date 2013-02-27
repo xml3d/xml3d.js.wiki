@@ -19,7 +19,7 @@ You can write XML3D for _3D content_:
 <p>... did you see it?</p>
 ```
 
-### The very basics of XML3D
+### About XML3D inside of XHTML:
 
 1. All XML3D elements inside of XHTML use the _http://www.xml3d.org/2009/xml3d_ namespace
 1. All 3D content is declared inside an ```<xml3d>``` element, which defines the canvas through which the 3D scene is displayed.
