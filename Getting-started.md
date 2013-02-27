@@ -6,8 +6,6 @@ However, in practice we only test support for the following browsers:
 * Chrome
 * Firefox
 
-Interested in adding support for other browsers? Just contact us!
-
 ## Enable XML3D
 
 To make XML3D work, all you need to do is **include the xml3d.js library in your XHTML document**.
