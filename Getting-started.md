@@ -12,7 +12,7 @@ Interested in adding support for other browsers? Just contact us!
 
 To make XML3D work, all you need to do is **include the xml3d.js library in your XHTML document**.
 
-Just make sure, that you include xml3d.js **as the very first js library** in your document, like so:
+Just make sure, that you **include xml3d.js as the very first js library** in your document, like so:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
