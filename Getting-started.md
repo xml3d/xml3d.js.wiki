@@ -1,6 +1,7 @@
 ## Requirements
 
 XML3D with xml3d.js potentially runs on __any browser with WebGL support__.
+
 However, in practice we only test support for the following browsers:
 
 * Chrome
