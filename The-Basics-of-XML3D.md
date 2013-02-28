@@ -82,13 +82,13 @@ Including the mesh is now fairly simple:
 </xml3d>
 ```
 
-An this is what we get:
+An this is what we get...
 
-INSERT PICTURE
+![step1](http://xml3d.org/xml3d/tutorial/images/step1.png)
 
-So where's the teapot? there is just a red square on the top!
+...what exactly? Where's the teapot? There is just a red square on the top!
 
-Here is, where 3D get's a bit complicated: You teapot __is__ there, it's just that it's scale and position relative to your __viewpoint__ is rather badly chosen. 
+Here is, where 3D gets a bit complicated: You teapot __is__ there, it's just that it's scale and position relative to your __viewpoint__ is rather badly chosen. 
 
 __Why is that?__
 
@@ -110,7 +110,7 @@ Since our viewpoint looks into the direction (0,0,-1), we move along the z coord
 
 Now we get this:
 
-INSERT PICTURE
+![step2](http://xml3d.org/xml3d/tutorial/images/step2.png)
 
 Now we start to recognize our teapot, but it's still a bit high up, not quite inside the center.
 We could now simplt move the viewpoint up a bit again. However, thanks to relativity, there is a second option: Let's move the mesh instead.
@@ -130,7 +130,7 @@ To declare the transformation, we simply use  __CSS 3D Transformations__ :
 
 The declared transformation moves the teapot downwards, placing it nicely centered in the viewport:
 
-INSERT IMAGE
+![step3](http://xml3d.org/xml3d/tutorial/images/step3.png)
 
 ## Shading the teapot
 
@@ -179,7 +179,7 @@ Note the __#__ sign before _orange_: This is the syntax to refer an  __element o
 
 We finally got our newly shaded, orange teapot:
 
-INSERT IMAGE
+![step4](http://xml3d.org/xml3d/tutorial/images/step4.png)
 
 But wait... that's just a different silhouette! 
 We wanted to get some decent shading with a 3D feel to it.
@@ -201,7 +201,7 @@ For that we need a different kind of shader: a _phong shader_.
 
 So now we get...
 
-INSERT IMAGE
+![step5](http://xml3d.org/xml3d/tutorial/images/step5.png)
 
 ...another silhouette! (Please bear with us)
 
@@ -218,7 +218,7 @@ We can, in fact, configure our phong shader to have some _ambientIntensity_, tha
 
 However, this will just result in differently colored silhouette:
 
-INSERT IMAGE
+![step6](http://xml3d.org/xml3d/tutorial/images/step6.png)
 
 So there is no way around, we have to add a light source.
 To add a light source, we need to define two elements: a ```<lightshader>``` and a ```<light>```, which connects to the lightshader. There are different types of ```<lightshaders>```. For now, let's only consider a _directional light source_:
@@ -257,7 +257,7 @@ The final scene looks like this:
 
 And finally we get our nicely shaded teapot:
 
-INSERT IMAGE
+![step7](http://xml3d.org/xml3d/tutorial/images/step7.png)
 
 This almost concludes our tutorial about the basics of XML3D.
 
@@ -306,7 +306,6 @@ Here the final document (don't forget to place the _teapot.json_ in the same fol
 </body>
 </html>
 ```
-
 
 ## Further readings
 
