@@ -5,6 +5,10 @@ Welcome to the xml3d.js wiki!
 * [[Getting Started]]
 * [[Versions]]
 
+## Tutorials
+
+* [[Basics of XML3D]]
+
 ## Documentation
 
 Find more detailed documentation about xml3d.js
