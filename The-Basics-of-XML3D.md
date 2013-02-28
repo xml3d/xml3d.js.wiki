@@ -122,7 +122,7 @@ The declared transformation moves the teapot downwards, placing it nicely center
 
 INSERT IMAGE
 
-## Adding nice shading ```<view>```
+## Shading the teapot
 
 You might have noticed: our teapot is actually just a red silhouette. We can expect more from 3D graphics.
 So let's change the _shading_ of our 3D object. XML3D provides the ```<shader>``` element to define shaders. However, as you will see, we define ```<shader>``` not quite like other XML3D nodes. Here an example shader:
@@ -143,7 +143,7 @@ We don't use any more attributes to further configure our ```<shader>```. Instea
 </shader>
 ```
 
-We added a ValueElement of type _float3_ (reads: 3 floating point numbers) with name _diffuseColor_ and values 1, 0.5, and 0. The ```<shader>``` will evaluate the input provided by it's child ValueElements to shade as requested. 
+We added a ValueElement of type _float3_ (reads: 3 floating point numbers) with name _diffuseColor_ and values 1, 0.5, and 0. The ```<shader>``` will evaluate the input provided by it's child ValueElements to shade as requested. Each float value is used as a color component of an RGB color. 
 
 The ```<shader>``` element is a generic ```DataContainer```, just like several other XML3D elements.
 To understand why we choose this rather elaborate way of configuring your element, hava a look at [[Generic Data in XML3D]].
@@ -163,6 +163,8 @@ We do this using the _shader_ attribute of the ```<group>```:
   </group>
 </xml3d>
 ```
+
+Note the __#__ sign before _orange_: This is the syntax to refer an  __element of the same document__ via document id. Note that XML3D also allows us to refer shaders from external files e.g. ```shader="shader.xml#wood"```.
 
 We finally got our newly shaded, orange teapot:
 
@@ -207,16 +209,61 @@ However, this will just result in differently colored silhouette:
 
 INSERT IMAGE
 
-So there is no way around
+So there is no way around, we have to add a light source.
+To add a light source, we need to define two elements. A ```<lightshader>``` and a ```<light>``` that connectes to the light. There are different types of ```<lightshaders>```. For now, let's only consider a _directional light source_:
 
+```xml
+<lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+  <float3 name="intensity" >1 1 1</float3>
+</lightshader>
+```
 
+The ```<lightshader>``` is similar to ```<shader>``` in that is also accepts a script (here referring to a urn) and is itself a generic DataContainer.
+For directional lightsources, we can specify an intensity value with a ```<float3>``` (each float is the intensity of a channel from an RGB color).
 
+Now we add the ```<light>``` element that will refer our new ```<lightshader>```.
+The final scene looks like this:
 
+```xml
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+  <shader id="orangePhong" script="urn:xml3d:shader:phong">
+    <float3 name="diffuseColor" >1 0.5 0</float3>
+    <float name="ambientIntensity" >0.5</float>
+  </shader>
 
-## Let's make a tree of meshes: ```<group>``` and ```<transform>```
+  <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+    <float3 name="intensity" >1 1 1</float3>
+  </lightshader>
 
-TODO: Write section
+  <light shader="#light1" />
 
-## Enough with those monotone colors: ```<light>``` and ```<shader>```
+  <view position="0 0 100" />
+  <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
+    <mesh src="resource/teapot.json" />
+  </group>
+</xml3d>
+```
 
-TODO: Write section
+And finally we get our nicely shaded teapot:
+
+INSERT IMAGE
+
+This almost concludes our tutorial about the basics of XML3D.
+
+As a last step, how about you add the following script to your document:
+
+```xml
+<script src="http://www.xml3d.org/xml3d/script/tools/camera.js"></script>
+```
+
+This will allow you to rotate and scale the camera around the teapot by clicking and dragging with the left or right mouse button over the visible 3D scene.
+
+Now you can inspect your nicely shaded teapot from all angles!
+
+## Further readings
+
+* [[Meshes in XML3D]]
+* [[Shaders in XML3D]]
+* [[Light Sources in XML3D]]
+* [[Generic Data in XML3D]]
+* [[Mesh Animations in XML3D]]
