@@ -54,9 +54,19 @@ You can write XML3D for _3D content_:
 We have already established, that all our 3D content is placed inside an ```<xml3d>``` element, so let's start with that:
 
 ```xml
-<xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
-  <!-- Incomming 3D! -->
-</xml3d>
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/xml3d.js"></script>
+  <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/tools/camera.js"></script>
+  <title>My very first XML3D teapot</title>
+</head>
+<body>
+    <xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+      <!-- Incoming 3D! -->
+    </xml3d>
+</body>
+</html>
 ```
 
 To add some 3D geometry to our scene, we use the ```<mesh>``` element.
@@ -260,6 +270,43 @@ As a last step, how about you add the following script to your document:
 This will allow you to rotate and scale the camera around the teapot by clicking and dragging with the left or right mouse button over the visible 3D scene.
 
 Now you can inspect your nicely shaded teapot from all angles!
+
+Here the final document (don't forget to place the _teapot.json_ in the same folder):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/xml3d.js"></script>
+  <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/tools/camera.js"></script>
+  <title>My very first XML3D teapot</title>
+</head>
+<body>
+    <xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+      <!-- The surface shader of our teapot: -->
+      <shader id="orangePhong" script="urn:xml3d:shader:phong">
+        <float3 name="diffuseColor" >1 0.5 0</float3>
+        <float name="ambientIntensity" >0.5</float>
+      </shader>
+
+      <!-- Some light source in our scene -->
+      <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+        <float3 name="intensity" >1 1 1</float3>
+      </lightshader>
+      <light shader="#light1" />
+
+      <!-- Our viewpoint from where we see the 3D content -->
+      <view position="0 0 100" />
+
+      <!-- Teapot. The one and only. Also orange. -->
+      <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
+        <mesh src="resource/teapot.json" />
+      </group>
+    </xml3d>
+</body>
+</html>
+```
+
 
 ## Further readings
 
