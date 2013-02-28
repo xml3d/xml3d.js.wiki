@@ -151,6 +151,7 @@ To understand why we choose this rather elaborate way of configuring your elemen
 Now we have our new shader! All that remains is connecting it with our ```<mesh>```.
 We do this using the _shader_ attribute of the ```<group>```:
 
+```xml
 <xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
   <shader id="orange" script="urn:xml3d:shader:flat">
     <float3 name="diffuseColor" >1 0.5 0</float3>
@@ -161,6 +162,7 @@ We do this using the _shader_ attribute of the ```<group>```:
     <mesh src="resource/teapot.xml#mesh" />
   </group>
 </xml3d>
+```
 
 We finally got our newly shaded, orange teapot:
 
