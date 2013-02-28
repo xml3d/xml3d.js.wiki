@@ -210,7 +210,7 @@ However, this will just result in differently colored silhouette:
 INSERT IMAGE
 
 So there is no way around, we have to add a light source.
-To add a light source, we need to define two elements. A ```<lightshader>``` and a ```<light>``` that connectes to the light. There are different types of ```<lightshaders>```. For now, let's only consider a _directional light source_:
+To add a light source, we need to define two elements: a ```<lightshader>``` and a ```<light>```, which connects to the lightshader. There are different types of ```<lightshaders>```. For now, let's only consider a _directional light source_:
 
 ```xml
 <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
