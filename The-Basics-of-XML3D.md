@@ -132,9 +132,10 @@ So let's change the _shading_ of our 3D object. XML3D provides the ```<shader>``
 </shader>
 ```
 
-We specify a _document id_ for our ```<shader>``` (just as we do with other HTML elements) and a script which specifies the behaviour or type of the shader. "urn:xml3d:shader:flat" is a predefined behavior that simply draws fills the element with the provided color. 
+We specify a _document id_ for our ```<shader>``` (just as we do with other HTML elements) and a script which specifies the behaviour or type of the shader. "urn:xml3d:shader:flat" is a predefined behavior that simply fills the element with the specified color. 
 
-So how do we specify the color for our new "orange" flat shader?
+But wait, how do we specify the color for our new "orange" flat shader, anyway?
+
 We don't use any more attributes to further configure our ```<shader>```. Instead, we place generic generic __ValueElements__, such as ```<float3>``` inside of ```<shader>```:
 
 ```xml
