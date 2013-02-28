@@ -118,9 +118,98 @@ To declare the transformation, we simply use  __CSS 3D Transformations__ :
 </xml3d>
 ```
 
-## A change of perspective: ```<view>```
+The declared transformation moves the teapot downwards, placing it nicely centered in the viewport:
 
-TODO: Write section
+INSERT IMAGE
+
+## Adding nice shading ```<view>```
+
+You might have noticed: our teapot is actually just a red silhouette. We can expect more from 3D graphics.
+So let's change the _shading_ of our 3D object. XML3D provides the ```<shader>``` element to define shaders. However, as you will see, we define ```<shader>``` not quite like other XML3D nodes. Here an example shader:
+
+```xml
+<shader id="orange" script="urn:xml3d:shader:flat">
+</shader>
+```
+
+We specify a _document id_ for our ```<shader>``` (just as we do with other HTML elements) and a script which specifies the behaviour or type of the shader. "urn:xml3d:shader:flat" is a predefined behavior that simply draws fills the element with the provided color. 
+
+So how do we specify the color for our new "orange" flat shader?
+We don't use any more attributes to further configure our ```<shader>```. Instead, we place generic generic __ValueElements__, such as ```<float3>``` inside of ```<shader>```:
+
+```xml
+<shader id="orange" script="urn:xml3d:shader:flat">
+  <float3 name="diffuseColor" >1 0.5 0</float3>
+</shader>
+```
+
+We added a ValueElement of type _float3_ (reads: 3 floating point numbers) with name _diffuseColor_ and values 1, 0.5, and 0. The ```<shader>``` will evaluate the input provided by it's child ValueElements to shade as requested. 
+
+The ```<shader>``` element is a generic ```DataContainer```, just like several other XML3D elements.
+To understand why we choose this rather elaborate way of configuring your element, hava a look at [[Generic Data in XML3D]].
+
+Now we have our new shader! All that remains is connecting it with our ```<mesh>```.
+We do this using the _shader_ attribute of the ```<group>```:
+
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+  <shader id="orange" script="urn:xml3d:shader:flat">
+    <float3 name="diffuseColor" >1 0.5 0</float3>
+  </shader>
+
+  <view position="0 0 100" />
+  <group shader="#orange" style="transform: translate3d(0px,-20px, 0px)" >
+    <mesh src="resource/teapot.xml#mesh" />
+  </group>
+</xml3d>
+
+We finally got our newly shaded, orange teapot:
+
+INSERT IMAGE
+
+But wait... that's just a different silhouette! 
+We wanted to get some decent shading with a 3D feel to it.
+
+For that we need a different kind of shader: a _phong shader_.
+
+```xml
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+  <shader id="orangePhong" script="urn:xml3d:shader:phong">
+    <float3 name="diffuseColor" >1 0.5 0</float3>
+  </shader>
+
+  <view position="0 0 100" />
+  <group shader="#orangePhong" style="transform: translate3d(0px, -20px, 0px)" >
+    <mesh src="resource/teapot.xml#mesh" />
+  </group>
+</xml3d>
+```
+
+So now we get...
+
+INSERT IMAGE
+
+...another silhouette! (Please bear with us)
+
+What is missing _this time_ around: The _light source_.
+Phong shading will only look interesting with a light source places somewhere inside the scene.
+We can, in fact, configure our phong shader to have some _ambientIntensity_, that will make the defined diffuseColor visible even without any light source:
+
+```xml
+  <shader id="orangePhong" script="urn:xml3d:shader:phong">
+    <float3 name="diffuseColor" >1 0.5 0</float3>
+    <float name="ambientIntensity" >0.5</float>
+  </shader>
+```
+
+However, this will just result in differently colored silhouette:
+
+INSERT IMAGE
+
+So there is no way around
+
+
+
+
 
 ## Let's make a tree of meshes: ```<group>``` and ```<transform>```
 
