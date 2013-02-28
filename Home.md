@@ -7,7 +7,7 @@ Welcome to the xml3d.js wiki!
 
 ## Tutorials
 
-* [[Basics of XML3D]]
+* [[The Basics of XML3D]]
 
 ## Documentation
 
