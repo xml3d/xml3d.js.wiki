@@ -62,7 +62,7 @@ We have already established, that all our 3D content is placed inside an ```<xml
   <title>My very first XML3D teapot</title>
 </head>
 <body>
-    <xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+    <xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
       <!-- Incoming 3D! -->
     </xml3d>
 </body>
@@ -100,7 +100,7 @@ So consequently: __our viewpoint is right next to the surface to the mesh__.
 Let's change the viewpoint to get some distance to the object. XML3D provides the ```<view>``` element to define the viewpoint of the scene:
 
 ```xml
-<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d">
   <view position="0 0 100" />
   <mesh src="resource/teapot.xml#mesh" />
 </xml3d>
@@ -120,7 +120,7 @@ In order to move the mesh, we first have to wrap it inside a ```<group>``` eleme
 To declare the transformation, we simply use  __CSS 3D Transformations__ :
 
 ```xml
-<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d">
   <view position="0 0 100" />
   <group  style="transform: translate3d(0px,-20px, 0px)" >
     <mesh src="resource/teapot.xml#mesh" />
@@ -163,7 +163,7 @@ Now we have our new shader! All that remains is connecting it with our ```<mesh>
 We do this using the _shader_ attribute of the ```<group>```:
 
 ```xml
-<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
   <shader id="orange" script="urn:xml3d:shader:flat">
     <float3 name="diffuseColor" >1 0.5 0</float3>
   </shader>
@@ -187,7 +187,7 @@ We wanted to get some decent shading with a 3D feel to it.
 For that we need a different kind of shader: a _phong shader_.
 
 ```xml
-<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
   <shader id="orangePhong" script="urn:xml3d:shader:phong">
     <float3 name="diffuseColor" >1 0.5 0</float3>
   </shader>
@@ -236,7 +236,7 @@ Now we add the ```<light>``` element that will refer our new ```<lightshader>```
 The final scene looks like this:
 
 ```xml
-<xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d">
   <shader id="orangePhong" script="urn:xml3d:shader:phong">
     <float3 name="diffuseColor" >1 0.5 0</float3>
     <float name="ambientIntensity" >0.5</float>
@@ -282,7 +282,7 @@ Here the final document (don't forget to place the _teapot.json_ in the same fol
   <title>My very first XML3D teapot</title>
 </head>
 <body>
-    <xml3d xmlns="http://www.xml3d.org/2009/xml3d" class="xml3d">
+    <xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
       <!-- The surface shader of our teapot: -->
       <shader id="orangePhong" script="urn:xml3d:shader:phong">
         <float3 name="diffuseColor" >1 0.5 0</float3>
