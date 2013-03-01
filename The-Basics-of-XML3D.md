@@ -82,13 +82,13 @@ Including the mesh is now fairly simple:
 </xml3d>
 ```
 
-An this is what we get...
+An this is what we get:
 
 ![step1](http://xml3d.org/xml3d/tutorial/images/step1.png)
 
-...what exactly? Where's the teapot? There is just a red square on the top!
+...That's not a teapot. There is just a red square on the upper half of the screen!
 
-Here is, where 3D gets a bit complicated: You teapot __is__ there, it's just that it's scale and position relative to your __viewpoint__ is rather badly chosen. 
+Here is, where 3D gets a bit complicated: The teapot __is__ there, it's just that its _scale_ and _position_ relative to your __viewpoint__ is rather badly chosen. 
 
 __Why is that?__
 
@@ -156,7 +156,7 @@ We don't use any more attributes to further configure our ```<shader>```. Instea
 
 We added a ValueElement of type _float3_ (reads: 3 floating point numbers) with name _diffuseColor_ and values 1, 0.5, and 0. The ```<shader>``` will evaluate the input provided by it's child ValueElements to shade as requested. Each float value is used as a color component of an RGB color. 
 
-The ```<shader>``` element is a generic ```DataContainer```, just like several other XML3D elements.
+The ```<shader>``` element is a generic __DataContainer__, just like several other XML3D elements.
 To understand why we choose this rather elaborate way of configuring your element, hava a look at [[Generic Data in XML3D]].
 
 Now we have our new shader! All that remains is connecting it with our ```<mesh>```.
