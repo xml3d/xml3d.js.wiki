@@ -138,18 +138,18 @@ You might have noticed: our teapot is actually just a red silhouette. We can exp
 So let's change the _shading_ of our 3D object. XML3D provides the ```<shader>``` element to define shaders. However, as you will see, we define ```<shader>``` not quite like other XML3D nodes. Here an example shader:
 
 ```xml
-<shader id="orange" script="urn:xml3d:shader:flat">
+<shader id="orange" script="urn:xml3d:shader:matte">
 </shader>
 ```
 
-We specify a _document id_ for our ```<shader>``` (just as we do with other HTML elements) and a script which specifies the behaviour or type of the shader. "urn:xml3d:shader:flat" is a predefined behavior that simply fills the element with the specified color. 
+We specify a _document id_ for our ```<shader>``` (just as we do with other HTML elements) and a script which specifies the behaviour or type of the shader. "urn:xml3d:shader:matte" is a predefined behavior that simply fills the element with the specified color. 
 
-But wait, how do we specify the color for our new "orange" flat shader, anyway?
+But wait, how do we specify the color for our new "orange" matte shader, anyway?
 
 We don't use any more attributes to further configure our ```<shader>```. Instead, we place generic generic __ValueElements__, such as ```<float3>``` inside of ```<shader>```:
 
 ```xml
-<shader id="orange" script="urn:xml3d:shader:flat">
+<shader id="orange" script="urn:xml3d:shader:matte">
   <float3 name="diffuseColor" >1 0.5 0</float3>
 </shader>
 ```
@@ -164,7 +164,7 @@ We do this using the _shader_ attribute of the ```<group>```:
 
 ```xml
 <xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
-  <shader id="orange" script="urn:xml3d:shader:flat">
+  <shader id="orange" script="urn:xml3d:shader:matte">
     <float3 name="diffuseColor" >1 0.5 0</float3>
   </shader>
 
