@@ -1,137 +1,137 @@
 == Basic Pixel-Wise Operations ==
 
-=== xflow.grayscale ===
+=== xflip.grayscale ===
 
 Converts an input color image to grayscale image.
 
 s = 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 ''' Signature '''
- output = xflow.grayscale(input)
+ output = xflip.grayscale(input)
 
  @param     texture     input       input color image
  @return    texture     output      output grayscale image
 
-=== xflow.complement ===
+=== xflip.complement ===
 
 Complements colors of an input image.
 
 output = 255 - input (channel-wise)
 
 ''' Signature '''
- output = xflow.complement(input)
+ output = xflip.complement(input)
 
  @param     texture     input       input color image
  @return    texture     output      color complement of the input image
 
-=== xflow.dim ===
+=== xflip.dim ===
 
 Dims an input image by a given ratio.
 
 output = ratio * input (channel-wise)
 
 ''' Signature '''
- output = xflow.dim(input, ratio)
+ output = xflip.dim(input, ratio)
 
  @param     texture     input       input image
  @param     float       ratio       dimming ratio (positive)
  @return    texture     output      dimmed image
 
-=== xflow.threshold ===
+=== xflip.threshold ===
 
 Thresholds an input grayscale image by a given threshold value.
 
 output = (input > threshold) ? 255 : 0
 
 ''' Signature '''
- output = xflow.threshold(input, threshold)
+ output = xflip.threshold(input, threshold)
 
  @param     texture     input       input grayscale image
  @param     int         threshod    threshold value [0,255]
  @return    texture     output      thresholded grayscale image
 
-=== xflow.sliceColor ===
+=== xflip.sliceColor ===
 
 Slices an input image for colors of interest within an RGB sphere of a given radius centered at a given color.
 All other colors would become white.
 
 ''' Signature '''
- output = xflow.sliceColor(input, color, radius)
+ output = xflip.sliceColor(input, color, radius)
 
  @param     texture     input       input image
  @param     int         color       key color (color of interest)
  @param     float       radius      radius of the sphere centered at key color (positive)
  @return    texture     output      color sliced output image
 
-=== xflow.mulColorMatrix ===
+=== xflip.mulColorMatrix ===
 
 Multiplies a 4x4 float color weight matrix to an input image.
 
 output = weights * input (matrix multiplication)
 
 ''' Signature '''
- output = xflow.mulColorMatrix(input, weights)
+ output = xflip.mulColorMatrix(input, weights)
 
  @param     texture     input       input image
  @param     float       weights     4x4 color weight matrix
  @return    texture     output      output image with the new color tone
 
-=== xflow.createSaturateMatrix ===
+=== xflip.createSaturateMatrix ===
 
-Creates a 4x4 saturate weight matrix according to a saturation degree (weight) that can be used with xflow.mulColorMatrix.
+Creates a 4x4 saturate weight matrix according to a saturation degree (weight) that can be used with xflip.mulColorMatrix.
 Weights are based on SVG filter effects.
 
 ''' Signature '''
- output = xflow.createSaturateMatrix(weight)
+ output = xflip.createSaturateMatrix(weight)
 
  @param     float       weight      weight value
  @return    float       output      a 4x4 saturate weight matrix
 
-=== xflow.mask ===
+=== xflip.mask ===
 
 Masks first image with second image according to a weight value.
 
 output = input1 + weight * input2 (channel-wise)
 
 ''' Signature '''
- output = xflow.mask(input1, input2, weight)
+ output = xflip.mask(input1, input2, weight)
 
  @param     texture     input1      first input image
  @param     texture     input2      second input image
  @param     texture     weight      masking weight
  @return    texture     output      input1 masked with input2
 
-=== xflow.getChannelMagnitude ===
+=== xflip.getChannelMagnitude ===
 
 Returns channel-wise magnitude (Euclidean norm) of two input images in a new image.
 
 output = sqrt(input1^2 + input2^2) (channel-wise)
 
 ''' Signature '''
- output = xflow.getChannelMagnitude(input1, input2)
+ output = xflip.getChannelMagnitude(input1, input2)
 
  @param     texture     input1      first input image
  @param     texture     input2      second input image
  @return    texture     output      channel-wise magnitude of first and second input images
 
-=== xflow.premultiply ===
+=== xflip.premultiply ===
 
 Premultiplies color channels of input image pixels by their alpha values.
 Color channels of output image are still in the [0,255] range.
 
 ''' Signature '''
- output = xflow.premultiply(input)
+ output = xflip.premultiply(input)
 
  @param     texture     input       unpremultiplied input color image (with channels in the range [0,255])
  @return    texture     output      premultiplied output image (with channels in the range [0,255])
 
-=== xflow.unpremultiply ===
+=== xflip.unpremultiply ===
 
 Unpremultiplies a premultiplied input color image according to the alpha values.
 Output image is just a normal RGBA image and its channels are in the range [0,255].
 
 ''' Signature '''
- output = xflow.unpremultiply(input)
+ output = xflip.unpremultiply(input)
 
  @param     texture     input       premultiplied input image (with channels in the range [0,255])
  @return    texture     output      unpremultiplied output image (with channels in the range [0,255])
@@ -142,46 +142,46 @@ Output image is just a normal RGBA image and its channels are in the range [0,25
 All of the five blending operators below are implemented based on SVG filter effect definitions with respect to alpha values.
 Inputs and outputs of the blending operators are just unpremultiplied images (normal RGBA).
 
-=== xflow.blendNormal ===
+=== xflip.blendNormal ===
 
 ''' Signature '''
- output = xflow.blendNormal(input1, input2)
+ output = xflip.blendNormal(input1, input2)
 
  @param     texture     input1      first input image
  @param     texture     input2      second input image
  @return    texture     output      blended output (Normal mode)
 
-=== xflow.blendMultiply ===
+=== xflip.blendMultiply ===
 
 ''' Signature '''
- output = xflow.blendMultiply(input1, input2)
+ output = xflip.blendMultiply(input1, input2)
 
  @param     texture     input1      first input image
  @param     texture     input2      second input image
  @return    texture     output      blended output (Multiply mode)
 
-=== xflow.blendScreen ===
+=== xflip.blendScreen ===
 
 ''' Signature '''
- output = xflow.blendScreen(input1, input2)
+ output = xflip.blendScreen(input1, input2)
 
  @param     texture     input1      first input image
  @param     texture     input2      second input image
  @return    texture     output      blended output (Screen mode)
 
-=== xflow.blendLighten ===
+=== xflip.blendLighten ===
 
 ''' Signature '''
- output = xflow.blendLighten(input1, input2)
+ output = xflip.blendLighten(input1, input2)
 
  @param     texture     input1      first input image
  @param     texture     input2      second input image
  @return    texture     output      blended output (Lighten mode)
 
-=== xflow.blendDarken ===
+=== xflip.blendDarken ===
 
 ''' Signature '''
- output = xflow.blendDarken(input1, input2)
+ output = xflip.blendDarken(input1, input2)
 
  @param     texture     input1      first input image
  @param     texture     input2      second input image
@@ -189,20 +189,20 @@ Inputs and outputs of the blending operators are just unpremultiplied images (no
 
 == Basic Spatial Filtering Operations ==
 
-=== xflow.convolve ===
+=== xflip.convolve ===
 
 Convolves an input image by a given square spatial filter with odd sides.
 
 ''' Signature '''
- output = xflow.convolve(input, filter)
+ output = xflip.convolve(input, filter)
 
  @param     texture     input       input image
  @param     float       filter      square matrix of filter weights (with odd sides)
  @return    texture     output      convolution result image
 
-=== xflow.createGaussianFilter ===
+=== xflip.createGaussianFilter ===
 
-Creates a spatial square Gaussian filter of given size (side) and sigma that can be used with xflow.convolve.
+Creates a spatial square Gaussian filter of given size (side) and sigma that can be used with xflip.convolve.
 
 ''' Signature '''
  output = xfow.createGaussianFilter(size, sigma)
@@ -211,22 +211,22 @@ Creates a spatial square Gaussian filter of given size (side) and sigma that can
  @param     float       sigma       sigma of Gaussian function (positive)
  @return    texture     output      square weight matrix of the desired Gaussian filter
 
-=== xflow.createAveragingFilter ===
+=== xflip.createAveragingFilter ===
 
-Creates a spatial square Averaging filter of given size (side) that can be used with xflow.convolve.
+Creates a spatial square Averaging filter of given size (side) that can be used with xflip.convolve.
 
 ''' Signature '''
- output = xflow.createAveragingFilter(size)
+ output = xflip.createAveragingFilter(size)
 
  @param     int     size        side of square filter (must be odd)
  @return    float   output      square weight matrix of the desired Averaging filter
 
-=== xflow.median ===
+=== xflip.median ===
 
 Convolves an input image by a square median filter of a given size.
 
 ''' Signature '''
- output = xflow.median(input, size)
+ output = xflip.median(input, size)
 
  @param     texture     input       input image
  @param     int         size        side of square median filter (must be odd)
@@ -234,83 +234,83 @@ Convolves an input image by a square median filter of a given size.
 
 == Morphology Operations ==
 
-=== xflow.erode ===
+=== xflip.erode ===
 
 Erodes an input color image by a given binary square morphological filter.
 All pixels in the input image which their corresponding filter values are 1 are considered in the filtering process.
 Erosion for color images is implemented using Minimum math function.
 
 ''' Signature '''
- output = xflow.erode(input, filter)
+ output = xflip.erode(input, filter)
 
  @param     texture     input       input color image
  @param     int         filter      binary square morphological filter
  @return    texture     output      eroded output image
 
-=== xflow.dilate ===
+=== xflip.dilate ===
 
 Dilates an input color image by a given binary square morphological filter.
 All pixels in the input image which their corresponding filter values are 1 are considered in the filtering process.
 Dilation for color images is implemented using Maximum math function.
 
 ''' Signature '''
- output = xflow.dilate(input, filter)
+ output = xflip.dilate(input, filter)
 
  @param     texture     input       input color image
  @param     int         filter      binary square morphological filter
  @return    texture     output      dilated output image
 
-=== xflow.createSquareMorphologyFilter ===
+=== xflip.createSquareMorphologyFilter ===
 
 Create a square morphological filter which all of its elements are 1.
 
 ''' Signature '''
- output = xflow.createSquareMorphologyFilter(size)
+ output = xflip.createSquareMorphologyFilter(size)
 
  @param     int     size        side of square morphological filter (must be odd)
  @return    int     output      output filter with 1 for all elements
 
 == Histogram Processing Operations ==
 
-=== xflow.createHistogram ===
+=== xflip.createHistogram ===
 
 Creates histogram of a desired channel of an input image.
 
 ''' Signature '''
- histogram = xflow.createHistogram(input, channel)
+ histogram = xflip.createHistogram(input, channel)
 
  @param     texture     input       input image
  @param     int         channel     desired channel (must be 0, 1 or 2)
  @return    float       histogram   calculated histogram (an array of size 256)
 
-=== xflow.createEqualizationHST ===
+=== xflip.createEqualizationHST ===
 
 Creates equalization histogram transform (HST) of a given histogram.
 
 ''' Signature '''
- HST = xflow.createEqualizationHST(histogram)
+ HST = xflip.createEqualizationHST(histogram)
 
  @param     float       histogram   input histogram (an array of size 256)
  @return    float       HST         calculated equalization HST for the input histogram (an array of size 256)
 
-=== xflow.applyHST ===
+=== xflip.applyHST ===
 
 Performs a given histogram transform (HST) on a desired channel of an input color image.
 
 ''' Signature '''
- output = xflow.applyHST(input, HST, channel)
+ output = xflip.applyHST(input, HST, channel)
 
  @param     texture     input       input color image
  @param     float       HST         histogram transform
  @param     int         channel     desired channel (must be 0, 1 or 2)
  @return    texture     output      output image
 
-=== xflow.applyGrayscaleHST ===
+=== xflip.applyGrayscaleHST ===
 
 Performs a given histogram transform (HST) on a grayscale input image.
 
 ''' Signature '''
- output = xflow.applyGrayscaleHST(input, HST)
+ output = xflip.applyGrayscaleHST(input, HST)
 
  @param     texture     input       input grayscale image
  @param     float       HST         histogram transform
@@ -318,23 +318,23 @@ Performs a given histogram transform (HST) on a grayscale input image.
 
 == Padding and Cropping Operations ==
 
-=== xflow.padToPow2 ===
+=== xflip.padToPow2 ===
 
 Pads width and height of an input image to the nearest powers of 2.
 
 ''' Signature '''
- (output, originalSize) = xflow.padToPow2(input)
+ (output, originalSize) = xflip.padToPow2(input)
 
  @param     texture     input           input image
  @return    texture     output          output padded image (each side to its nearest power of 2)
  @return    int         originalSize    width and height of the input image (an array of size 2)
 
-=== xflow.crop ===
+=== xflip.crop ===
 
 Crops input image according to the specified origin and the size.
 
 ''' Signature '''
- output = xflow.crop(input, origin, size)
+ output = xflip.crop(input, origin, size)
 
  @param     texture     input       input image
  @param     int         origin      x and y of cropping area origin (top-left corner, an array of size 2)
@@ -343,30 +343,30 @@ Crops input image according to the specified origin and the size.
 
 == Frequency Domain Operations ==
 
-=== xflow.applyDFT ===
+=== xflip.applyDFT ===
 
 Calculates Discrete Fourier Transform (DFT) of a grayscale input image. Output is a Float32 texture which
 its first and second channels are the amplitude and the phase components of the transformed input
 image, respectively.
 
 ''' Signature '''
- output = xflow.applyDFT(input)
+ output = xflip.applyDFT(input)
 
  @param     texture     input       grayscale input image
  @return    texture     output      DFT of the input image (1st ch.: amplitude, 2nd ch.: phase, Float32)
 
-=== xflow.applyDFTInv ===
+=== xflip.applyDFTInv ===
 
 Calculates Inverse Discrete Fourier Transform (DFTInv) of an input texture in the frequency domain.
-The input texture must have the same format as the output of xflow.applyDFT.
+The input texture must have the same format as the output of xflip.applyDFT.
 
 ''' Signature '''
- output = xflow.applyDFTInv(input)
+ output = xflip.applyDFTInv(input)
 
  @param     texture     input       DFT texture (1st ch.: amplitude, 2nd ch.: phase, Float32)
  @return    texture     output      output grayscale image in the spatial domain
 
-=== xflow.applyFFT ===
+=== xflip.applyFFT ===
 
 Calculates Fast Fourier Transform (FFT) of an grayscale input image. Output is a Float32 texture which
 its first and second channels are the amplitude and the phase components of the transformed input
@@ -376,51 +376,51 @@ Here we apply radix-2 Cooley-Tukey FFT on subsequent rows and columns of the inp
 Therefore, the width and height of the input image must be powers of 2.
 
 ''' Signature '''
- output = xflow.applyFFT(input)
+ output = xflip.applyFFT(input)
 
  @param     texture     input       grayscale input image (each side must be power of 2)
  @return    texture     output      FFT of the input image (1st ch.: amplitude, 2nd ch.: phase, Float32)
 
-=== xflow.applyFFTInv ===
+=== xflip.applyFFTInv ===
 
 Calculates Inverse Fast Fourier Transform (FFTInv) of an input texture in the frequency domain.
-The input texture must have the same format as the output of xflow.applyFFT.
+The input texture must have the same format as the output of xflip.applyFFT.
 
 ''' Signature '''
- output = xflow.applyFFTInv(input)
+ output = xflip.applyFFTInv(input)
 
  @param     texture     input       FFT texture (1st ch.: amplitude, 2nd ch.: phase, Float32)
  @return    texture     output      output grayscale image in the spatial domain
 
-=== xflow.createSpectrumImage ===
+=== xflip.createSpectrumImage ===
 
 Creates grayscale spectrum of a DFT / FFT texture in log10 scale.
 
 ''' Signature '''
- output = xflow.createSpectrumImage(input)
+ output = xflip.createSpectrumImage(input)
 
  @param     texture     input       DFT / FFT texture (1st ch.: amplitude, 2nd ch.: phase, Float32)
  @return    texture     output      log-scaled spectrum of the transformation
 
-=== xflow.applyGaussianLPF ===
+=== xflip.applyGaussianLPF ===
 
 Applies the frequency domain Gaussian low pass filter (LPF) with a given sigma on the input image.
 Generated filter has the same size as input image.
 
 ''' Signature '''
- output = xflow.applyGaussianLPF(input, sigma)
+ output = xflip.applyGaussianLPF(input, sigma)
 
  @param     texture     input       DFT / FFT texture (1st ch.: amplitude, 2nd ch.: phase, Float32)
  @param     float       sigma       sigma of the Gaussian function (positive)
  @return    texture     output      input DFT / FFT texture multiplied by the Gaussian LPF
 
-=== xflow.applyGaussianHPF ===
+=== xflip.applyGaussianHPF ===
 
 Applies the frequency domain Gaussian high pass filter (HPF) with a given sigma on the input image.
 Generated filter has the same size as the input image.
 
 ''' Signature '''
- output = xflow.applyGaussianHPF(input, sigma)
+ output = xflip.applyGaussianHPF(input, sigma)
 
  @param     texture     input       DFT / FFT texture (1st ch.: amplitude, 2nd ch.: phase, Float32)
  @param     float       sigma       sigma of the Gaussian function (positive)
