@@ -38,3 +38,34 @@ interface XML3DDataElement {
     boolean isOutputConnected(child, outputName);
 }
 ```
+
+The Xflow result can be accessed via this interface:
+
+```idl
+interface XML3DDataResult {
+    /** Constant values for the type attribute */
+    const unsigned short FLOAT = 0;
+    const unsigned short FLOAT2 = 1;
+    const unsigned short FLOAT3 = 2;
+    const unsigned short FLOAT4 = 3;
+    const unsigned short FLOAT4X4 = 4;
+    const unsigned short INT = 10;
+    const unsigned short INT4 = 11;
+    const unsigned short BOOL = 20;
+    const unsigned short TEXTURE = 30;
+
+    /** Returns an array of names for which values exist in this result */
+    getter DOMString[] getNames();
+
+    /** Returns the value of the entry with the given name.
+        The value is usually a TypedArray.
+        Return null when no entry exists for the given name.
+    */
+    getter Object getValue(in DOMString name);
+
+    /** Returns the type of the entry with the given name.
+        Return null when no entry exists for the given name.
+    */
+    getter unsigned short getType(in DOMString name);
+}
+```
