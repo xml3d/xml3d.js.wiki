@@ -19,10 +19,6 @@ Find more detailed documentation about xml3d.js
 * [[Material Shaders]]
 * [[Events]]
 
-## Tutorials
-
-Here we will add tutorials in the future
-
 ## How-Tos
 * [[How to add a frame counter to XML3D?]]
 * [[Format XML3D nicely?]]
