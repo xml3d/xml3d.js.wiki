@@ -1,4 +1,4 @@
-# Analyze dataflows and read data results
+## Analyze dataflows and read data results
 
 XML3D + Xflow provide an interface, that allows to analyze the structure of dataflow and access processed results from JavaScript.
 
@@ -69,3 +69,35 @@ interface XML3DDataResult {
     getter unsigned short getType(in DOMString name);
 }
 ```
+
+When calling ```getOutputChannelInfo()``` the following structure is returned:
+
+```idl
+interface XML3DDataChannelInfo{
+    
+    /** Constant values for the origin attribute */
+    const unsigned short ORIGIN_CHILD = 1;
+    const unsigned short ORIGIN_COMPUTE = 2;
+    const unsigned short ORIGIN_PROTO = 3;
+
+    /** Type of the output data. Using type enum of XML3DDataEntry */
+    readonly attribute unsigned short type;
+
+    /** The number of sequence entries for this data channel */
+    readonly attribute unsigned length seqLength;
+
+    /** the minimum key of the sequence */
+    readonly attribute double seqMinKey;
+
+    /** the maximum key of the sequence */
+    readonly attribute double seqMaxKey;
+
+    /** the origins of the channel */
+    readonly attribute unsigned short origins;
+    
+    /** the original name of the channel (previously to renaming from filter or compute of the current node)*/
+    readonly attribute DOMString originalName;
+}
+```
+
+## Listen to changes in the Xflow Graph
