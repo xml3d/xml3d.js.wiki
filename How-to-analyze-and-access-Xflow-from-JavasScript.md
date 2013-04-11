@@ -101,3 +101,44 @@ interface XML3DDataChannelInfo{
 ```
 
 ## Listen to changes in the Xflow Graph
+
+The XML3DDataObserver allows you to listen to changes of individual data containers.
+The XML3DDataObserver is declared with a callback function like this:
+
+```javascript
+var observer = new XML3DDataObserver( observerCallBack );
+```
+Whereas ``observerCallBack`` is a function that when observed data containers change.
+
+To specify, which data containers are observed, we call the ``observe`` method:
+
+```javascript
+// Get a couple of <data> elements
+var dataNodes = document.getElementsByTagName("data");
+// Observe all changes
+observer.observe(dataNodes[0]);
+// Observe any change modifying the "position" value
+observer.observe(dataNodes[1], "position");
+// Observe any change modifying the "position" or "normal" value
+observer.observe(dataNodes[2], ["position", "normal"]);
+```
+
+Note that the XML3DDataObserver will not invoke the callback function immediately whenever the result of any of the observed nodes changes. Instead, all changed are collected into a list of records and passed to the callback only once per frame to be aligned with the rendering of the scene.
+
+The callback consequently has access to an array of records and can be implemented like this:
+
+```javascript
+function observerCallBack(records, observer){
+	for(var i = 0; i < records.length; ++i){
+		var node = records[i].target; // The node of which the result has changed
+		var result = records[i].result; // The data result of the observed node
+		
+		// Do stuff with the node and result
+		
+		if(somethingHappened){
+			observer.disconnect(); // Stop observation of all nodes
+		}
+	}
+}
+```
+
