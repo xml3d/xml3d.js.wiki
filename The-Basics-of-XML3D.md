@@ -72,7 +72,7 @@ We have already established, that all our 3D content is placed inside an ```<xml
 To add some 3D geometry to our scene, we use the ```<mesh>``` element.
 Just as with ```<img>```, the ```<mesh>``` element links an external file containing the 3D geometry data.
 Here is one of these files for the good ol' teapot:
-[teapot.json](http://xml3d.org/?wpdmact=process&did=NS5ob3RsaW5r)
+[teapot.json](http://xml3d.org/xml3d/tutorial/files/teapot.json)
 
 Including the mesh is now fairly simple:
 
