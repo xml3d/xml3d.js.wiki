@@ -343,7 +343,7 @@ This DataContainer refers the prototype via document id and includes all values 
     <mesh type="triangles" proto="#doubleBlendShape" >
         <float name="weight1" >0</float>
         <float name="weight2" >0.4</float>
-        <data src="blendData" />
+        <data src="#blendData" />
     </mesh>
 </group>
 
@@ -351,7 +351,7 @@ This DataContainer refers the prototype via document id and includes all values 
     <mesh type="triangles" proto="#doubleBlendShape" >
         <float name="weight1" >0.8</float>
         <float name="weight2" >0.2</float>
-        <data src="blendData" />
+        <data src="#blendData" />
     </mesh>
 </group>
 ```
@@ -382,14 +382,14 @@ It is also possible to use the prototype twice to blend 4 different shapes into 
 <mesh type="triangles" proto="#doubleBlendShape" >
     <float name="weight1" >0</float>
     <float name="weight2" >0.4</float>
-    <data src="blendSet2" />
+    <data src="#blendSet2" />
 
     <data filter="keep(index, position, normal)" 
          proto="#doubleBlendShape" >
         <float name="weight1" >0.2</float>
         <float name="weight2" >0.5</float>
-        <data src="blendSet1" />
-        <data src="baseData" />
+        <data src="#blendSet1" />
+        <data src="#baseData" />
     </data>
 </mesh>
 ```
