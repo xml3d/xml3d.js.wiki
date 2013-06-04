@@ -6,19 +6,19 @@ In addition, instantiation is only possible on a data level.
 That means, that complex models consisting of N meshes can only be instantiated by declaring N ``<mesh>`` elements + additional ``<group>`` elements for transformation + shader assignment.
 ```xml
 <group shader="house.xml#roofShader" transform="..." >
-  <mesh src="house.xml#roof" />
+  <mesh type="triangle" src="house.xml#roof" />
 </group>
 <group shader="house.xml#frontShader" transform="..." >
-  <mesh src="house.xml#frontWall" />
+  <mesh type="triangle" src="house.xml#frontWall" />
 </group>
 <group shader="house.xml#wallShader" transform="..." >
-  <mesh src="house.xml#leftWall" />
+  <mesh type="triangle" src="house.xml#leftWall" />
 </group>
 <group shader="house.xml#wallShader" transform="..." >
-  <mesh src="house.xml#rightWall" />
+  <mesh type="triangle" src="house.xml#rightWall" />
 </group>
 <group shader="house.xml#wallShader" transform="..." >
-  <mesh src="house.xml#backWall" />
+  <mesh type="triangle" src="house.xml#backWall" />
 </group>
 ```
 
@@ -95,34 +95,34 @@ A summary on what MultiData is:
 
 * MultiData is orthogonal to Xflow
 * It is a wrapper around Xflow nodes to simplify the composition of dataflows (e.g. without introducing new document ids)
-* MultiData contains several mesh specific to simplify the instantation of multipe mesh models
+* MultiData contains mesh specific content to simplify the instantation of multipe mesh models
 * New elements to declare MultiData: ``<multidata>``, ``<subdata>`` and ``<meshdata>``
 * New element to instantiate a geometry from multidata: ``<multimesh>`` (maybe call ``<geometry>``?)
 
-_Examples #1: House Model_
+__Examples #1: House Model__
 
 ```xml
 <!-- Data Declaration (can be extern): -->
 <multidata id="houseMultiData" >
-  <meshdata name="roof" shader="#roofShader" >
+  <meshdata name="roof" type="triangle" shader="#roofShader" >
     <int name="index" >...</int>
     <float3 name="position" >...</float3>
     <float3 name="normal" >...</float3>
     <float4x4 name="transform">...</float4x4>
   </meshdata>
-  <meshdata name="front" shader="#frontShader" >
+  <meshdata name="front" type="triangle" shader="#frontShader" >
     <int name="index" >...</int>
     <float3 name="position" >...</float3>
     <float3 name="normal" >...</float3>
     <float4x4 name="transform">...</float4x4>
   </meshdata>
-  <meshdata name="right" shader="#wallShader" >
+  <meshdata name="right" type="triangle" shader="#wallShader" >
     ...
   </meshdata>
-  <meshdata name="left" shader="#wallShader" >
+  <meshdata name="left" type="triangle" shader="#wallShader" >
     ...
   </meshdata>
-  <meshdata name="back" shader="#wallShader" >
+  <meshdata name="back" type="triangle" shader="#wallShader" >
     ...
   </meshdata>
 </multidata>
@@ -130,7 +130,7 @@ _Examples #1: House Model_
 <multimesh src="#houseMultiData" ></multimesh>
 ```
 
-_Examples #2: TF2 Model_
+__Examples #2: TF2 Model__
 ```xml
 <!-- Data Declaration (can be extern): -->
 <multidata id="sniperMultiData" >
@@ -141,23 +141,23 @@ _Examples #2: TF2 Model_
     <float2 name="texcoord" >...</float2>
     <!-- + All the skinning assets -->
   </subdata >
-  <!-- Declaration of meshdata that includes 'base' subdata via 'postadd' attribute -->
-  <meshdata name="head" postadd="base" shader="#headShader" >
+  <!-- Declaration of meshdata that includes 'base' subdata via 'add' attribute -->
+  <meshdata name="head" add="base" type="triangle" shader="#headShader" >
     <int name="index" >...</int> 
   </meshdata>
-  <meshdata name="eyeball_r" postadd="base" shader="#eyeShader" >
+  <meshdata name="eyeball_r" add="base" type="triangle" shader="#eyeShader" >
     <int name="index" >...</int> 
   </meshdata>
-  <meshdata name="eyeball_l" postadd="base" shader="#eyeShader" >
+  <meshdata name="eyeball_l" add="base" type="triangle" shader="#eyeShader" >
     <int name="index" >...</int> 
   </meshdata>
-  <meshdata name="body" postadd="base" shader="#bodyShader" >
+  <meshdata name="body" add="base" type="triangle" shader="#bodyShader" >
     <int name="index" >...</int> 
   </meshdata>
-  <meshdata name="lens" postadd="base" shader="#lensShader" >
+  <meshdata name="lens" add="base" type="triangle" shader="#lensShader" >
     <int name="index" >...</int> 
   </meshdata>
-  <meshdata name="lens" postadd="base" shader="#lensShader" >
+  <meshdata name="lens" add="base" type="triangle" shader="#lensShader" >
     <int name="index" >...</int> 
   </meshdata>
 </multidata>
@@ -166,8 +166,8 @@ _Examples #2: TF2 Model_
 <multidata id="sniperSkinned" src="#sniperMultiData" >
   <!-- here we extend the 'base' subdata and apply a prototype via 'postproto' -->
   <subdata name="base" postproto="#skinning" >
-    <data src="asset/sniper.xml#anim_taunt02_heelClick" />
-    <float id="keySniper" name="key">0.0</float>
+    <data src="#someAnimationData" />
+    <float name="key">0.0</float>
     <!-- original data of 'base' is implicitly added -->
   </subdata>
 </multidata >
@@ -179,9 +179,152 @@ _Examples #2: TF2 Model_
 
 <multimesh src="#sniperMultiData" >
   <subdata name="base" postproto="#skinning" >
-    <data src="asset/sniper.xml#anim_taunt02_heelClick" />
-    <float id="keySniper" name="key">0.0</float>
+    <data src="#someAnimationData" />
+    <float name="key">0.0</float>
+  </subdata>
+</multimesh>
+
+<!-- It is also possible to predeclare the MultiData with embedded prototype: -->
+
+<multidata id="sniperSkinTemplate" src="#sniperMultiData" >
+  <subdata name="base" postproto="#skinning" >
+    <data src="#someAnimationData" />
+    <float name="key">0</float> <!-- Default key -->
+  </subdata>
+</multidata>
+
+<!-- Instantiation only providing key, no prototype -->
+
+<multimesh src="#sniperMultiData" >
+  <subdata name="base">
+    <float id="keySniper" name="key">4. 6</float>
   </subdata>
 </multimesh>
 ```
 
+### How MultiData works
+
+MultiData is more or less syntactical sugar for writing Xflow graph in combination in combination with meshes.
+
+In the following, we will compare multi Data with equivalent XML3D.
+
+### Behaviour of add attribute 
+
+The __add__ attribute will add the Xflow data node of a ``<subdata>`` or ``<meshdata>`` element with matching name:
+
+```xml
+
+<!-- Multi Data -->
+<multimesh id="person" >
+  <subdata name="base1" >
+    <!-- BASE1 data -->
+  </subdata>
+  <subdata name="base2" add="base1" >
+    <!-- BASE2 data -->
+  </subdata>
+  <subdata name="base3" >
+    <!-- BASE3 data -->
+  </subdata>
+  <meshdata name="A" add="base2 base3" type="triangle" shader="#someShader" >
+    <!-- A data -->
+  </meshdata>
+</multimesh>
+
+<!-- Raw Mesh Equivalent: -->
+
+<data id="person_base1">
+  <!-- BASE1 data -->
+</data>
+
+<data id="person_base2">
+  <data src="#person_base1" />
+  <data>
+    <!-- BASE2 data -->
+  </data>
+</data>
+
+<data id="person_base3">
+  <!-- BASE3 data -->
+</data>
+
+<mesh type="triangles" shader="#someShader" >
+  <data src="#person_base2" />
+  <data src="#person_base3" />
+  <data>
+    <!-- A data -->
+  </data>
+</mesh>
+```
+
+### Behaviour of src attribute 
+
+With src, we can refer another multimesh element. All subdata and meshdata entries will be reused, but can be extended if needed:
+
+```xml
+
+<!-- Multi Data -->
+<multiData id="baseMultiData" >
+  <subdata name="sub1" >
+    <!-- SUB1 data -->
+  </subdata>
+  <meshdata name="mesh1" add="sub1" type="triangle" shader="#someShader" >
+    <!-- MESH1 data -->
+  </meshdata>
+</multiData>
+
+<multimesh src="#baseMultiData" >
+  <subdata name="sub1" >
+    <!-- SUB1 EXTEND data -->
+  </subdata>
+  <subdata name="sub2" >
+    <!-- SUB2 data -->
+  </subdata>
+  <meshdata name="mesh1" add="sub2" shader="#someOtherShader">
+    <!-- MESH1 EXTEND data -->
+  </meshdata>
+  <meshdata name="mesh2" add="sub2" shader="#someShader" >
+    <!-- MESH2 data -->
+  </meshdata>
+</multimesh>
+
+<!-- Raw Mesh Equivalent: -->
+
+<data id="sub1">
+  <!-- SUB1 data -->
+</data>
+
+<data id="mesh1">
+  <!-- MESH1 data -->
+</data>
+
+<data id="sub1_ext">
+  <data src="#sub1" />
+  <data>
+    <!-- SUB1 EXTEND data -->
+  </data>
+</data>
+
+<data id="sub2">
+  <!-- SUB2 data -->
+</data>
+
+<mesh id="mesh1_ext" type="triangles" shader="#someOtherShader" >
+  <!-- first we include all data connected via the 'add' attribute -->
+  <data src="#sub1_ext" />
+  <data src="#sub2" />
+  <!-- Then we include the overridden data -->
+  <data src="#mesh1" />
+  <!-- And finally the extended data -->
+  <data>
+    <!-- MESH1 EXTEND data -->
+  </data>
+</mesh>
+
+<mesh id="mesh2" type="triangles" shader="#someShader" >
+  <data src="#sub2" />
+  <data>
+    <!-- MESH2 data -->
+  </data>
+</mesh>
+
+```
