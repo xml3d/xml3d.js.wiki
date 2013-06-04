@@ -204,9 +204,9 @@ __Examples #2: TF2 Model__
 
 ### How MultiData works
 
-MultiData is more or less syntactical sugar for writing Xflow graph in combination in combination with meshes.
+MultiData is more or less syntactical sugar for writing Xflow graph in combination with meshes.
 
-In the following, we will compare multi Data with equivalent XML3D.
+In the following, we will compare MultiData with equivalent XML3D markup without MultiData.
 
 ### Behaviour of add attribute 
 
