@@ -1,7 +1,7 @@
 ## Problems
 
 ### Problem 1: Complex instantiation
-XML3D currently only supports <mesh> to display geometry.
+XML3D currently only supports ``<mesh>`` to display geometry.
 In addition, instantiation is only possible on a data level.
 That means, that complex models consisting of N meshes can only be instantiated by declaring N <mesh> elements + additional <group> elements for transformation + shader assignment.
 ```xml
