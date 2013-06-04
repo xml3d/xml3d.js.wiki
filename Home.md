@@ -25,6 +25,8 @@ Find more detailed documentation about xml3d.js
 
 ## Ideas & Suggestions
 
+* [[MultiData]]
+
 ## Bugs 
 
 * [[Known issues]]
