@@ -391,19 +391,19 @@ That way, it is possible to influence input parameter of all processing even wit
 </data>
 
 <data id="sub1_ext3">
-  <data compute="position = xflow.morph(position, posAdd2, weight2)" >
-    <data compute="position = xflow.morph(position, posAdd1, weight1)" >
-      <data src="#sub1_ext2" />
-      <data>
-        <float name="weight1" >0.3</float>
-        <float name="weight2" >0.8</float>
-      </data>
-    </data>
+  <data src="#sub1_ext2" />
+  <data>
+    <float name="weight1" >0.3</float>
+    <float name="weight2" >0.8</float>
   </data>
 </data>
 
 <mesh type="triangle" shader="#someShader" >
-  <data src="#sub1_ext3" />
+  <data compute="position = xflow.morph(position, posAdd2, weight2)" >
+    <data compute="position = xflow.morph(position, posAdd1, weight1)" >
+      <data src="#sub1_ext3" />
+    </data>
+  </data>
   <data>
     <int name="index" >...</int>
   </data>
