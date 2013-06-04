@@ -84,9 +84,9 @@ This is not only a lot of code, it also introduces a _document id_ per instance,
 
 ## Potential Solution: Instantiate ``<group>``
 
-While the instantation of whole ``<group>`` hierarchies would solve Problem #1, it does not help for Problem #2. This is because we actually need be able to influence values deeply connected in the hierarchy to (e.g. the input parameters of the base data) e.g. to drive the skinning animation.
+While the instantiation of whole ``<group>`` hierarchies would solve Problem #1, it does not help for Problem #2. This is because we actually need to be able to influence values deeply connected in the hierarchy, e.g. the input parameters of the base data to drive the skinning animation.
 
-Because of that, instantiation of ``<group>`` is not a good solution unless extended to support instanting.
+Because of that, instantiation of ``<group>`` is not a good solution as it lacks flexibility.
 
 ## Suggested Solution: MultiData 
 
@@ -96,6 +96,8 @@ A summary on what MultiData is:
 * MultiData is orthogonal to Xflow
 * It is a wrapper around Xflow nodes to simplify the composition of dataflows (e.g. without introducing new document ids)
 * MultiData contains several mesh specific to simplify the instantation of multipe mesh models
+* New elements to declare MultiData: ``<multidata>``, ``<subdata>`` and ``<meshdata>``
+* New element to instantiate a geometry from multidata: ``<multimesh>`` (maybe call ``<geometry>``?)
 
 _Examples #1: House Model_
 
@@ -159,14 +161,27 @@ _Examples #2: TF2 Model_
     <int name="index" >...</int> 
   </meshdata>
 </multidata>
-<!-- Instantiation -->
-<multimesh src="#sniperMultiData" >
+
+<!-- Extension of #sniperMultiData -->
+<multidata id="sniperSkinned" src="#sniperMultiData" >
   <!-- here we extend the 'base' subdata and apply a prototype via 'postproto' -->
+  <subdata name="base" postproto="#skinning" >
+    <data src="asset/sniper.xml#anim_taunt02_heelClick" />
+    <float id="keySniper" name="key">0.0</float>
+    <!-- original data of 'base' is implicitly added -->
+  </subdata>
+</multidata >
+
+<!-- Instantiation -->
+<multimesh src="#sniperSkinned" />
+
+<!-- Just as with <data> we can also simply inline the multidata extension, avoiding the document id -->
+
+<multimesh src="#sniperMultiData" >
   <subdata name="base" postproto="#skinning" >
     <data src="asset/sniper.xml#anim_taunt02_heelClick" />
     <float id="keySniper" name="key">0.0</float>
   </subdata>
 </multimesh>
 ```
-
 
