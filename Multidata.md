@@ -82,7 +82,7 @@ Here the full tag code to instantiate a TF2 animated mesh model:
 
 This is not only a lot of code, it also introduces a _document id_ per instance, which makes the handling much more inconvient.
 
-## Potential Solution: Instantiate ``<group>
+## Potential Solution: Instantiate ``<group>``
 
 While the instantation of whole ``<group>`` hierarchies would solve Problem #1, it does not help for Problem #2. This is because we actually need be able to influence values deeply connected in the hierarchy to (e.g. the input parameters of the base data) e.g. to drive the skinning animation.
 
@@ -126,7 +126,7 @@ _Examples #1: House Model_
 </multidata>
 <!-- Instantiation -->
 <multimesh src="#houseMultiData" ></multimesh>
-``
+```
 
 _Examples #2: TF2 Model_
 ```xml
@@ -167,6 +167,6 @@ _Examples #2: TF2 Model_
     <float id="keySniper" name="key">0.0</float>
   </subdata>
 </multimesh>
-``
+```
 
 
