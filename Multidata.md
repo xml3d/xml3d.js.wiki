@@ -328,3 +328,83 @@ With src, we can refer another multimesh element. All subdata and meshdata entri
 </mesh>
 
 ```
+
+### Behaviour of postproto, postcompute and postfilter attribute 
+
+Postproto, postcompute and postfilter are all applied __after__ all data of a multimesh is combined.
+That way, it is possible to influence input parameter of all processing even with the last extension.
+
+```xml
+
+<!-- Multi Data -->
+<multiData id="baseMultiData" >
+  <subdata name="sub1" >
+    <float3 name="position" >...</float3>
+  </subdata>
+  <meshdata name="mesh1" add="sub1" type="triangle" shader="#someShader" >
+    <int name="index" >...</int>
+  </meshdata>
+</multiData>
+
+<multiData id="shapeAdd1" src="#baseMultiData" >
+  <subdata name="sub1" postcompute="position = xflow.morph(position, posAdd1, weight1)" >
+    <float3 name="posAdd1" >...</float3>
+    <float name="weight1" >0</float><!-- default weight -->
+  </subdata>
+</multiData>
+
+<multiData id="shapeAdd2" src="#shapeAdd1" >
+  <subdata name="sub1" postcompute="position = xflow.morph(position, posAdd2, weight2)" >
+    <float3 name="posAdd2" >...</float3>
+    <float name="weight2" >0</float><!-- default weight -->
+  </subdata>
+</multiData>
+
+<multimesh src="#baseMultiData" >
+  <subdata name="sub1" >
+    <!-- Override default weights -->
+    <float name="weight1" >0.3</float>
+    <float name="weight2" >0.8</float>
+  </subdata>
+</multimesh>
+
+<!-- Raw Mesh Equivalent: -->
+
+<data id="sub1">
+  <float3 name="position" >...</float3>
+</data>
+
+<data id="sub1_ext">
+  <data src="#sub1" />
+  <data>
+    <float3 name="posAdd1" >...</float3>
+    <float name="weight1" >0</float><!-- default weight -->
+  </data>
+</data>
+
+<data id="sub1_ext2">
+  <data src="#sub1_ext" />
+  <data>
+    <float3 name="posAdd2" >...</float3>
+    <float name="weight2" >0</float><!-- default weight -->
+  </data>
+</data>
+
+<data id="sub1_ext3">
+  <data compute="position = xflow.morph(position, posAdd2, weight2)" >
+    <data compute="position = xflow.morph(position, posAdd1, weight1)" >
+      <data src="#sub1_ext2" />
+      <data>
+        <float name="weight1" >0.3</float>
+        <float name="weight2" >0.8</float>
+      </data>
+    </data>
+  </data>
+</data>
+
+<mesh type="triangle" shader="#someShader" >
+  <data src="#sub1_ext3" />
+  <data>
+    <int name="index" >...</int>
+  </data>
+</mesh>
