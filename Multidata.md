@@ -96,7 +96,7 @@ A summary on what datalist is:
 * datalist is orthogonal to Xflow
 * It is a wrapper around Xflow nodes to simplify the composition of dataflows (e.g. without introducing new document ids)
 * datalist contains mesh specific content to simplify the instantation of multipe mesh models
-* New elements to declare datalist: ``<datalist>``, ``<subdata>`` and ``<subdata>``
+* New elements to declare datalists: ``<datalist>`` and ``<subdata>``
 * New element to instantiate a geometry from datalist: ``<multimesh>`` (maybe call ``<geometry>``?)
 
 __Examples #1: House Model__
