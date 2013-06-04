@@ -23,6 +23,8 @@ Find more detailed documentation about xml3d.js
 * [[How to add a frame counter to XML3D?]]
 * [[Format XML3D nicely?]]
 
+## Ideas & Suggestions
+
 ## Bugs 
 
 * [[Known issues]]
