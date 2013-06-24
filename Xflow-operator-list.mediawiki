@@ -178,3 +178,23 @@ Same as xflow.flattenBoneTransform, only produces the inverse transformation, by
  @param int[]       parent  described the parent of each bone by index
  @param float4x4[]  xform   transformation of each bone (local and inverse) 
  @return float4x4[] result  accumulated inverse transformations (with transformations of ancestors)
+
+
+== Debugging ==
+
+=== xflow.debug.createSkinCubes (Debug) ===
+
+This operators generates a cube mesh from skeleton data.
+There is will be one cube of the specified size for each bone.
+Use this to check your skeleton animation without any mesh.
+
+''' Signature '''
+ (index, position, normal, boneIndices , boneWeights) = xflow.debug.createSkinCubes(bindTransforms, size)
+
+ @param float4x4[] bindTransforms The (accumulated) bind pose transforms. Note: These transforms are NOT inverted! If your skinning data comes with an accumulated, inverted bindPose, you need to invert the transformations.
+ @param float[]    size The size of each cube 
+ @return int[]     index The index of the cubes
+ @return float3[]  position The position of the cubes
+ @return float3[]  normal The normal of the cubes
+ @return int4[]    boneIndices The bone indices of the cubes
+ @return float4[]  boneWeights The bone weights of the cubes
