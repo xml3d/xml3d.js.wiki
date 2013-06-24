@@ -182,7 +182,7 @@ Same as xflow.flattenBoneTransform, only produces the inverse transformation, by
 
 == Debugging ==
 
-=== xflow.debug.createSkinCubes (Debug) ===
+=== xflow.debug.createSkinCubes (available in develop branch) ===
 
 This operators generates a cube mesh from skeleton data.
 There is will be one cube of the specified size for each bone.
