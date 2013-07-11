@@ -37,46 +37,46 @@ Here the full tag code to instantiate a TF2 animated mesh model:
 ```xml
   <!-- Apply skinning operator on base data of mesh -->
   <data id="sniperSkinned" proto="protos.xml#skinning">
-	<data src="asset/sniper.xml#meshbase" />
-	<data src="asset/sniper.xml#anim_taunt02_heelClick" />
-	<float id="keySniper" name="key">0.0</float>
+    <data src="asset/sniper.xml#meshbase" />
+    <data src="asset/sniper.xml#anim_taunt02_heelClick" />
+    <float id="keySniper" name="key">0.0</float>
   </data>
   <!-- Instantiate each submesh by referring processed base data + correct index: -->
   <group shader="asset/sniper.xml#shader_sniper_head">
-	<mesh type="triangle">
-	  <data src="#sniperSkinned" />
-	  <data src="asset/sniper.xml#index_sniper_head" />
-	</mesh>
+    <mesh type="triangle">
+      <data src="#sniperSkinned" />
+      <data src="asset/sniper.xml#index_sniper_head" />
+    </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_eyeball_l">
-	<mesh type="triangle">
-	  <data src="#sniperSkinned" />
-	  <data src="asset/sniper.xml#index_eyeball_l" />
-	</mesh>
+    <mesh type="triangle">
+      <data src="#sniperSkinned" />
+      <data src="asset/sniper.xml#index_eyeball_l" />
+    </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_eyeball_r">
-	<mesh type="triangle">
-	  <data src="#sniperSkinned" />
-	  <data src="asset/sniper.xml#index_eyeball_r" />
-	</mesh>
+    <mesh type="triangle">
+      <data src="#sniperSkinned" />
+      <data src="asset/sniper.xml#index_eyeball_r" />
+    </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_sniper_red">
-	<mesh type="triangle">
-	  <data src="#sniperSkinned" />
-	  <data src="asset/sniper.xml#index_sniper_red" />
-	</mesh>
+    <mesh type="triangle">
+      <data src="#sniperSkinned" />
+      <data src="asset/sniper.xml#index_sniper_red" />
+    </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_sniper_lens">
-	<mesh type="triangle">
-	  <data src="#sniperSkinned" />
-	  <data src="asset/sniper.xml#index_sniper_lens" />
-	</mesh>
+    <mesh type="triangle">
+      <data src="#sniperSkinned" />
+      <data src="asset/sniper.xml#index_sniper_lens" />
+    </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_c_arrow">
-	<mesh type="triangle">
-	  <data src="#sniperSkinned" />
-	  <data src="asset/sniper.xml#index_c_arrow" />
-	</mesh>
+    <mesh type="triangle">
+      <data src="#sniperSkinned" />
+      <data src="asset/sniper.xml#index_c_arrow" />
+    </mesh>
   </group>
 ```
 
@@ -210,7 +210,7 @@ In the following, we will compare datalist with equivalent XML3D markup without 
 
 ### Behaviour of add attribute 
 
-The __add__ attribute will add the Xflow data node of a ``<subdata>`` or ``<subdata>`` element with matching name:
+The __add__ attribute will add the Xflow data node of a ``<subdata>`` element with matching name:
 
 ```xml
 
