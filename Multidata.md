@@ -23,11 +23,12 @@ That means, that complex models consisting of N meshes can only be instantiated 
 ```
 
 E.g. to include complex models, users need to understand 3 things:
-1. The number and names of all meshes included in the model
-2. the correct shader for each mesh
-3. the correct transformation of each mesh.
 
-Thus it is not really possible to simply put a complex model into XML3D - the user needs to copy the whole hierarchy
+ 1. The number and names of all meshes included in the model
+ 2. the correct shader for each mesh
+ 3. the correct transformation of each mesh.
+
+Thus it is not really possible to simply put a complex model into XML3D - the user needs to copy the whole hierarchy, potentially resolving id conflicts.
 
 ### Problem 2: Complex dataflow linking for instantiation
 For more dynamic models, we do not only need to replicate the hierarchy with transformations and shader assignments, but must also connect dataflow nodes with input parameters to drive the animation - all this for each instance.
