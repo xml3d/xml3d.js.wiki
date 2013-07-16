@@ -1,6 +1,6 @@
 ## Requirements
 
-XML3D with xml3d.js potentially runs on [any browser with WebGL support](https://github.com/xml3d/xml3d.js/wiki/Browsers-that-support-XML3D).
+XML3D with xml3d.js runs on [any browser with WebGL support](https://github.com/xml3d/xml3d.js/wiki/Browsers-that-support-XML3D).
 
 ## Enable XML3D
 
