@@ -3,6 +3,7 @@ Welcome to the xml3d.js wiki!
 ## Installation / How to use
 
 * [[Getting Started]]
+* [[Browsers that support XML3D]]
 * [[Versions]]
 
 ## Tutorials
