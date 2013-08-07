@@ -1,4 +1,4 @@
-Starting with version m4.3, xml3d.js adds first experimental support for CSS transformations.
+Starting with version 4.3, xml3d.js adds first experimental support for CSS transformations.
 
 CSS transformations currently have following limitations:
 * CSS transformations can only be assigned via the '''style''' attribute, global css assignments are not supported
