@@ -111,7 +111,7 @@ And here the same example using ```<dataflow>```. We can drop ```<proto>``` and 
 	</compute>		
 </dataflow>
 
-<mesh type="triangles" dataflow="#morphShape" >
+<mesh type="triangles" compute="[#morphShape]" >
    <data src="blend-mesh.xml#mesh" ></data>
    <float name="weight1" >0.5</float>
    <float name="weight2" >0.5</float>
