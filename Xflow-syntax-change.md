@@ -99,8 +99,8 @@ And here the same example using ```<dataflow>```:
 		<float3 param name="normal"></float3>
 		<float3 param name="blend1Normal"></float3>
 		<float3 param name="blend2Normal"></float3>
-		<float param  name="weight1">0.5</float>
-		<float param  name="weight2">0.5</float>
+		<float  param name="weight1">0.5</float>
+		<float  param name="weight2">0.5</float>
 		<compute>
 			position = [#doubleBlend](position, blend1Pos, blend2Pos, weight1, weight2);
 			normal = [#doubleBlend](normal, blend1Normal, blend2Normal, weight1, weight2);
