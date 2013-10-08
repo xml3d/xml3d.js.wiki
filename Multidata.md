@@ -142,23 +142,23 @@ __Examples #2: TF2 Model__
     <float2 name="texcoord" >...</float2>
     <!-- + All the skinning assets -->
   </subdata >
-  <!-- Declaration of subdata that includes 'base' subdata via 'add' attribute -->
-  <subdata name="head" add="base" type="triangle" shader="#headShader" >
+  <!-- Declaration of subdata that includes 'base' subdata via 'extend' attribute -->
+  <subdata name="head" extend="base" type="triangle" shader="#headShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="eyeball_r" add="base" type="triangle" shader="#eyeShader" >
+  <subdata name="eyeball_r" extend="base" type="triangle" shader="#eyeShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="eyeball_l" add="base" type="triangle" shader="#eyeShader" >
+  <subdata name="eyeball_l" extend="base" type="triangle" shader="#eyeShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="body" add="base" type="triangle" shader="#bodyShader" >
+  <subdata name="body" extend="base" type="triangle" shader="#bodyShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="lens" add="base" type="triangle" shader="#lensShader" >
+  <subdata name="lens" extend="base" type="triangle" shader="#lensShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="lens" add="base" type="triangle" shader="#lensShader" >
+  <subdata name="lens" extend="base" type="triangle" shader="#lensShader" >
     <int name="index" >...</int> 
   </subdata>
 </datalist>
@@ -209,9 +209,9 @@ datalist is more or less syntactical sugar for writing Xflow graph in combinatio
 
 In the following, we will compare datalist with equivalent XML3D markup without datalist.
 
-### Behaviour of add attribute 
+### Behaviour of extend attribute 
 
-The __add__ attribute will add the Xflow data node of a ``<subdata>`` element with matching name:
+The __extend__ attribute will extend the Xflow data node of a ``<subdata>`` element with matching name:
 
 ```xml
 
@@ -220,13 +220,13 @@ The __add__ attribute will add the Xflow data node of a ``<subdata>`` element wi
   <subdata name="base1" >
     <!-- BASE1 data -->
   </subdata>
-  <subdata name="base2" add="base1" >
+  <subdata name="base2" extend="base1" >
     <!-- BASE2 data -->
   </subdata>
   <subdata name="base3" >
     <!-- BASE3 data -->
   </subdata>
-  <subdata name="A" add="base2 base3" type="triangle" shader="#someShader" >
+  <subdata name="A" extend="base2 base3" type="triangle" shader="#someShader" >
     <!-- A data -->
   </subdata>
 </multimesh>
@@ -268,7 +268,7 @@ With src, we can refer another multimesh element. All subdata and subdata entrie
   <subdata name="sub1" >
     <!-- SUB1 data -->
   </subdata>
-  <subdata name="mesh1" add="sub1" type="triangle" shader="#someShader" >
+  <subdata name="mesh1" extend="sub1" type="triangle" shader="#someShader" >
     <!-- MESH1 data -->
   </subdata>
 </datalist>
@@ -280,10 +280,10 @@ With src, we can refer another multimesh element. All subdata and subdata entrie
   <subdata name="sub2" >
     <!-- SUB2 data -->
   </subdata>
-  <subdata name="mesh1" add="sub2" shader="#someOtherShader">
+  <subdata name="mesh1" extend="sub2" shader="#someOtherShader">
     <!-- MESH1 EXTEND data -->
   </subdata>
-  <subdata name="mesh2" add="sub2" shader="#someShader" >
+  <subdata name="mesh2" extend="sub2" shader="#someShader" >
     <!-- MESH2 data -->
   </subdata>
 </multimesh>
@@ -310,7 +310,7 @@ With src, we can refer another multimesh element. All subdata and subdata entrie
 </data>
 
 <mesh id="mesh1_ext" type="triangles" shader="#someOtherShader" >
-  <!-- first we include all data connected via the 'add' attribute -->
+  <!-- first we include all data connected via the 'extend' attribute -->
   <data src="#sub1_ext" />
   <data src="#sub2" />
   <!-- Then we include the overridden data -->
@@ -342,7 +342,7 @@ That way, it is possible to influence input parameter of all processing even wit
   <subdata name="sub1" >
     <float3 name="position" >...</float3>
   </subdata>
-  <subdata name="mesh1" add="sub1" type="triangle" shader="#someShader" >
+  <subdata name="mesh1" extend="sub1" type="triangle" shader="#someShader" >
     <int name="index" >...</int>
   </subdata>
 </datalist>
