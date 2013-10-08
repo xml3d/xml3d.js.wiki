@@ -39,11 +39,11 @@ Here a more complicated example with prototypes:
 	<data compute="value = xflow.morph(value, valueAdd1, weight1)">
 		<data compute="valueAdd2 = xflow.sub(blend2, value)">
 			<data compute="valueAdd1 = xflow.sub(blend1, value)">
-				<float3 param="true" name="value"></float3>
-				<float3 param="true" name="blend1"></float3>
-				<float3 param="true" name="blend2"></float3>
-				<float param="true" name="weight1"></float>
-				<float param="true" name="weight2"></float>
+				<float3 param name="value"></float3>
+				<float3 param name="blend1"></float3>
+				<float3 param name="blend2"></float3>
+				<float param name="weight1"></float>
+				<float param name="weight2"></float>
 			</data>
 		</data>
 	</data>
@@ -53,20 +53,20 @@ Here a more complicated example with prototypes:
 	<data filter="rename({position : result})"
 		  proto="[#doubleBlend]({value: position, blend1: blend1Pos, blend2: blend2Pos, weight1: })">
 		<data filter="rename({value: position, blend1: blend1Pos, blend2: blend2Pos})">
-			<float3 param="true" name="position"></float3>
-			<float3 param="true" name="blend1Pos"></float3>
-			<float3 param="true" name="blend2Pos"></float3>
-			<float param="true" name="weight1">0.5</float>
-			<float param="true" name="weight2">0.5</float>
+			<float3 param name="position"></float3>
+			<float3 param name="blend1Pos"></float3>
+			<float3 param name="blend2Pos"></float3>
+			<float param name="weight1">0.5</float>
+			<float param name="weight2">0.5</float>
 		</data>
 	</data>
 	<data filter="rename({normal : result})" proto="#doubleBlend">
 		<data filter="rename({value: normal, blend1: blend1Normal, blend2: blend2Normal})">
-			<float3 param="true" name="normal"></float3>
-			<float3 param="true" name="blend1Normal"></float3>
-			<float3 param="true" name="blend2Normal"></float3>
-			<float param="true" name="weight1">0.5</float>
-			<float param="true" name="weight2">0.5</float>
+			<float3 param name="normal"></float3>
+			<float3 param name="blend1Normal"></float3>
+			<float3 param name="blend2Normal"></float3>
+			<float param name="weight1">0.5</float>
+			<float param name="weight2">0.5</float>
 		</data>
 	</data>
 </proto>
