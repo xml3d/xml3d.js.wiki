@@ -70,41 +70,50 @@ Here a more complicated example with prototypes:
 		</data>
 	</data>
 </proto>
+
+<mesh type="triangles" proto="#morphShape" >
+   <data src="blend-mesh.xml#mesh" ></data>
+   <float name="weight1" >0.5</float>
+   <float name="weight2" >0.5</float>
+</mesh>
+
 ```
 
-And here the same example using ```<dataflow>```:
+And here the same example using ```<dataflow>```. We can drop ```<proto>``` and reuse ```<dataflow>``` to declare reusable computation components.
 
 ```html
-<proto id="doubleBlend" out="result"> 
-	<dataflow>
-		<float3 param name="value"></float3>
-		<float3 param name="blend1"></float3>
-		<float3 param name="blend2"></float3>
-		<float  param name="weight1"></float>
-		<float  param name="weight2"></float>
-		<compute>
-			add1 = xflow.sub(value, blend1);
-			add2 = xflow.sub(value, blend2);
-			result = xflow.morph(position, posAdd1, weight1);
-			result = xflow.morph(result, posAdd2, weight2);
-		</compute>		
-	</dataflow>
-</proto>
+<dataflow id="doubleBlend" out="result">
+	<float3 param name="value"></float3>
+	<float3 param name="blend1"></float3>
+	<float3 param name="blend2"></float3>
+	<float  param name="weight1"></float>
+	<float  param name="weight2"></float>
+	<compute>
+		add1 = xflow.sub(value, blend1);
+		add2 = xflow.sub(value, blend2);
+		result = xflow.morph(position, posAdd1, weight1);
+		result = xflow.morph(result, posAdd2, weight2);
+	</compute>		
+</dataflow>
 
-<proto id="morphShape" out="position, normal" >
-	<dataflow>
-		<float3 param name="position"></float3>
-		<float3 param name="blend1Pos"></float3>
-		<float3 param name="blend2Pos"></float3>
-		<float3 param name="normal"></float3>
-		<float3 param name="blend1Normal"></float3>
-		<float3 param name="blend2Normal"></float3>
-		<float  param name="weight1">0.5</float>
-		<float  param name="weight2">0.5</float>
-		<compute>
-			position = [#doubleBlend](position, blend1Pos, blend2Pos, weight1, weight2);
-			normal = [#doubleBlend](normal, blend1Normal, blend2Normal, weight1, weight2);
-		</compute>		
-	</dataflow>
-</proto>
+<dataflow id="morphShape" out="position, normal" >
+	<float3 param name="position"></float3>
+	<float3 param name="blend1Pos"></float3>
+	<float3 param name="blend2Pos"></float3>
+	<float3 param name="normal"></float3>
+	<float3 param name="blend1Normal"></float3>
+	<float3 param name="blend2Normal"></float3>
+	<float  param name="weight1">0.5</float>
+	<float  param name="weight2">0.5</float>
+	<compute>
+		position = [#doubleBlend](position, blend1Pos, blend2Pos, weight1, weight2);
+		normal = [#doubleBlend](normal, blend1Normal, blend2Normal, weight1, weight2);
+	</compute>		
+</dataflow>
+
+<mesh type="triangles" dataflow="#morphShape" >
+   <data src="blend-mesh.xml#mesh" ></data>
+   <float name="weight1" >0.5</float>
+   <float name="weight2" >0.5</float>
+</mesh>
 ```
