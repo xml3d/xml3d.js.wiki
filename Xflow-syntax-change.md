@@ -29,6 +29,8 @@ We can introduce the  ```<dataflow>``` element to make Xflow more readable:
 	</compute>
 </dataflow>
 ```
+Content of the ```<dataflow>``` element is evaluate from top to bottom. Every ```<compute>``` element can access data declared in previous siblings. Each ```<compute>``` includes a list of statements as previously found in the compute attribute, separated by semicolons. It is possible to have multiple ```<compute>``` elements inside a ```<dataflow>```. 
+
 
 Here a more complicated example with prototypes:
 
