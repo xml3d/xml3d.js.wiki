@@ -27,6 +27,7 @@ Find more detailed documentation about xml3d.js
 ## Ideas & Suggestions
 
 * [[MultiData]]
+* [[Xflow Syntax Change]]
 
 ## Bugs 
 
