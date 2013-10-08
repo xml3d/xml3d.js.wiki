@@ -1,6 +1,6 @@
 Xflow program flows are hard to read:
 
-```xml
+```html
 <data compute="position = xflow.morph(position, posAdd2, weight2)" >
 	<data compute="position = xflow.morph(position, posAdd1, weight1)" >
 		<data compute="posAdd1 = xflow.sub(blend1Pos, position)" >
@@ -16,7 +16,7 @@ Xflow program flows are hard to read:
 
 We can introduce the  ```<dataflow>``` element to make Xflow more readable:
 
-```xml
+```html
 <dataflow>
 	<data src="blend-mesh.xml#mesh"></data>
 	<float name="weight1" >1</float>
@@ -32,7 +32,7 @@ We can introduce the  ```<dataflow>``` element to make Xflow more readable:
 
 Here a more complicated example with prototypes:
 
-```xml
+```html
 <proto id="doubleBlend" filter="keep(result)" compute="result = xflow.morph(value, valueAdd2, weight2)">
 	<data compute="value = xflow.morph(value, valueAdd1, weight1)">
 		<data compute="valueAdd2 = xflow.sub(blend2, value)">
@@ -72,7 +72,7 @@ Here a more complicated example with prototypes:
 
 And here the same example using ```<dataflow>```:
 
-```xml
+```html
 <proto id="doubleBlend" out="result"> 
 	<dataflow>
 		<float3 param name="value"></float3>
