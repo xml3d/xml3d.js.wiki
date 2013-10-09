@@ -106,8 +106,8 @@ And here the same example using ```<dataflow>```. We can drop ```<proto>``` and 
 	<float  param name="weight1">0.5</float>
 	<float  param name="weight2">0.5</float>
 	<compute>
-		position = [#doubleBlend](position, blend1Pos, blend2Pos, weight1, weight2);
-		normal = [#doubleBlend](normal, blend1Normal, blend2Normal, weight1, weight2);
+		position = xflow.proto.doubleBlend(position, blend1Pos, blend2Pos, weight1, weight2);
+		normal = xflow.protos[#doubleBlend](normal, blend1Normal, blend2Normal, weight1, weight2);
 	</compute>		
 </dataflow>
 
