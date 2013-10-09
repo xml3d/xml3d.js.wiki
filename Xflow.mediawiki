@@ -1,10 +1,9 @@
 XFlow is a declarative language for data processing based on XML. It is part of the XML3D specification, but can also be used separately. In XML3D, it is currently only used for '''mesh processing'''. Image Processing, Surface Shading and general data processing on large data sets are other possible applications in the future.
 
 * [[How to use Xflow]]
-* [[How to analyze and access Xflow from JavasScript ]]
+* [[How to Analyze and Access Xflow from JavaScript]]
 * [[Xflow Operator List]]
 * [[Xflow Image Processing Operator List]]
-
 
 
 
