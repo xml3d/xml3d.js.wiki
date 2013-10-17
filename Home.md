@@ -30,7 +30,7 @@ Find more detailed documentation about xml3d.js
 
 ### Development Process
 
-* [[How to build XML3D]]
+* [[How to build xml3d.js]]
 
 ### Ideas & Suggestions
 
