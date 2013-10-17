@@ -1,16 +1,18 @@
 Welcome to the xml3d.js wiki!
 
-## Installation / How to use
+## XML3D for Users
+
+### Installation 
 
 * [[Getting Started]]
 * [[Browsers that support XML3D]]
 * [[Versions]]
 
-## Tutorials
+### Tutorials
 
 * [[The Basics of XML3D]]
 
-## Documentation
+### Documentation
 
 Find more detailed documentation about xml3d.js
 * [[CSS Transformations]]
@@ -20,15 +22,21 @@ Find more detailed documentation about xml3d.js
 * [[Material Shaders]]
 * [[Events]]
 
-## How-Tos
+### How-Tos
 * [[How to add a frame counter to XML3D?]]
 * [[Format XML3D nicely?]]
 
-## Ideas & Suggestions
+## XML3D for Developers
+
+### Development Process
+
+* [[How to build XML3D]]
+
+### Ideas & Suggestions
 
 * [[MultiData]]
 * [[Xflow Syntax Change]]
 
-## Bugs 
+### Bugs 
 
 * [[Known issues]]
