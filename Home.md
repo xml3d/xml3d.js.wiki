@@ -37,6 +37,7 @@ A good starting point is found in the [Documentation Section of the root README.
 ### Development Process
 
 * [[How to build xml3d.js]]
+* [[Branching Model]]
 
 ### Ideas & Suggestions
 
