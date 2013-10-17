@@ -28,11 +28,14 @@ Find more detailed documentation about xml3d.js
 
 ## XML3D for Developers
 
+### Code Documentation
+
+You find documentation of the code when **browsing the files in GitHub**.
+A good starting point is found in the [Documentation Section of the root README.md](https://github.com/xml3d/xml3d.js/tree/develop#documentation)
+
 ### Development Process
 
 * [[How to build xml3d.js]]
-* [[File structure overview]]
-* [[How to add new files to the build system]]
 
 ### Ideas & Suggestions
 
