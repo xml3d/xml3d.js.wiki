@@ -50,8 +50,7 @@ Here a more complicated example with prototypes:
 </proto>
 
 <proto id="morphShape" filter="keep(position, normal)">
-	<data filter="rename({position : result})"
-		  proto="[#doubleBlend]({value: position, blend1: blend1Pos, blend2: blend2Pos, weight1: })">
+	<data filter="rename({position : result})" proto="#doubleBlend">
 		<data filter="rename({value: position, blend1: blend1Pos, blend2: blend2Pos})">
 			<float3 param name="position"></float3>
 			<float3 param name="blend1Pos"></float3>
