@@ -27,7 +27,7 @@ Just make sure, that you **include xml3d.js as the very first js library** in yo
 XML3D is an extension to **HTML**. It defines a small set of elements that allow you to add 3D content inside your web document.
 
 To work with XML3D, you need to understand the set of __XML3D elements__. 
-Good news: there are only few of them. Currently _less then 20_.
+Good news: there are only few of them. Currently _less than 20_.
 
 ### Here some options on how to learn XML3D:
 
