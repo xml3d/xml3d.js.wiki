@@ -1,6 +1,6 @@
-It is possible to use the ```setScriptValue``` method of ''ValueElements'' (e.g. ```<float3>```, ```<int>``` etc.) to override the data with a typed array.
+It is possible to use the ```setScriptValue``` method of *ValueElements* (e.g. ```<float3>```, ```<int>``` etc.) to override the data with a typed array.
 
-'''Example:'''
+**Example:**
 
 ```javascript
 var valueElement = document.getElementByTagName("float3")[0];
@@ -12,7 +12,7 @@ valueElement.textContent = "1 0 2";
 
 When using setScriptValue, the content of the DOM element is replaced with the text [value set by script].
 
-Example:
+**Example:**
 ```xml
 <!-- ValueElement before using setScriptValue -->
 <float3 name="diffuseColor" >1 1 0</float3>
