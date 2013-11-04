@@ -21,6 +21,7 @@ Find more detailed documentation about xml3d.js
 * [[Light Shaders]]
 * [[Material Shaders]]
 * [[Events]]
+* [[Rendering Internals]]
 
 ### How-Tos
 * [[How to add a frame counter to XML3D?]]
