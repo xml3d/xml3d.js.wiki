@@ -10,7 +10,18 @@ valueElement.setScriptValue(someTypedArray);
 valueElement.textContent = "1 0 2";
 ```
 
+When using setScriptValue, the content of the DOM element is replaced with the text [value set by script].
+
+Example:
+```xml
+<!-- ValueElement before using setScriptValue -->
+<float3 name="diffuseColor" >1 1 0</float3>
+<!-- ValueElement after using setScript Value -->
+<float3 name="diffuseColor" >[value set by script]</float3>
+```
+
 Depending on the type of ValueElement different TypedArrays are supported.
+
 Here a table:
 
 ValueElement | TypedArray
