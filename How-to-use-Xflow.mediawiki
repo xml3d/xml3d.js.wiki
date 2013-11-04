@@ -382,3 +382,11 @@ Let's for instance declared a ''quatroBlendShape'' dataflow using our previous '
 
 Note, that we can provide an input and output mapping for the dataflow invokation, just as with operators. If this mapping is not provided, dataflow will always select input parameters by name and keep the original names of the output parameters.
 
+== Prototypes ==
+
+The <code><proto></code> element and ''proto'' attribute have been removed since the introduction of the <code><dataflow></code> element in version 4.6
+If you are using prototypes and want to update xml3d.js the conversion is pretty straight forward:
+
+# Every <code><proto></code> element needs to be renamed to <code><dataflow></code> (content doesn't need to be changed)
+## If the <code><proto></code> element itself has a filter or compute attribute, create an additional child <code><data></code> element that has these attributes instead. If the <code><proto></code> only uses a keep filter (e.g. filter="keep(position, normal)") you can use the ''out'' attribute of <code><dataflow></code> for that (e.g. out="position, normal")
+# Whenever you instantiate a prototype with proto="#urlToProtoElement", you need to use compute instead: compute="dataflow['#urlToProtoElement']"
