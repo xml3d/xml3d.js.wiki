@@ -384,7 +384,7 @@ Note, that we can provide an input and output mapping for the dataflow invokatio
 
 == Prototypes ==
 
-The <code><proto></code> element and ''proto'' attribute have been removed since the introduction of the <code><dataflow></code> element in version 4.6
+The <code><proto></code> element and ''proto'' attribute have been removed since the introduction of the <code><dataflow></code> element in version 4.5
 If you are using prototypes and want to update xml3d.js the conversion is pretty straight forward:
 
 # Every <code><proto></code> element needs to be renamed to <code><dataflow></code> (content doesn't need to be changed)
