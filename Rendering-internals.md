@@ -1,8 +1,8 @@
-# Clipping Planes of the Camera
+## Clipping Planes of the Camera
 
 The near and far planes of the camera are set dynamically according to the scene dimensions. Other frustum planes are derived from the position, orientation and fieldOfView (horizontal) of the active <view> and the aspect ration of the <xml3d> element.
 
-# Frustum Culling
+## Frustum Culling
 
 Objects in the scene get culled based on their axis-aligned bounding box. The box gets calculated from the position (and index), if no bounding box is annotated manually. One can annotate the bounding box inside a mesh:
 
