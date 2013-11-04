@@ -45,4 +45,44 @@ If a standard navigation mode is sufficient for your web application, you can in
     <script src="http://www.xml3d.org/xml3d/script/tools/camera.js"></script>
 ```
 
-## 
+## Convert XHTML to HTML
+
+When switching from XHTML to HTML, you have make sure that several XML3D elements, such as ```<data>```, ```<mesh>```, ```<view>``` and so on always have a opening and closing tag, even those without children.
+
+'''Exceptions:''' HTML elements, such as ```<img>``` don't need to be closed.
+
+### Example
+
+XML3D in XHTML:
+
+```xml
+<xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
+  <view />
+  <data id="meshData">
+    <data src="external1.json" />
+    <data src="external2.json" />
+  </data>
+  <mesh src="#meshData" />
+</xml3d>
+```
+
+XML3D in HTML:
+
+```xml
+<xml3d>
+  <view></view>
+  <data id="meshData">
+    <data src="external1.json" ></data>
+    <data src="external2.json" ></data>
+  </data>
+  <mesh src="#meshData" ></mesh>
+</xml3d>
+```
+
+### Regular Expression for converting from XHTML to HTML
+
+You can use the following regular expression to help you convert to HTML.
+
+RegExp: ```<([A-Za-z]+) ?([^>]*)/>```
+
+Replacement: ```<$1 $2></$1>```
