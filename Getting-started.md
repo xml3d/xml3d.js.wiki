@@ -4,23 +4,24 @@ xml3d.js runs on [any browser with WebGL support](https://github.com/xml3d/xml3d
 
 ## Enable XML3D
 
-To make XML3D work, all you need to do is **include the xml3d.js library in your XHTML document**.
+To make XML3D work, all you need to do is **include the xml3d.js library in your HTML or XHTML document**.
 
 Just make sure, that you **include xml3d.js as the very first js library** in your document, like so:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!doctype html>
+<html>
 <head>
     <!-- Your usual header stuff, but NO <script> -->
     <script src="http://www.xml3d.org/xml3d/script/xml3d.js"></script>
     <!-- Other <script> tags -->
 </head>
 ```
+We also have a [Gist for xml3d.js boilerplate code](https://gist.github.com/lachsen/7301988).
 
 **Important things to remember**: 
-* xml3d.js currently only works in **XHTML** documents
 * Always add the xml3d.js library first for all JavaScript libraries! (Yes, even before jquery.) 
+* All XML3D elements, including the <xml3d> element currently only support '''inline style properties''' with the style attribute
 
 ## Write XML3D 
 
