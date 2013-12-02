@@ -19,7 +19,7 @@ WebCL is integrated into XML3D.js in a form of API that intends to simplify the 
 
 #### Ubuntu 13.04 + FireFox 25
 1. install NVIDIA's OpenCL SDK (https://developer.nvidia.com/cuda-downloads)
-1. install Intel's OpenCL SDK(http://software.intel.com/en-us/vcsource/tools/opencl-sdk-xe)
+1. install Intel's OpenCL SDK (http://software.intel.com/en-us/vcsource/tools/opencl-sdk-xe)
 1. Here are steps used with Ubuntu 13.04 and the new multi-package distribution Intel® SDK for OpenCL* Applications XE 2013: 
   1. Download the 64-bit distribution from Intel: intel_sdk_for_ocl_applications_2013_xe_sdk_3.0.67279_x64.tgz
   1. Download the Intel public key. Intel-E901-172E-EF96-900F-B8E1-4184-D7BE-0E73-F789-186F.pub (If you have trouble finding the newest key, googling the filename can point to the to the correct page at Intel.) 
@@ -48,3 +48,6 @@ $ sudo ldconfig
 1. Install Nokia's WebCL extension in FireFox (http://webcl.nokiaresearch.com/extensions/firefox/multiplatform/latest/webcl-1.0.xpi)
 1. Finally, check that you have WebCL enabled at http://webcl.nokiaresearch.com/
 
+## More Info
+* http://webcl.nokiaresearch.com/
+* http://www.khronos.org/webcl/
