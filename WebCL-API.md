@@ -45,6 +45,6 @@ $ sudo touch /etc/ld.so.conf.d/intelOpenCL.conf
 $ sudo ln /opt/intel/opencl-1.2-3.0.67279/etc/intel64.icd /etc/OpenCL/vendors/intel64.icd
 $ sudo ldconfig
 ```
-1. Install Nokia's extension (http://webcl.nokiaresearch.com/extensions/firefox/multiplatform/latest/webcl-1.0.xpi)
+1. Install Nokia's WebCL extension in FireFox (http://webcl.nokiaresearch.com/extensions/firefox/multiplatform/latest/webcl-1.0.xpi)
 1. Finally, check that you have WebCL enabled at http://webcl.nokiaresearch.com/
 
