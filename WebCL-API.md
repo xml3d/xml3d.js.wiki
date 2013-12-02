@@ -2,12 +2,12 @@
 
 ## XML3D.js WebCL API
 
-WebCL is integrated into XML3D.js in a form of API that intends to simplify the usage WebCL in web applications. The API does not currently support all the WebCL features and relies highly on Nokia's WebCL plugin. Because the WebCL spesification and Nokia's WebCL implementation evolves rapidly, the API features are due to change accordingly. _Developers should consider this as an experimental feature_ until the WebCL specification is ratified and native browser implementations of WebCL are available.
+WebCL is integrated into XML3D.js in a form of API that intends to simplify the usage WebCL in web applications. The API does not currently support all the WebCL features and relies highly on Nokia's WebCL plugin. Because the WebCL spesification and Nokia's WebCL implementation still evolves rapidly, the API features are due to change accordingly. _Developers should consider this as an experimental feature_ until the WebCL specification is ratified and native browser implementations of WebCL are available. In the near future, the WebCL API will be also integrated into the Xflow architecture to provide WebCL accelerated Xflow operators.
 
 ## Requirements
 
 ### System Requirements
-* x86 CPU with SSE3 or later extensions
+* x86 CPU with SSE3 or later extension
 * AMD or NVIDIA GPU with appropriate drivers
 
 ### Driver and Software Requirements
@@ -46,4 +46,5 @@ $ sudo ln /opt/intel/opencl-1.2-3.0.67279/etc/intel64.icd /etc/OpenCL/vendors/in
 $ sudo ldconfig
 ```
 1. Install Nokia's extension (http://webcl.nokiaresearch.com/extensions/firefox/multiplatform/latest/webcl-1.0.xpi)
+1. Finally, check that you have WebCL enabled at http://webcl.nokiaresearch.com/
 
