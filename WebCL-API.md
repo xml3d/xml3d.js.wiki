@@ -13,7 +13,7 @@ WebCL is integrated into XML3D.js in a form of API that intends to simplify the 
 ### Driver and Software Requirements
 * OpenCL Driver
 * OpenCL SDK
-* Nokia's WebCL Extension for Firefox 25 (updated always for the latest stable release of FireFox)
+* Nokia's WebCL Extension for Firefox 25 _(updated always for the latest stable release of FireFox)_
 
 ### Software Installation and Configuration
 
