@@ -47,4 +47,10 @@ A good starting point is found in the [Documentation Section of the root README.
 
 ### Bugs 
 
-* [[Known issues]]
+* [Known issues](https://github.com/xml3d/xml3d.js/issues?state=open)
+
+### Experimental features
+
+These features are not for production purposes. Only use them if you know what you are doing!
+
+* [[WebCL API]] Support. Thanks to [Cyberlightning ](http://www.cyberlightning.com/)
