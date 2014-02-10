@@ -361,7 +361,7 @@ That way, it is possible to influence input parameter of all processing even wit
   </subdata>
 </datalist>
 
-<multimesh src="#basedatalist" >
+<multimesh src="#shapeAdd2" >
   <subdata name="sub1" >
     <!-- Override default weights -->
     <float name="weight1" >0.3</float>
