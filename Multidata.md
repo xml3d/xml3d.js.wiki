@@ -6,19 +6,19 @@ In addition, instantiation is only possible on a data level.
 That means, that complex models consisting of N meshes can only be instantiated by declaring N ``<mesh>`` elements + additional ``<group>`` elements for transformation + shader assignment.
 ```xml
 <group shader="house.xml#roofShader" transform="..." >
-  <mesh type="triangle" src="house.xml#roof" />
+  <mesh type="triangles" src="house.xml#roof" />
 </group>
 <group shader="house.xml#frontShader" transform="..." >
-  <mesh type="triangle" src="house.xml#frontWall" />
+  <mesh type="triangles" src="house.xml#frontWall" />
 </group>
 <group shader="house.xml#wallShader" transform="..." >
-  <mesh type="triangle" src="house.xml#leftWall" />
+  <mesh type="triangles" src="house.xml#leftWall" />
 </group>
 <group shader="house.xml#wallShader" transform="..." >
-  <mesh type="triangle" src="house.xml#rightWall" />
+  <mesh type="triangles" src="house.xml#rightWall" />
 </group>
 <group shader="house.xml#wallShader" transform="..." >
-  <mesh type="triangle" src="house.xml#backWall" />
+  <mesh type="triangles" src="house.xml#backWall" />
 </group>
 ```
 
@@ -44,37 +44,37 @@ Here the full tag code to instantiate a TF2 animated mesh model:
   </data>
   <!-- Instantiate each submesh by referring processed base data + correct index: -->
   <group shader="asset/sniper.xml#shader_sniper_head">
-    <mesh type="triangle">
+    <mesh type="triangles">
       <data src="#sniperSkinned" />
       <data src="asset/sniper.xml#index_sniper_head" />
     </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_eyeball_l">
-    <mesh type="triangle">
+    <mesh type="triangles">
       <data src="#sniperSkinned" />
       <data src="asset/sniper.xml#index_eyeball_l" />
     </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_eyeball_r">
-    <mesh type="triangle">
+    <mesh type="triangles">
       <data src="#sniperSkinned" />
       <data src="asset/sniper.xml#index_eyeball_r" />
     </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_sniper_red">
-    <mesh type="triangle">
+    <mesh type="triangles">
       <data src="#sniperSkinned" />
       <data src="asset/sniper.xml#index_sniper_red" />
     </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_sniper_lens">
-    <mesh type="triangle">
+    <mesh type="triangles">
       <data src="#sniperSkinned" />
       <data src="asset/sniper.xml#index_sniper_lens" />
     </mesh>
   </group>
   <group shader="asset/sniper.xml#shader_c_arrow">
-    <mesh type="triangle">
+    <mesh type="triangles">
       <data src="#sniperSkinned" />
       <data src="asset/sniper.xml#index_c_arrow" />
     </mesh>
@@ -105,25 +105,25 @@ __Examples #1: House Model__
 ```xml
 <!-- Data Declaration (can be extern): -->
 <datalist id="housedatalist" >
-  <subdata name="roof" type="triangle" shader="#roofShader" >
+  <subdata name="roof" meshtype="triangles" shader="#roofShader" >
     <int name="index" >...</int>
     <float3 name="position" >...</float3>
     <float3 name="normal" >...</float3>
     <float4x4 name="transform">...</float4x4>
   </subdata>
-  <subdata name="front" type="triangle" shader="#frontShader" >
+  <subdata name="front" meshtype="triangles" shader="#frontShader" >
     <int name="index" >...</int>
     <float3 name="position" >...</float3>
     <float3 name="normal" >...</float3>
     <float4x4 name="transform">...</float4x4>
   </subdata>
-  <subdata name="right" type="triangle" shader="#wallShader" >
+  <subdata name="right" meshtype="triangles" shader="#wallShader" >
     ...
   </subdata>
-  <subdata name="left" type="triangle" shader="#wallShader" >
+  <subdata name="left" meshtype="triangles" shader="#wallShader" >
     ...
   </subdata>
-  <subdata name="back" type="triangle" shader="#wallShader" >
+  <subdata name="back" meshtype="triangles" shader="#wallShader" >
     ...
   </subdata>
 </datalist>
@@ -143,22 +143,22 @@ __Examples #2: TF2 Model__
     <!-- + All the skinning assets -->
   </subdata >
   <!-- Declaration of subdata that includes 'base' subdata via 'includes' attribute -->
-  <subdata name="head" includes="base" type="triangle" shader="#headShader" >
+  <subdata name="head" includes="base" meshtype="triangles" shader="#headShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="eyeball_r" includes="base" type="triangle" shader="#eyeShader" >
+  <subdata name="eyeball_r" includes="base" meshtype="triangles" shader="#eyeShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="eyeball_l" includes="base" type="triangle" shader="#eyeShader" >
+  <subdata name="eyeball_l" includes="base" meshtype="triangles" shader="#eyeShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="body" includes="base" type="triangle" shader="#bodyShader" >
+  <subdata name="body" includes="base" meshtype="triangles" shader="#bodyShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="lens" includes="base" type="triangle" shader="#lensShader" >
+  <subdata name="lens" includes="base" meshtype="triangles" shader="#lensShader" >
     <int name="index" >...</int> 
   </subdata>
-  <subdata name="lens" includes="base" type="triangle" shader="#lensShader" >
+  <subdata name="lens" includes="base" meshtype="triangles" shader="#lensShader" >
     <int name="index" >...</int> 
   </subdata>
 </datalist>
@@ -226,7 +226,7 @@ The __includes__ attribute will includes the Xflow data node of a ``<subdata>`` 
   <subdata name="base3" >
     <!-- BASE3 data -->
   </subdata>
-  <subdata name="A" includes="base2 base3" type="triangle" shader="#someShader" >
+  <subdata name="A" includes="base2 base3" meshtype="triangles" shader="#someShader" >
     <!-- A data -->
   </subdata>
 </multimesh>
@@ -268,7 +268,7 @@ With src, we can refer another multimesh element. All subdata and subdata entrie
   <subdata name="sub1" >
     <!-- SUB1 data -->
   </subdata>
-  <subdata name="mesh1" includes="sub1" type="triangle" shader="#someShader" >
+  <subdata name="mesh1" includes="sub1" meshtype="triangles" shader="#someShader" >
     <!-- MESH1 data -->
   </subdata>
 </datalist>
@@ -342,7 +342,7 @@ That way, it is possible to influence input parameter of all processing even wit
   <subdata name="sub1" >
     <float3 name="position" >...</float3>
   </subdata>
-  <subdata name="mesh1" includes="sub1" type="triangle" shader="#someShader" >
+  <subdata name="mesh1" includes="sub1" meshtype="triangles" shader="#someShader" >
     <int name="index" >...</int>
   </subdata>
 </datalist>
@@ -399,7 +399,7 @@ That way, it is possible to influence input parameter of all processing even wit
   </data>
 </data>
 
-<mesh type="triangle" shader="#someShader" >
+<mesh type="triangles" shader="#someShader" >
   <data compute="position = xflow.morph(position, posAdd2, weight2)" >
     <data compute="position = xflow.morph(position, posAdd1, weight1)" >
       <data src="#sub1_ext3" />
