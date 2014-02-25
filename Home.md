@@ -21,6 +21,7 @@ Find more detailed documentation about xml3d.js
 * [[Light Shaders]]
 * [[Material Shaders]]
 * [[Events]]
+* [[Options]]
 * [[Rendering Internals]]
 
 ### How-Tos
