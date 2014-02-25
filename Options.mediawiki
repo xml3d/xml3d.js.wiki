@@ -4,7 +4,7 @@ In xml3d.js, general parameters are part of the DOM, for instance attributes of 
 Available options can be queried:
 
  > XML3D.options.getKeys()
-   ["loglevel", "renderer-frustumCulling", "renderer-faceculling", "renderer-frontface"] 
+   ["loglevel", "renderer-frustumculling", "renderer-faceculling", "renderer-frontface"] 
 
 Setting and getting of option values with getValue and setValue:
 
@@ -14,7 +14,35 @@ Setting and getting of option values with getValue and setValue:
 
 Alternatively, global options can be set via query string of the URL. Then the option key needs to be prefixed with <code>xml3d-</code>:
 
-  http://xml3d.github.io/xml3d-examples/examples/shaderOverrides/index.html?stats&xml3d-frustumculling=false
+  http://xml3d.github.io/xml3d-examples/examples/shaderOverrides/index.html?stats&xml3d-renderer-frustumculling=false
 
-
+==== Available Options ====
+{| class="wikitable"
+|-
+| Key
+| Default Value
+| Possible Values
+| Descriptiom
+|-
+| loglevel
+| warning
+| exception, error, warning, info, debug
+| Configure the verbosity of the console logger
+|-
+| renderer-frustumculling
+| true
+| true, false
+| (De-)activate frustum culling
+|-
+| renderer-faceculling
+| none
+| none, back, front, both
+| (De-)activate face culling
+|-
+| renderer-frontface
+| cw
+| ccw
+| Define, what's front side of a polygon
+|- 
+|}
 === Per-element options ===
