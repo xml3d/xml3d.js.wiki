@@ -22,7 +22,7 @@ Alternatively, global options can be set via query string of the URL. Then the o
 | Key
 | Default Value
 | Possible Values
-| Descriptiom
+| Description
 |-
 | loglevel
 | warning
@@ -42,7 +42,8 @@ Alternatively, global options can be set via query string of the URL. Then the o
 | renderer-frontface
 | cw
 | ccw
-| Define, what's front side of a polygon
+| Define, what is front side of a polygon
 |- 
 |}
 === Per-element options ===
+Not yet available
