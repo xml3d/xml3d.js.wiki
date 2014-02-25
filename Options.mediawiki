@@ -1,0 +1,20 @@
+In xml3d.js, general parameters are part of the DOM, for instance attributes of a node. However, some parameters are rather implementation-specific or tied to a certain rendering algorithm. Configuring the implementation or a specific renderer is done through ''options''. 
+
+=== Global Options ===
+Available options can be queried:
+
+ > XML3D.options.getKeys()
+   ["loglevel", "renderer-frustumCulling", "renderer-faceculling", "renderer-frontface"] 
+
+Setting and getting of option values with getValue and setValue:
+
+ > XML3D.options.getValue("loglevel")
+   "warning"
+ > XML3D.options.setValue("loglevel", "debug")`
+
+Alternatively, global options can be set via query string of the URL. Then the option key needs to be prefixed with <code>xml3d-</code>:
+
+  http://xml3d.github.io/xml3d-examples/examples/shaderOverrides/index.html?stats&xml3d-frustumculling=false
+
+
+=== Per-element options ===
