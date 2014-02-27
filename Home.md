@@ -44,6 +44,7 @@ A good starting point is found in the [Documentation Section of the root README.
 ### Ideas & Suggestions
 
 * [[MultiData]]
+* [[Asset Tag Syntax]]
 * [[Xflow Syntax Change]]
 
 ### Bugs 
