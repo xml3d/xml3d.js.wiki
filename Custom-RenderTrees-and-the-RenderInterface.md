@@ -9,30 +9,29 @@ xml3d.js provides a RenderInterface object to define and use render pipelines, a
 A RenderInterface currently provides the following members and functions:
 * scene - The scene tree including all lights, groups, views and meshes as they are defined in the DOM. 
 * context - An XML3D context object, which provides access to the WebGL rendering context and several helpful services.
-* getRenderTree - Returns the current render pipeline. Initially this will be the internal ForwardRenderTree.
-* setRenderTree - Accepts a custom render pipeline to be used for drawing the scene in all subsequent frames.
+* getRenderTree/getRenderPipeline(deprecated) - Returns the current render pipeline. Initially this will be the internal ForwardRenderTree.
+* setRenderTree/setRenderPipeline(deprecated) - Accepts a custom render pipeline to be used for drawing the scene in all subsequent frames.
 
 ### Defining a custom RenderTree
 RenderTrees should be defined using the following interface:
 
 ```js
 var MyRenderTree = function(renderInterface) {
-    XML3D.webgl.RenderTree.call(this, renderInterface);
+    XML3D.webgl.BaseRenderTree.call(this, renderInterface);
     // Intialization code (eg. building render targets, render passes, etc.) goes here
     this.createRenderPasses();
 };
-XML3D.createClass(MyRenderTree , XML3D.webgl.RenderTree);
-XML3D.extend(MyRenderTree .prototype, {
+XML3D.createClass(MyRenderTree , XML3D.webgl.BaseRenderTree);
+XML3D.extend(MyRenderTree.prototype, {
    createRenderPasses : function() {
        var screenTarget = this.renderInterface.context.canvasTarget;
-       var aRenderPass = new CustomRenderPass(renderInterface, screenTarget);
-       this.addRenderPass(aRenderPass);
+       this.mainRenderPass = new CustomRenderPass(renderInterface, screenTarget);
    },
    render : function(scene) {
       // Any per-frame pre-rendering operations can be performed here, before any passes are rendered
 
-      // The base render function simply calls .render() on all render passes
-      XML3D.webgl.RenderTree.prototype.render.call(this, scene);
+      // The base render function simply calls .render() on the mainRenderPass
+      XML3D.webgl.BaseRenderTree.prototype.render.call(this, scene);
 
       // Any post-rendering operations can be performed here, after all passes have been rendered
    }
@@ -65,7 +64,7 @@ function toggleDefaultRenderTree() {
 
 ### Creating RenderPasses
 
-A RenderTree typically contains a root RenderPass, which is actually the _last_ RenderPass to be drawn each frame (ie. the RenderPass that draws its output to the screen). This root RenderPass may reference other RenderPasses as pre-passes which must be drawn before it. This is typically the case when a RenderPass uses the output of another RenderPass as input (eg. in a two-pass Gaussian blur). 
+A RenderTree typically contains a mainRenderPass, which is actually the _actual_ RenderPass drawn each frame (ie. the RenderPass that draws its output to the screen). This mainRenderPass may reference other RenderPasses as pre-passes which must be drawn before it. This is typically the case when a RenderPass uses the output of another RenderPass as input (eg. in a two-pass Gaussian blur). 
 
 Lets take a look at a simple one-step RenderPass:
 
@@ -182,11 +181,11 @@ Lets take a look at all the code required to create a simple box blur effect in 
 
 // Define the RenderTree
 	var BlurExampleTree = function(renderInterface) {
-		XML3D.webgl.RenderTree.call(this, renderInterface);
+		XML3D.webgl.BaseRenderTree.call(this, renderInterface);
 		// Intialization code (eg. building render targets, render passes, etc.) goes here
 		this.createRenderPasses();
 	};
-	XML3D.createClass(BlurExampleTree , XML3D.webgl.RenderTree);
+	XML3D.createClass(BlurExampleTree , XML3D.webgl.BaseRenderTree);
 	XML3D.extend(BlurExampleTree .prototype, {
 		createRenderPasses : function() {
 			var context = this.renderInterface.context;
@@ -203,8 +202,6 @@ Lets take a look at all the code required to create a simple box blur effect in 
 			// ForwardRenderPass is provided by XML3D and simply draws all objects to the given target
 			// In this case we draw them to an offscreen buffer to be used as input for the blur pass
 			var drawObjectsPass = new XML3D.webgl.ForwardRenderPass(this.renderInterface, backBuffer);
-			this.addRenderPass(drawObjectsPass);
-
 			var opts = {
 				inputs : { sInTexture : backBuffer },
 				shader : "horizontal-blur-shader",
@@ -214,13 +211,13 @@ Lets take a look at all the code required to create a simple box blur effect in 
 			// context.canvasTarget is always available and draws to the screen
 			var boxBlurPass = new BoxBlurPass(this.renderInterface, context.canvasTarget, opts);
 			boxBlurPass.addPrePass(drawObjectsPass);
-			this.addRenderPass(boxBlurPass);
+			this.mainRenderPass = boxBlurPass;
 		},
 
 		// Since we don't need to do anything special here this render function could be left out, but we include it
 		// for completeness
 		render : function(scene) {
-			XML3D.webgl.RenderTree.prototype.render.call(this, scene);
+			XML3D.webgl.BaseRenderTree.prototype.render.call(this, scene);
 		}
 	});
 
