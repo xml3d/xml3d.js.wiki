@@ -10,8 +10,8 @@ We provide following versions:
 * Specific bugfix release: e.g. xml3d-4.1.1.js
 
 All versions can be downloaded here:
-http://xml3d.org/xml3d/scripts/
+http://xml3d.org/xml3d/script/
 
 ## Continous build ##
 
-http://xml3d.org/xml3d/scripts/xml3d-dev.js
+~~http://xml3d.org/xml3d/scripts/xml3d-dev.js~~ (currently not working)
