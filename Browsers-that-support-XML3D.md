@@ -5,6 +5,9 @@ Most tested browsers are:
 * Firefox on Windows, Mac OS X and Android
 * Opera on Android
 
+Brosers that are not yet supported despite claiming to support WebGL:
+* Internet Explorer 11
+
 ## Issues ##
 
 Does not work anyway? If you still get a screen saying that your browser does not support webgl, try [this WebGL test](http://get.webgl.org/). If this test is running, but xml3d.js still is not, [file an issue](https://github.com/xml3d/xml3d.js/issues). Otherwise:
