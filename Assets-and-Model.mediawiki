@@ -89,6 +89,7 @@ An <code><assetdata></code> element can be referred by its ''name'' via the ''in
 '''Important:''' Within an <code><asset></code> there must not be two <code><assetdata></code> entries with the same name.
 
 Take aways:
+
 * An <code><asset></code> may include an arbitrary number of <code><assetdata></code> elements
 * Each <code><assetdata></code> defines generic data and is assigned with a '''name'''
 * Both <code><assetmesh></code> and <code><assetdata></code> may include the generic data of an <code><assetdata></code> element, by referring it by name within the ''includes'' attribute
@@ -98,5 +99,43 @@ Take aways:
 
 It is possible to extend an existing asset with the ''src'' attribute of <code><asset></code>:
 
+```xml
+<!-- First we define our "base" asset -->
+<asset id="baseAsset">
+    <assetdata name="base">
+        <float3 name="position" >...</float3>
+        <float3 name="normal" >...</float3>
+    <assetdata>
+    <assetmesh name="hair" shader="#blondShader" includes="base" >
+        <int name="index">...</int>
+    </assetmesh>
+    <assetmesh name="clothes" shader="#jeans" includes="base" >
+        <int name="index">...</int>
+    </assetmesh>    
+</asset>
 
+<!-- Now we define a new asset that extends from the "base" asset -->
+<asset id="extendedAsset" src="#baseAsset" >
 
+    <!-- We take the base entry and add a color vertex attribute -->
+    <assetdata name="base" >
+        <float3 name="color">...</float>
+    </assetdata>
+    
+    <!-- We also change the shader of the hair assetmesh -->
+    <assetmesh name="hair" shader="#brunetteShader" >
+    </assetmesh>
+    
+</asset>        
+```
+
+In this example the "extendedAsset" will have both the "hair" and "clothes" assetmesh entries. Since the "base" assetdata has been extend, both assetmesh entries will include the new "color" vertex attribute. 
+Note that it is also possible to extend individual assetmesh entries as long as they have name.
+In this example we overwrite the shader of the "hair" assetmesh.
+
+Take aways:
+
+* It is possible to extend one asset from another asset with the '''src''' attribute
+* The extended asset will include all assetmesh and assetdata entries of the source asset
+* It is possible to extend the data of assetdata and assetmesh entries by redeclaring them with matching name
+* In case of assetmesh entries, we can also overwrite the '''shader''' and '''transformation'''
