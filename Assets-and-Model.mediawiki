@@ -73,7 +73,10 @@ An <code><assetdata></code> element can be referred by its ''name'' via the ''in
         <!-- Content definition -->
     </assetdata>
 
-    <!-- The following assetdata includes the base2 assetdata, extending its data -->
+    <!-- 
+         The following assetdata includes the base2 assetdata, 
+         extending its data 
+    -->
     <assetdata name="base3" includes="base2" >
         <!-- Content definition -->
     </assetdata>
