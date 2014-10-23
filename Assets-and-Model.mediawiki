@@ -119,7 +119,7 @@ It is possible to extend an existing asset with the ''src'' attribute of <code><
 
     <!-- We take the base entry and add a color vertex attribute -->
     <assetdata name="base" >
-        <float3 name="color">...</float>
+        <float3 name="color">...</float3>
     </assetdata>
     
     <!-- We also change the shader of the hair assetmesh -->
@@ -139,3 +139,23 @@ Take aways:
 * The extended asset will include all assetmesh and assetdata entries of the source asset
 * It is possible to extend the data of assetdata and assetmesh entries by redeclaring them with matching name
 * In case of assetmesh entries, we can also overwrite the '''shader''' and '''transformation'''
+
+== Asset Instantiation ==
+
+Assets are instantiated with the <code><model></code> element:
+
+```xml
+<model src="#someAsset" ></model>
+<model src="external.xml#asset"></model>
+```
+
+Just as with <code><asset></code>, it is possible to extend the asset within a <code><model></code>:
+
+```xml
+<model src="#someAsset" >
+    <assetdata name="base" >
+        <float3 name="color">...<float3>
+    </assetdata>
+</model>
+```
+
