@@ -1,0 +1,82 @@
+== Asset declaration ==
+In this section we describe how '''assets''' are declared in XML3D.
+
+Note that assets can be declared inside the web document or in external files.
+
+=== Basic asset with meshes ===
+
+Here an example asset with 3 mesh entries:
+
+```xml
+<asset id="myAsset" >
+    <assetmesh src="#meshData1">
+    </assetmesh>
+    <assetmesh shader=#someShader" transform="#someTransform" >
+        <data src="#meshData2"></data>
+    </assetmesh>
+    <assetmesh type="lines" style="transform: translateY(5px)" >
+        <data src="#meshData2"></data>
+    </assetmesh>
+</asset>
+```
+
+This asset definition is the equivalent of the following <code><group></code> and <code><mesh></code>
+
+```xml
+<group id="mygroup" >
+    <mesh src="#meshData1">
+    </mesh>
+    <mesh shader=#someShader" transform="#someTransform" >
+        <data src="#meshData2"></data>
+    </mesh>
+    <mesh type="lines" style="transform: translateY(5px)" >
+        <data src="#meshData2"></data>
+    </mesh>
+</group>
+```
+
+Some bullet points:
+* An <code><asset></code> may include an arbitrary number of <code><assetmesh></code> elements
+* An <code><assetmesh></code> describes a single '''mesh''' of that asset and has all attributes and content of a regular <code><mesh></code> element
+
+When such an asset is instantiated, all listed assetmesh entries are displayed.
+
+=== Asset with shared data ===
+
+It is also possible to declare generic data within an asset with the <code><assetdata></code> element. This data can than be shared among <code><assetmesh></code> and other <code><assetdata></code> entries:
+
+```xml
+<asset id="sharingDataAsset" >
+    <assetdata name="base" >
+        <float3 name="position" >...</float3>
+        <float3 name="normal">...</float3>
+        <float2 name="texcoord">...</float3>
+    </assetdata>
+    
+    <assetmesh includes="base" shader="#shaderA" >
+        <int name="index">...</int>
+    </assetmesh>
+    <assetmesh includes="base" shader="#shaderB" >
+        <int name="index">...</int>
+    </assetmesh>
+</asset>
+```
+
+An <code><assetdata></code> element can be referred by its ''name'' via the ''includes'' attribute. It is also possible to list several names within includes to add multiple data blocks:
+
+```xml
+<asset id="sharingDataAsset" >
+    <assetdata name="base1" >
+        <!-- Content definition -->
+    </assetdata>
+    <assetdata name="base2" >
+        <!-- Content definition -->
+    </assetdata>
+    <assetdata name="base3" >
+        <!-- Content definition -->
+    </assetdata>
+    
+    <assetmesh includes="base1, base2" ></assetmesh>
+    <assetmesh includes="base1, base3" ></assetmesh>
+</asset>
+```
