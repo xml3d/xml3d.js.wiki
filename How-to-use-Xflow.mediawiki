@@ -216,6 +216,37 @@ The operator ''xflow.add'' will simply add the two vectors together. The resulti
 * posAdd - the forwarded input, still with the value 1 -1 1
 * position - a newly computed value that replaced the original input position. Value: 3 1 3
 
+Xflow provides an additional syntax to assign arguments by name instead of order:
+
+```xml
+<data compute="xfm = xflow.createTransform({translation: t, rotation: r)">
+    <float3 name="t" > 1 0 -5 </float3>
+    <float4 name="r" >1 0 0 0.5332</float4>
+</data>	
+```
+
+If an operator has more than one ouput, these can be also asigned either by order or via name mapping:
+
+```xml
+<!-- assign arguments by order -->
+<data compute="(index, position, normal) = xflow.createCube(size)">
+   <float name="size"> 1.5 </float>
+</data>
+<!-- assign arguments by name. Here, the output names are 'i', 'p' and 'n' -->
+<data compute="{i: index, p: position, n: normal} = xflow.createCube(size)">
+   <float name="size"> 1.5 </float>
+</data>
+```
+
+When no output mapping is provided, the operator will output its values with their default names
+
+```xml
+<!-- Will output values with names 'index', 'position' and 'normal' -->
+<data compute="xflow.createCube(size)">
+   <float name="size"> 1.5 </float>
+</data>
+```
+
 DataContainers with operators can be nested to create a processing graph.
 
 Example: A mesh with two blend shapes
