@@ -102,7 +102,7 @@ Let's change the viewpoint to get some distance to the object. XML3D provides th
 ```xml
 <xml3d xmlns="http://www.xml3d.org/2009/xml3d">
   <view position="0 0 100" />
-  <mesh src="resource/teapot.xml#mesh" />
+  <mesh src="resource/teapot.json" />
 </xml3d>
 ```
 
@@ -123,7 +123,7 @@ To declare the transformation, we simply use  __CSS 3D Transformations__ :
 <xml3d xmlns="http://www.xml3d.org/2009/xml3d">
   <view position="0 0 100" />
   <group  style="transform: translate3d(0px,-20px, 0px)" >
-    <mesh src="resource/teapot.xml#mesh" />
+    <mesh src="resource/teapot.json" />
   </group>
 </xml3d>
 ```
@@ -170,7 +170,7 @@ We do this using the _shader_ attribute of the ```<group>```:
 
   <view position="0 0 100" />
   <group shader="#orange" style="transform: translate3d(0px,-20px, 0px)" >
-    <mesh src="resource/teapot.xml#mesh" />
+    <mesh src="resource/teapot.json />
   </group>
 </xml3d>
 ```
@@ -194,7 +194,7 @@ For that we need a different kind of shader: a _phong shader_.
 
   <view position="0 0 100" />
   <group shader="#orangePhong" style="transform: translate3d(0px, -20px, 0px)" >
-    <mesh src="resource/teapot.xml#mesh" />
+    <mesh src="resource/teapot.json />
   </group>
 </xml3d>
 ```
