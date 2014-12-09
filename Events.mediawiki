@@ -37,6 +37,12 @@ The progressLevel describes what content is exactly loaded:
 
 In the future there are plans that the "loadLevel" or "loadPriority" can be annotated for resources which will be reflected by the progressLevel and progressEvent.
 
+=== unsupported ===
+
+On elements: xml3d
+
+The unsupported event is fired if the current browser doesn't support XML3D.
+Calling e.preventDefault() during the event callback skips the generation of a warning within the HTML document.
 
 === canplaythrough ===
 
