@@ -23,6 +23,6 @@ The texture's pixel source is given by its children. Currently supported childre
 WebGL differentiates between textures that are power of two (POT texture) and those which are not (NPOT texture). For POT textures any of the above filter and wrapping parameters are allowed. For NPOT textures, however, wrapping has to be set to clamp and filtering has to be nearest or linear. XML3D will internally scale any NPOT texture to a POT texture if any of the filtering or wrapping parameters are set to an invalid value.
 
 ## Generation of Mipmaps
-Mipmaps are generated generated automatically if any of the filter parameters require mipmaps.
+Mipmaps are generated automatically if any of the set filter parameters require them.
 In case of an NPOT texture it will scaled appropriately.
 
