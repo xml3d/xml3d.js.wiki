@@ -1,0 +1,14 @@
+# Textures
+
+The `<texture>` tag specifies a texture in the XML3D scene. It may be used in `<shader>` elements, `<data>` elements and `<mesh>` elements. The  `<texture>` itself specifies the name, the wrapping parameters and the filtering parameters of the texture. The texture's pixel source is given by its children. Currently supported children are the HTML elements `<img>`, `<video>` and `<canvas>`.
+
+## Wrapping parameters
+
+
+
+## Filtering parameters
+
+| attribute | values                                                                                                    | default              | description |
+|-----------|-----------------------------------------------------------------------------------------------------------|----------------------|-------------|
+| filterMin | nearest,linear,nearest-mipmap-nearest, linear-mipmap-nearest, nearest-mipmap-linear, linear-mipmap-linear | linear-mipmap-linear |  Texture minifying function that is used whenever the pixel being textured maps to an area greater than one texture element. The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)           |
+| filterMag | nearest,linear,nearest-mipmap-nearest, linear-mipmap-nearest, nearest-mipmap-linear, linear-mipmap-linear | linear               |  Texture magnification function is used when the pixel being textured maps to an area less than or equal to one texture element . The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)          |
