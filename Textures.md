@@ -1,6 +1,9 @@
 # Textures
 
-The `<texture>` tag specifies a texture in the XML3D scene. It may be used in `<shader>` elements, `<data>` elements and `<mesh>` elements. The  `<texture>` itself specifies the name, the wrapping parameters and the filtering parameters of the texture. The texture's pixel source is given by its children. Currently supported children are the HTML elements `<img>`, `<video>` and `<canvas>`.
+The `<texture>` tag specifies a texture in the XML3D scene. It may be used in `<shader>` elements, `<data>` elements and `<mesh>` elements. The  `<texture>` itself specifies the name, the wrapping parameters and the filtering parameters of the texture. 
+
+## Pixel Source
+The texture's pixel source is given by its children. Currently supported children are the HTML elements `<img>`, `<video>` and `<canvas>`.
 
 ## Wrapping parameters
 | attribute | values        | default | description                                      |
