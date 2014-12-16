@@ -17,7 +17,7 @@ The texture's pixel source is given by its children. Currently supported childre
 | attribute | values                                                                                                    | default              | description |
 |-----------|-----------------------------------------------------------------------------------------------------------|----------------------|-------------|
 | filterMin | nearest,linear,nearest-mipmap-nearest, linear-mipmap-nearest, nearest-mipmap-linear, linear-mipmap-linear | linear-mipmap-linear |  Texture minifying function that is used whenever the pixel being textured maps to an area greater than one texture element. The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)           |
-| filterMag | nearest,linear |  Texture magnification function is used when the pixel being textured maps to an area less than or equal to one texture element . The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)          |
+| filterMag | nearest,linear | linear |  Texture magnification function is used when the pixel being textured maps to an area less than or equal to one texture element . The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)          |
 
 ## Power of Two Textures
 WebGL differentiates between textures that are power of two (POT texture) and those which are not (NPOT texture). For POT textures any of the above filter and wrapping parameters are allowed. For NPOT textures, however, wrapping has to be set to clamp and filtering has to be nearest or linear. XML3D will internally scale any NPOT texture to a POT texture if any of the filtering or wrapping parameters are set to an invalid value.
