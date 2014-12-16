@@ -15,3 +15,5 @@ The `<texture>` tag specifies a texture in the XML3D scene. It may be used in `<
 |-----------|-----------------------------------------------------------------------------------------------------------|----------------------|-------------|
 | filterMin | nearest,linear,nearest-mipmap-nearest, linear-mipmap-nearest, nearest-mipmap-linear, linear-mipmap-linear | linear-mipmap-linear |  Texture minifying function that is used whenever the pixel being textured maps to an area greater than one texture element. The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)           |
 | filterMag | nearest,linear,nearest-mipmap-nearest, linear-mipmap-nearest, nearest-mipmap-linear, linear-mipmap-linear | linear               |  Texture magnification function is used when the pixel being textured maps to an area less than or equal to one texture element . The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)          |
+
+## Generation of Mipmaps
