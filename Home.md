@@ -21,6 +21,7 @@ Find more detailed documentation about xml3d.js
 * [[Xflow]]
 * [[Light Shaders]]
 * [[Material Shaders]]
+* [[Textures]]
 * [[Events]]
 * [[Options]]
 * [[Rendering Internals]]
