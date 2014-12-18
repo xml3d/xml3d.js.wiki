@@ -1,7 +1,7 @@
 The `<mesh>` or the `<assetmesh>` are the two elements that lead to rendered geometry in a XML3D scene. The `<assetmesh>` has additional functionality for scope, for details refer to [Assets](https://github.com/xml3d/xml3d.js/wiki/Assets-and-Model). Otherwise, the definition of geometry is exactly the same as for the `<mesh>`, that is explained in more detail below:
 
 ## Mesh
-The `<mesh>` element defines a geometry in the transformation hierarchy. The mesh has a `type` attribute, which specifies the primitive the mesh attribute defines. Depending on the `type` attribute, the mesh has mandatory and optional data entries.
+The `<mesh>` element defines a geometry in the transformation hierarchy. The mesh has a `type` attribute, which specifies the primitive the mesh attribute defines. Depending on the `type` attribute, the mesh has mandatory and optional data entries. The entries described below, have a specific semantic for the description of the geometry. All other parameters end up as either vertex attributes (if they qualify in terms of number of entries) or as uniform parameters where they override parameters provided in the attached ´<shader>´.
 
 #### [type=triangle]
 A mesh of type triangle describes a triangle mesh (surprise!). It has a mandatory field positions that describes the positions of the vertices in object space.
@@ -39,6 +39,7 @@ Renders points.
   <int name="index">0 1 2 3 0 4 5 6 7 4 0 4 1 5 2 6 3 7</int>
   <int name="vertexCount">5 5 2 2 2 2</int>
   <float3 name="position"> -1 1 1 1 1 1 1 1 -1 -1 1 -1 -1 -1 1 1 -1 1 1 -1 -1 -1 -1 -1 </float3>
+  <!-- Color only requried for the attached material -->
   <float3 name="color">1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 0 1 0 0 0 1 0 0 1 </float3>
 </mesh>
 ````
