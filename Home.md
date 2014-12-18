@@ -16,6 +16,7 @@ Welcome to the xml3d.js wiki!
 
 Find more detailed documentation about xml3d.js
 * [[CSS Transformations]]
+* [[Geometry Definition]]
 * [[External Resources]]
 * [[Assets and Model]]
 * [[Xflow]]
