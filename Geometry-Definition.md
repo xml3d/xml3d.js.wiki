@@ -25,3 +25,26 @@ Renders points.
 | vertexCount | int    |           | If provided, the first `vertexCount` points are considered. What is first depends on if index is given or not.                                                                                                                                                                                                                                                                                                           |
 | boundingBox | float3 |           | Two positions in object space that define the min and max vertices of an axis-aligned bounding box. If provided, this annotated bounding box is used for all calculations where a bounding box is required (e.g. frustum culling). If not, the boundingBox is derived from the point's positions. For dynamic points, annotating the bounding box avoids xml3d.js has to perform the bounding box calculation per frame. |
 
+#### [type=linestrips]
+| name        | type   | mandatory | description                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|-------------|--------|:---------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| position    | float3 |     X     | The positions of the line strip's vertices in object space.                                                                                                                                                                                                                                                                                                                                                                  |
+| index       | int    |           | If provided, the index field defines the vertices of the line strips and vertices can be shared between multiple strips.                                                                                                                                                                                                                                                                                                     |
+| vertexCount | int    |           | XML3D will draw one strip for each entry in the provided `vertexCount` field. The number of each entry specifies the number of vertices should be used for the next strip. If not given, the vertices are rendered as a single strip.                                                                                                                                                                                        |
+| boundingBox | float3 |           | Two positions in object space that define the min and max vertices of an axis-aligned bounding box. If provided, this annotated bounding box is used for all calculations where a bounding box is required (e.g. frustum culling). If not, the boundingBox is derived from the line strips positions. For dynamic points, annotating the bounding box avoids xml3d.js has to perform the bounding box calculation per frame. |
+
+##### Example
+````html
+<mesh type="linestrips">
+  <int name="index">0 1 2 3 0 4 5 6 7 4 0 4 1 5 2 6 3 7</int>
+  <int name="vertexCount">5 5 2 2 2 2</int>
+  <float3 name="position"> -1 1 1 1 1 1 1 1 -1 -1 1 -1 -1 -1 1 1 -1 1 1 -1 -1 -1 -1 -1 </float3>
+  <float3 name="color">1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 0 1 0 0 0 1 0 0 1 </float3>
+</mesh>
+````
+
+#### [type=lines]
+TODO
+
+#### [type=trianglestrips]
+TODO
