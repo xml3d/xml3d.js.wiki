@@ -39,7 +39,7 @@ Renders points.
   <int name="index">0 1 2 3 0 4 5 6 7 4 0 4 1 5 2 6 3 7</int>
   <int name="vertexCount">5 5 2 2 2 2</int>
   <float3 name="position"> -1 1 1 1 1 1 1 1 -1 -1 1 -1 -1 -1 1 1 -1 1 1 -1 -1 -1 -1 -1 </float3>
-  <!-- Color only requried for the attached material -->
+  <!-- Color only required for the attached material -->
   <float3 name="color">1 0 0 1 0 0 1 1 0 1 1 0 0 1 0 0 1 0 0 0 1 0 0 1 </float3>
 </mesh>
 ````
