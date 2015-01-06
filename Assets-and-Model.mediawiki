@@ -93,7 +93,7 @@ Take aways:
 * An <code><asset></code> may include an arbitrary number of <code><assetdata></code> elements
 * Each <code><assetdata></code> defines generic data and is assigned with a '''name'''
 * Both <code><assetmesh></code> and <code><assetdata></code> may include the generic data of an <code><assetdata></code> element, by referring it by name within the ''includes'' attribute
-* It's possible to refer multiple <code><assetdata></code> entries by writing comma separated names within ''includes''.
+* It's possible to refer multiple <code><assetdata></code> entries by writing space separated names within ''includes''.
 
 === Extending assets ===
 
