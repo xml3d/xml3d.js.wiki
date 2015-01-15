@@ -2,6 +2,7 @@ Mouse related events are implemented using color picking. This involves renderin
 The solution to this problem is to use an Xflow operator (see below) on the mesh data to change the position of the mesh. This ensures that the picking implementation uses the correct data.
 For now, however, all xflow operators are run in JavaScript on the CPU. For huge meshes and complex calculations this can become a performance bottleneck. There is unfortunately no solution to this, except to not use mouse related events on meshes that have a custom vertex shader attached that changes its position.
 
+```
 Xflow.registerOperator("xflow.displace", {
     outputs: [{type: "float3", name: "position"}],
     params:  [
@@ -18,10 +19,13 @@ Xflow.registerOperator("xflow.displace", {
         }
     }
 });
-The operator has to be used in the markup like this:
+```
 
+The operator has to be used in the markup like this:
+```
 <mesh>
 <data compute="position = xflow.displace(oposition, height)">
 <!-- mesh data like position, normal, height and color goes here -->
 </data>
 </mesh>
+```
