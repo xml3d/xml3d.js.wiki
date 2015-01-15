@@ -1,4 +1,5 @@
 Mouse related events are implemented using color picking. This involves rendering all visible meshes with a specific uniform color. Afterwards the color underneath the mouse cursor is read back and the corresponding mesh is used as the event target. In general this works as expected, however, if custom shaders are involved things can become tricky. In case a custom vertex shader modifies the mesh position, for example displacement mapping, the final rendering and the picking result will differ because the picking implementation still uses the original mesh position for the colored rendering. 
+
 The solution to this problem is to use an Xflow operator (see below) on the mesh data to change the position of the mesh. This ensures that the picking implementation uses the correct data.
 For now, however, all xflow operators are run in JavaScript on the CPU. For huge meshes and complex calculations this can become a performance bottleneck. There is unfortunately no solution to this, except to not use mouse related events on meshes that have a custom vertex shader attached that changes its position.
 
