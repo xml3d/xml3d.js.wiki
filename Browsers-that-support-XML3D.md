@@ -3,9 +3,9 @@ xml3d.js is based on WebGL and JavaScript. Any browser that support these two te
 Most tested browsers are:
 * Chrome on Windows, Mac OS X and Android
 * Firefox on Windows, Mac OS X and Android
-* Opera on Android
+* Safari on iOS
 
-Brosers that are not yet supported despite claiming to support WebGL:
+Browsers that are not yet supported despite claiming to support WebGL:
 * Internet Explorer 11
 
 ## Issues ##
