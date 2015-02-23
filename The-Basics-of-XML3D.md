@@ -78,7 +78,7 @@ An this is what we get:
 
 ...That's not a teapot. There is just a red square on the upper half of the screen!
 
-Here is where 3D gets a bit complicated: The teapot __is__ there, it's just that its _scale_ and _position_ relative to your __viewpoint__ is rather badly chosen. 
+Here is where 3D gets a bit complicated: The teapot __is__ there, it's just that its _scale_ and _position_ relative to your __viewpoint__ are rather badly chosen. 
 
 __Why is that?__
 
