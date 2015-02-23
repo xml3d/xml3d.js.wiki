@@ -42,7 +42,7 @@ Alternatively, global options can be set via query string of the URL. Then the o
 | renderer-frontface
 | ccw
 | ccw, cw
-| Define, what is front side of a polygon
+| Define which side of a polygon is the front facing side.
 |- 
 | renderer-movement-aware-click-handler
 | false
