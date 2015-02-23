@@ -44,6 +44,21 @@ Alternatively, global options can be set via query string of the URL. Then the o
 | ccw, cw
 | Define, what is front side of a polygon
 |- 
+| renderer-movement-aware-click-handler
+| false
+| true, false
+| If true then a click event will only be generated if the mouse did not move between mousedown and mouseup. 
+|- 
+| renderer-mousemove-picking
+| true
+| true, false
+| Disabling this can help performance in scenes that don't require onmouseout and onmouseover events for rendered objects. 
+|- 
+| renderer-continuous
+| false
+| true, false
+| Setting this true will force the renderer to draw new frames at a continuous 30 fps. If false a new frame will only be drawn when something has changed.
+|- 
 |}
 === Per-element options ===
 Not yet available
