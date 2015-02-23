@@ -1,4 +1,4 @@
-xml3d.js has two predefined light shaders:
+xml3d.js has three predefined light shaders:
 
 === Point Light ===
 A simple point light with attenuation.
