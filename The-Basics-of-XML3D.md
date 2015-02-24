@@ -30,7 +30,7 @@ You can write XML3D for _3D content_:
 ```html
 <p>Following this paragraphs we will break the second dimension!</p>
 <xml3d>
-   <mesh src="yayVertices.xml" />
+   <mesh src="yayVertices.xml"></mesh>
 </xml3d>
 <p>... did you see it?</p>
 ```
@@ -68,7 +68,7 @@ Including the mesh is now fairly simple:
 
 ```html
 <xml3d>
-  <mesh src="resource/teapot.json" />
+  <mesh src="resource/teapot.json"></mesh>
 </xml3d>
 ```
 
@@ -91,8 +91,8 @@ Let's change the viewpoint to get some distance to the object. XML3D provides th
 
 ```html
 <xml3d>
-  <view position="0 0 100" />
-  <mesh src="resource/teapot.json" />
+  <view position="0 0 100"></view>
+  <mesh src="resource/teapot.json"></mesh>
 </xml3d>
 ```
 
@@ -111,9 +111,9 @@ To declare the transformation we can simply use  __CSS 3D Transformations__ :
 
 ```html
 <xml3d>
-  <view position="0 0 100" />
+  <view position="0 0 100"></view>
   <group  style="transform: translate3d(0px,-20px, 0px)" >
-    <mesh src="resource/teapot.json" />
+    <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
 ```
@@ -157,9 +157,9 @@ We do this using the _shader_ attribute of the ```<group>```:
     <float3 name="diffuseColor" >1 0.5 0</float3>
   </shader>
 
-  <view position="0 0 100" />
+  <view position="0 0 100"></view>
   <group shader="#orange" style="transform: translate3d(0px,-20px, 0px)" >
-    <mesh src="resource/teapot.json />
+    <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
 ```
@@ -181,9 +181,9 @@ For that we need a different kind of shader: a _phong shader_.
     <float3 name="diffuseColor" >1 0.5 0</float3>
   </shader>
 
-  <view position="0 0 100" />
+  <view position="0 0 100"></view>
   <group shader="#orangePhong" style="transform: translate3d(0px, -20px, 0px)" >
-    <mesh src="resource/teapot.json />
+    <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
 ```
@@ -235,11 +235,11 @@ The final scene looks like this:
     <float3 name="intensity" >1 1 1</float3>
   </lightshader>
 
-  <light shader="#light1" />
+  <light shader="#light1"></light>
 
-  <view position="0 0 100" />
+  <view position="0 0 100"></view>
   <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
-    <mesh src="resource/teapot.json" />
+    <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
 ```
@@ -281,14 +281,14 @@ Here the final document (don't forget to place the _teapot.json_ in the same fol
       <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
         <float3 name="intensity" >1 1 1</float3>
       </lightshader>
-      <light shader="#light1" />
+      <light shader="#light1"></light>
 
       <!-- Our viewpoint from where we see the 3D content -->
-      <view position="0 0 100" />
+      <view position="0 0 100"></view>
 
       <!-- Teapot. The one and only. Also orange. -->
       <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
-        <mesh src="resource/teapot.json" />
+        <mesh src="resource/teapot.json"></mesh>
       </group>
     </xml3d>
 </body>
