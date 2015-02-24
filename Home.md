@@ -11,6 +11,7 @@ Welcome to the xml3d.js wiki!
 ### Tutorials
 
 * [[The Basics of XML3D]]
+* [[Adding Interactivity With Event Listeners]]
 
 ### Documentation
 
