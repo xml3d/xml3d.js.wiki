@@ -44,7 +44,7 @@ After the previous tutorial our teapot scene now looks like this:
 </html>
 ```
 
-The first thing we'll do is add a function to be triggered each time the mouse pointer is over the teapot. Just like in HTML we can do this by adding an _onmouseover_ listener to teapot ```<mesh>```:
+The first thing we'll do is add a function to be triggered each time the mouse pointer is over the teapot. Just like in HTML we can do this by adding an _onmouseover_ listener to the teapot ```<mesh>```:
 
 ```javascript
 function mouseOverTeapot(event) {
