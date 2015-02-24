@@ -171,12 +171,12 @@ That's it for this time. The whole scene should now look like:
     <xml3d>
       <!-- The surface shader of our teapot: -->
       <shader id="orangePhong" script="urn:xml3d:shader:phong">
-        <float3 name="diffuseColor" >1 0.5 0</float3>
-        <float name="ambientIntensity" >0.5</float>
+        <float3 name="diffuseColor">1 0.5 0</float3>
+        <float name="ambientIntensity">0.5</float>
       </shader>
 	  <shader id="greenPhong" script="urn:xml3d:shader:phong">
-        <float3 name="diffuseColor" >0.1 0.8 0.1</float3>
-        <float name="ambientIntensity" >0.5</float>
+        <float3 name="diffuseColor">0.1 0.8 0.1</float3>
+        <float name="ambientIntensity">0.5</float>
       </shader>
 	  
 	  <!-- A transform to scale an object down to 80% of its original size -->
@@ -184,12 +184,12 @@ That's it for this time. The whole scene should now look like:
 
       <!-- Some light source in our scene -->
       <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
-        <float3 name="intensity" >1 1 1</float3>
+        <float3 name="intensity">1 1 1</float3>
       </lightshader>
-      <light shader="#light1" ></light>
+      <light shader="#light1"></light>
 
       <!-- Our viewpoint from where we see the 3D content -->
-      <view position="0 0 100" ></view>
+      <view position="0 0 100"></view>
 
       <!-- Teapot. The one and only. Also orange, and now sometimes green! -->
       <group onmousedown="mouseDown(event)" onmouseup="mouseUp(event)">
