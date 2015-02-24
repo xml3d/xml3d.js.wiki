@@ -167,6 +167,11 @@ XML3D.shaders.register("eyelight", {
     addDirectives: function(directives, lights, params) {
       // Add directives to the shader, depending on lights and parameters
     },
+    attributes: { // All vertex attributes and whether they're required
+        position: { required: true },
+        normal  : { required: true },
+        color   : null           //Optional
+    },
     uniforms: { // Used shader parameters with default values
         diffuseColor    : [1.0, 1.0, 1.0],
         emissiveColor   : [0.0, 0.0, 0.0],
