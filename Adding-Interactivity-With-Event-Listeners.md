@@ -1,6 +1,6 @@
 ## Introduction
 
-This tutorial builds on [The Basics of XML3D](https://github.com/xml3d/xml3d.js/wiki/The-Basics-of-XML3D) by adding some interactivity to our teapot scene through event listeners. 
+This tutorial builds on [[The Basics of XML3D]] by adding some interactivity to our teapot scene through event listeners. 
 This time around we'll cover:
 
 * Adding mouse event listeners to objects
