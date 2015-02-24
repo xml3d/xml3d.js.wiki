@@ -62,4 +62,4 @@ Note: this event can only be added via addEventListener, onended attribute does 
 
 On elements: xml3d
 
-The framedrawn event is fired each time a frame has finished drawing. The event.detail field contains statistical information about the frame, such as how many objects were rendered and the time in ms spent rendering the frame.
+The framedrawn event is fired each time a frame has finished drawing. The event.detail field contains statistical information about the frame, such as the number of objects rendered and the time in ms spent rendering the frame.
