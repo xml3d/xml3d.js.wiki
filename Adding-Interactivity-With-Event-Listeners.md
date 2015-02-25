@@ -103,7 +103,7 @@ function mouseOut(event) {
 
 By setting the ```<mesh>``` element's shader attribute back to empty string the ```<group>```'s orange shader will automatically apply again. 
 
-![Highlighting our teapot](http://xml3d.org/xml3d/tutorial/images/mouseover.gif)
+![Highlighting our teapot](http://xml3d.org/xml3d/tutorial/images/mouseoverlistener.gif)
 
 Just like in HTML, events fired by XML3D elements will bubble up through the ```<group>``` hierarchy all the way to the root ```<xml3d>``` element, unless they're canceled prematurely. This makes it easy to add, for example, a generic _mouseover_ listener to your scene that will highlight a selected object simply by adding it to a root ```<group>``` element. _event.target_ will always be set to the ```<mesh>``` element that generated the event, while _event.currentTarget_ will be the element that triggered the listener. 
 
@@ -141,7 +141,7 @@ function mouseUp(event) {
 
 As you can see the process is much the same as with our highlight shader. Because transformations stack the teapot will shrink when one of its parent groups (in this case the one with the _mousedown_ and _mouseup_ listeners) is given a smaller scaling. To revert it back to full size we just remove the reference to the scaling ```<transform>``` in the _mouseUp_ listener. 
 
-![Scaling our teapot](http://xml3d.org/xml3d/tutorial/images/click_listener.gif)
+![Scaling our teapot](http://xml3d.org/xml3d/tutorial/images/clicklistener.gif)
 
 Of course, we could have added this scaling directly to the teapot ```<mesh>``` element too.
 
