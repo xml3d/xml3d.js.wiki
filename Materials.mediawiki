@@ -1,5 +1,5 @@
 == Predefined shaders ==
-xml3d.js has three predefined shaders, which are probably sufficient for most of the use-cases. If not, it's easy to add custom shaders.
+xml3d.js has three predefined material models, which are probably sufficient for most of the use-cases. If not, it's easy to add custom shaders.
 
 === Matte ===
 Renders an object with a solid color, without taking into account any light sources.
