@@ -22,7 +22,7 @@ Find more detailed documentation about xml3d.js
 * [[Assets and Model]]
 * [[Xflow]]
 * [[Light Shaders]]
-* [[Material Shaders]]
+* [[Materials]]
 * [[Textures]]
 * [[Events]]
 * [[Options]]
