@@ -288,7 +288,7 @@ File '''external.xml''':
 Note: The external file can use local id references as well.
 
 === External Xflow Operators ===
-If your application uses custom Xflow operators these can also be loaded and registered with Xflow from external resources. To do this, simply include a <code><script></code> tag with a reference to a JavaScript file containing the operator in your <code><data></code> or <code><dataflow></code> elements that use this operator. For example:
+If your application uses custom Xflow operators these can also be loaded and registered with Xflow from external resources. To do this, simply include a <code><script></code> tag with a reference to a JavaScript file containing the operator definition in your <code><data></code> or <code><dataflow></code> elements that use this operator. For example:
 
 ==== Example #1 inside data elements ====
 ```xml
