@@ -2,11 +2,11 @@ XML3D supports several formats for external resources
 
 It is recommended to use external resources especially for large mesh data.
 
-## XML3D JSON Format ##
+=== XML3D JSON Format ===
 The XML3D JSON Format supports generic data content as declared with a <code><data></code> element.
 The format currently only supports integer, bool and float datatypes, but no textures.
 
-#### Definition ####
+==== Definition ====
 
 The format's structure with place holders:
 
@@ -50,13 +50,13 @@ The format's structure with place holders:
 Definitions of place holders:
 
 ; INPUT-NAME
-: Name of the input element, corresponding to the ```name``` attribute of XML3D Input elements.
+: Name of the input element, corresponding to the '''name''' attribute of XML3D Input elements.
 ; TYPE
 : Type of input element, corresponding to the tagname of XML3D Input elements (e.g. "int", "float", "float3", "float4x4" etc.)
 ; INPUT-DATA-ARRAY 
 : An array with the data of the input. Note: this data is provided as an array and not as string.
 ; INPUT-KEY
-: The key of the input element, corresponding to the ```key``` attribute of XML3D Input elements. The "key" object property can be omitted and will be 0 in that case.
+: The key of the input element, corresponding to the '''key''' attribute of XML3D Input elements. The "key" object property can be omitted and will be 0 in that case.
 
 
 ==== Examples #1 without sequences ====
@@ -109,7 +109,7 @@ File '''external.json''':
 }
 ```
 
-#### Examples #2 with sequences ####
+==== Examples #2 with sequences ====
 
 XML3D Code (Inline):
 ```xml
@@ -185,12 +185,12 @@ File '''resource/morphData.json''':
 }
 ```
 
-## XML3D XML Format ##
+=== XML3D XML Format ===
 XML3D supports external xml files. 
 The format of external XML files is identical to the XML3D code inside of (X)HTML documents.
-Any resource inside the XML3D scene graph that is referred via document id can be separated into external XML documents (with the exception of ```<view>```). This currently includes the elements ```<data>```, ```<proto>```, ```<shader>```, ```<lightshader>``` and ```<transform>```
+Any resource inside the XML3D scene graph that is referred via document id can be separated into external XML documents (with the exception of <code><view></code>). This currently includes the elements <code><data></code>, <code><proto></code>, <code><shader></code>, <code><lightshader></code> and <code><transform></code>
 
-#### Example #1 - Mesh with Shader ####
+==== Example #1 - Mesh with Shader ====
 
 XML3D Code (Inline):
 ```xml
@@ -238,7 +238,7 @@ File '''external.xml''':
 </xml3d>
 ```
 
-#### Example #2 - Base Data with submeshes ####
+==== Example #2 - Base Data with submeshes ====
 
 
 XML3D Code (Inline):
@@ -287,10 +287,10 @@ File '''external.xml''':
 
 Note: The external file can use local id references as well.
 
-## External Xflow Operators ##
-If your application uses custom Xflow operators these can also be loaded and registered with Xflow from external resources. To do this, simply include a ```<script>``` tag with a reference to a JavaScript file containing the operator in your ```<data>``` or ```<dataflow>``` elements that use this operator. For example:
+=== External Xflow Operators ===
+If your application uses custom Xflow operators these can also be loaded and registered with Xflow from external resources. To do this, simply include a <code><script></code> tag with a reference to a JavaScript file containing the operator in your <code><data></code> or <code><dataflow></code> elements that use this operator. For example:
 
-#### Example #1 inside data elements ####
+==== Example #1 inside data elements ====
 ```xml
 <data id="base" compute="position = xflow.randomizePositions(position)">
     <script name="xflow.randomizePositions" src="scripts/randomizePositions.js" type="text/javascript"></script>
@@ -298,7 +298,7 @@ If your application uses custom Xflow operators these can also be loaded and reg
 </data>
 ```
 
-#### Example #2 inside dataflow elements ####
+==== Example #2 inside dataflow elements ====
 ```xml
  <dataflow id="exampleData" out="position"> 
     <float3 param="true" name="position"></float3>
@@ -312,4 +312,4 @@ If your application uses custom Xflow operators these can also be loaded and reg
   </dataflow>
 ```
 
-Note the _name_ attribute of the script tag. This name _must_ match the name of the operator as it was registered (with _Xflow.registerOperator_). 
+Note the '''name''' attribute of the script tag. This name '''must''' match the name of the operator as it was registered (with '''Xflow.registerOperator'''). 
