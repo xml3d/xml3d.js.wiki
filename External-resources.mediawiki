@@ -312,4 +312,4 @@ If your application uses custom Xflow operators these can also be loaded and reg
   </dataflow>
 ```
 
-Note the '''name''' attribute of the script tag. This name '''must''' match the name of the operator as it was registered (with '''Xflow.registerOperator'''). 
+Note the ''name'' attribute of the script tag. This name must match the name of the operator as it was registered (with ''Xflow.registerOperator''). 
