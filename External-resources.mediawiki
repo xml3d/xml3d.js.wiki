@@ -290,6 +290,7 @@ Note: The external file can use local id references as well.
 === External Xflow Operators ===
 If your application uses custom Xflow operators these can also be loaded and registered with Xflow from external resources. To do this, simply include a ```<script>``` tag with a reference to a JavaScript file containing the operator in your ```<data>``` or ```<dataflow>``` elements that use this operator. For example:
 
+==== Example #1 inside data elements ====
 ```xml
 <data id="base" compute="position = xflow.randomizePositions(position)">
     <script name="xflow.randomizePositions" src="scripts/randomizePositions.js" type="text/javascript"></script>
@@ -297,6 +298,7 @@ If your application uses custom Xflow operators these can also be loaded and reg
 </data>
 ```
 
+==== Example #2 inside dataflow elements ====
 ```xml
  <dataflow id="exampleData" out="position"> 
     <float3 param="true" name="position"></float3>
