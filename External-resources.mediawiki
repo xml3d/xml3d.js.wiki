@@ -286,3 +286,28 @@ File '''external.xml''':
 ```
 
 Note: The external file can use local id references as well.
+
+=== External Xflow Operators ===
+If your application uses custom Xflow operators these can also be loaded and registered with Xflow from external resources. To do this, simply include a ```<script>``` tag with a reference to a JavaScript file containing the operator in your ```<data>``` or ```<dataflow>``` elements that use this operator. For example:
+
+```xml
+<data id="base" compute="position = xflow.randomizePositions(position)">
+    <script name="xflow.randomizePositions" src="scripts/randomizePositions.js" type="text/javascript"></script>
+    <data src="meshes/meshdata.xml#meshdata"></data>
+</data>
+```
+
+```xml
+ <dataflow id="exampleData" out="position"> 
+    <float3 param="true" name="position"></float3>
+    <float3 param="true" name="offset"></float3>
+    <script name="xflow.addA" src="scripts/addA.js" type="text/javascript"></script>
+    <script name="xflow.addB" src="scripts/addB.js" type="text/javascript"></script>	
+    <compute>
+        position = xflow.addA(position, offset);
+        position = xflow.addB(position, offset);				
+    </compute>
+  </dataflow>
+```
+
+Note the _name_ attribute of the script tag. This name _must_ match the name of the operator as it was registered (with _Xflow.registerOperator_). 
