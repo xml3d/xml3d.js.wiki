@@ -11,7 +11,7 @@ stats.domElement.style.left='0px';
 stats.domElement.style.top='0px';
 
 var targetElement = ...
-targetElement.style.position='realtive';
+targetElement.style.position='relative';
 targetElement.appendChild(stats.domElement);
 
 var myxml3d = document.getElementById("myxml3d");
