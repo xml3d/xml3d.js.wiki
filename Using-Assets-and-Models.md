@@ -21,7 +21,7 @@ Lets start by taking a quick look at the Asset format itself.
 
 ## The Asset format
 
-Resources: **TODO**
+Resources: [ciccio_asset.zip](http://xml3d.org/xml3d/tutorial/files/ciccio_asset.zip)
 
 The above zip archive above contains the data, textures and Asset file needed to create an instance of the Ciccio robot from the [FIcontent](http://mediafi.org/open-platforms/pervasive-games/) initiative in our scene. 
 
