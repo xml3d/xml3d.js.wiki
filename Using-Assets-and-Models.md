@@ -8,7 +8,6 @@ For this tutorial we'll be looking at the new [Asset and Model](https://github.c
 * The Asset format itself
 * Instantiating an Asset with a Model tag
 * Overwriting parts of the Asset from inside your scene
-* Driving an animation in the Asset
 
 ## Why use Assets?
 
@@ -153,8 +152,30 @@ Just for fun lets also change the color of his glass dome to red:
 
 ![Coloring our asset further](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
 
-Finally, lets use our knowledge of data overrides to drive an animation inside our Asset.
+One last note, we learned earlier that ```<asset>``` elements may be nested. In this case, to override something inside one of the nested assets we would need to re-create the hierarchy of ```<asset>``` elements inside our ```<model>``` tag, complete with their ```id```s, all the way down to the ```<assetdata>``` or ```<assetmesh>``` block that we want to override. 
 
-## Driving an Animation in the Asset
+That's it for this time. Our final scene now looks like this:
 
-
+```xml
+ <xml3d>
+    <transform id="ciccio_transform" scale="0.5 0.5 0.5"></transform>
+		
+    <!-- Our viewpoint from where we see the 3D content -->
+    <view position="0 0 40" ></view>
+		
+    <!-- Some light source in our scene -->
+    <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+        <float3 name="intensity" >1 1 1</float3>
+    </lightshader>
+    <light shader="#light1" ></light>
+	
+    <model src="ciccio.xml#ciccio" transform="#ciccio_transform">
+        <assetmesh name="armor">
+            <float3 name="emissiveColor">0.2 0.6 0.8</float3>
+        </assetmesh>
+        <assetmesh name="glass">
+            <float3 name="diffuseColor">1.0 0.2 0.2</float3>
+        </assetmesh>
+    </model>
+</xml3d>
+```
