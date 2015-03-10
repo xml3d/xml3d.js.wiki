@@ -9,6 +9,8 @@ For this tutorial we'll be looking at the new [Asset and Model](https://github.c
 * Instantiating an Asset with a Model tag
 * Overwriting parts of the Asset from inside your scene
 
+To convert your own models to the XML3D Asset format give this [Blender exporter](https://github.com/ksons/xml3d-blender-exporter) a try.
+
 ## Why use Assets?
 
 One of the difficulties in using the HTML DOM to describe a 3D scene is the sheer number of DOM elements required for large models with many individual meshes. Not only does this impact the memory footprint of the tab, but it makes editing the HTML file a pain. 
