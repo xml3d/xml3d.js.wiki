@@ -152,7 +152,7 @@ Just for fun lets also change the color of his glass dome to red:
 
 ![Coloring our asset further](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
 
-One last note, we learned earlier that ```<asset>``` elements may be nested. In this case, to override something inside one of the nested assets we would need to re-create the hierarchy of ```<asset>``` elements inside our ```<model>``` tag, complete with their ```id```s, all the way down to the ```<assetdata>``` or ```<assetmesh>``` block that we want to override. 
+One last note, we learned earlier that ```<asset>``` elements may be nested. In this case, to override something inside one of the nested assets we would need to re-create the hierarchy of ```<asset>``` elements inside our ```<model>``` tag, complete with their ```id``` attributes, all the way down to the ```<assetdata>``` or ```<assetmesh>``` block that we want to override. 
 
 That's it for this time. Our final scene now looks like this:
 
