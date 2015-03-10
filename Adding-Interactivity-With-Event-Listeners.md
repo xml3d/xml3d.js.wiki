@@ -121,7 +121,7 @@ Just for fun, we're going to add our _mousedown_ and _mouseup_ listeners to a ne
 </group>
 ```
 
-This time, instead of using a CSS transformation, lets use a ```<transform>``` element to change the teapot's scale:
+This time, instead of using a CSS transformation, lets add a ```<transform>``` element to the ```<defs>``` section of our document to change the teapot's scale:
 
 ```html
 <transform id="scaleSmaller" scale="0.8 0.8 0.8"></transform>
