@@ -97,3 +97,64 @@ Note: ```<assetdata>``` and ```<assetmesh>``` elements may not be nested.  ```<a
 
 ## Instantiating an Asset with a Model tag
 
+Now that the hard work is done, adding an instance of the Ciccio robot to a scene is quite easy:
+
+```xml
+<xml3d>
+    <transform id="ciccio_transform" scale="0.5 0.5 0.5"></transform>
+
+    <!-- Our viewpoint from where we see the 3D content -->
+    <view position="0 0 40"></view>
+
+    <!-- Some light source in our scene -->
+    <lightshader id="light1" script="urn:xml3d:lightshader:directional">
+        <float3 name="intensity">1 1 1</float3>
+    </lightshader>
+    <light shader="#light1"></light>
+
+    <model src="ciccio.xml#ciccio" transform="#ciccio_transform"></model>
+</xml3d>
+```
+
+As you can see, we now have a single ```<model>``` tag referencing the ```<asset>``` element in *ciccio.xml*. XML3D handles all the rest for us. 
+
+![Instantiating our asset](http://xml3d.org/xml3d/tutorial/images/asset_step1.jpg)
+
+## Overwriting parts of an Asset
+
+Lets liven our Ciccio up a bit with some brighter colors. To do this we're going to overwrite material colors from inside our scene. Lets start by making the emissive parts of his armor (the light grey, glowing bits) a nice shade of blue to match his glass dome:
+
+```xml
+<model src="ciccio.xml#ciccio" transform="#ciccio_transform">
+    <assetmesh name="armor">
+        <float3 name="emissiveColor">0.1936 0.636474 0.8</float3>
+    </assetmesh>
+</model>
+```
+
+![Coloring our asset](http://xml3d.org/xml3d/tutorial/images/asset_step2.jpg)
+
+This is where our ```name``` attributes come in handy. By creating an ```<assetmesh>``` element inside our ```<model>``` we are telling XML3D that we'd like to selectively replace certain data for this particular mesh. In this case we're replacing the ```emissiveColor``` of the mesh's material, but we could also replace, for example, certain mesh data if we wanted to. 
+
+Any overrides we make are local to the mesh, so even if this material were shared with many different meshes only this one would appear blue. This ability to selectively override data is one of the main strengths of the Xflow data system that XML3D uses. 
+
+Just for fun lets also change the color of his glass dome to red:
+
+```xml
+<model src="ciccio.xml#ciccio" transform="#ciccio_transform">
+    <assetmesh name="armor">
+        <float3 name="emissiveColor">0.2 0.6 0.8</float3>
+    </assetmesh>
+    <assetmesh name="glass">
+        <float3 name="diffuseColor">1.0 0.2 0.2</float3>
+    </assetmesh>
+</model>
+```
+
+![Coloring our asset further](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
+
+Finally, lets use our knowledge of data overrides to drive an animation inside our Asset.
+
+## Driving an Animation in the Asset
+
+
