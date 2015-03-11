@@ -13,9 +13,15 @@ To convert your own models to the XML3D Asset format give this [Blender exporter
 
 ## Why use Assets?
 
-One of the difficulties in using the HTML DOM to describe a 3D scene is the sheer number of DOM elements required for large models with many individual meshes. Not only does this impact the memory footprint of the tab, but it makes editing the HTML file a pain. 
+One of the difficulties in creating complex interactive 3D application is the rapidly growing amount of objects in the scene. In most cases, however, the application modifies a small subset 
+of all scene objects only. The other parts remain static or just change due to data dependencies (typically modeled with [[Xflow]]).
 
-Even when storing the mesh data in an external file (as we did with our teapot in [[The Basics of XML3D]]) we still need to create a ```<mesh>``` element for each part of the object. For a simple teapot this is easy, a single ```<mesh>``` is all we need, but consider a more complex object. A car may consist of many hundreds of individual meshes each with their own material, but we'd like to be able to treat it as a single model in our scene. 
+For example, consider a firetruck which consists of multiple meshes, materials and animations. You might want to have multiple firetrucks in your scene, but each instance should have individual animations (e.g. the angle of the wheels).
+
+XML3D Assets allow factoring logically distinct features into independent modules, or to put it simply: just put all parts of the firetruck into one asset. In contrast to other approaches, the firetruck asset remains configurable from outside. As you will see later, it's still possible to override parameters of the asset and thus to modify e.g. the appearance, the geometry meshes, and animations of each instance.
+
+Using external assets helps keeping the HTML document concise by only exposing those elements to the DOM that are actually required by the application. Since the memory footprint of DOM elements
+is still relatively high, one can additionally benefit from using assets.
 
 For this reason Assets were introduced to XML3D. By converting our complex object to the Asset format we can introduce an instance of it into our scene with a single ```<model>``` element. 
 
