@@ -160,7 +160,9 @@ Just for fun lets also change the color of his glass dome to red:
 
 ![Coloring our asset further](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
 
-One last note, we learned earlier that ```<asset>``` elements may be nested. In this case, to override something inside one of the nested assets we would need to re-create the hierarchy of ```<asset>``` elements inside our ```<model>``` tag, complete with their ```id``` attributes, all the way down to the ```<assetdata>``` or ```<assetmesh>``` block that we want to override. 
+We learned earlier that ```<asset>``` elements may be nested. In this case, to override something inside one of the nested assets we would need to re-create the hierarchy of ```<asset>``` elements inside our ```<model>``` tag, complete with their ```id``` attributes, all the way down to the ```<assetdata>``` or ```<assetmesh>``` block that we want to override. 
+
+**Note:** Currently, adding or removing an override for any part of an ```<asset>``` will cause the entire asset to be re-created internally. However changing the _value_ of an existing override (ie. changing the color inside one of the "diffuseColor" elements above) has no performance penalty. Bottom line: Assets were designed to be static in _structure_. If you need more flexibility it may be better to split your asset up into smaller pieces or to use the standard ```<mesh>``` and ```<data>``` system, which handles structure changes much more efficiently.
 
 That's it for this time. Our final scene now looks like this:
 
