@@ -7,8 +7,7 @@ The first half of this tutorial will serve as an introduction to Xflow and some 
 * Introduction to Xflow
 * Using Operators to change data
 * Combining a chain of Operators into a Dataflow
-* Ciccio's animation data
-* Driving the animation 
+* Animating Ciccio
 
 ## Introduction to Xflow
 
@@ -93,40 +92,31 @@ As you can imagine, chaining many operators together can quickly become confusin
 And we can do just that using Dataflows. Lets look at the skinning dataflow that we'll be using in the next steps to animate the Ciccio robot:
 
 ```xml
-<dataflow id="skinning" out="position, normal, boneXform">
-   <float3 param="true" name="position" ></float3>
-   <float3 param="true" name="normal" ></float3>
-   <int4   param="true" name="boneIdx" ></int4>
-   <float4 param="true" name="boneWeight" ></float4>
-
-   <int    param="true" name="boneParent" ></int>
-   <float3 param="true" name="bindTranslation" ></float3>
-   <float4 param="true" name="bindRotation" ></float4>
-
-   <float3 param="true" name="translation" ></float3>
-   <float4 param="true" name="rotation" ></float4>
-
-   <float  param="true" name="key" >0</float>
+<dataflow id="skinning" out="position, normal">
+   <float3 name="position" param="true" />
+   <float3 name="normal" param="true" />
+   <int4 name="boneIdx" param="true" />
+   <float4 name="boneWeight" param="true" />
+   <int name="boneParent" param="true" />
+   <float3 name="translation" param="true" />
+   <float4 name="rotation" param="true" />
+   <float4x4 name="inverseBindPose" param="true" />
+   <float name="key" param="true" />
    <compute>
-      bindPose = xflow.createTransformInv({translation: bindTranslation, rotation: bindRotation});
-      bindPose = xflow.forwardKinematicsInv(boneParent, bindPose);
-
-      rot = xflow.slerpSeq(rotation, key);
-      trans = xflow.lerpSeq(translation, key);
-      pose = xflow.createTransform({translation: trans, rotation: rot});
-      pose = xflow.forwardKinematics(boneParent, pose);
-
-      boneXform = xflow.mul(bindPose, pose);
-
-      normal = xflow.skinDirection(normal, boneIdx, boneWeight, boneXform);
-      position = xflow.skinPosition(position, boneIdx, boneWeight, boneXform);
+      rot       = xflow.slerpSeq(rotation, key);
+      trans     = xflow.lerpSeq(translation, key);
+      pose      = xflow.createTransform({translation: trans, rotation: rot});
+      pose      = xflow.forwardKinematics(boneParent, pose);
+      boneXform = xflow.mul(inverseBindPose, pose);
+      position  = xflow.skinPosition(position, boneIdx, boneWeight, boneXform);
+      normal    = xflow.skinDirection(normal, boneIdx, boneWeight, boneXform);
    </compute>
 </dataflow>
 ```
 
 For the first time we've defined value elements without any data in them. Normally this would generate an error in Xflow, but by annotating these elements with the ```param``` attribute we're essentially telling Xflow that this data will be supplied to the dataflow by the ```<data>``` element that uses it. Xflow then takes this data and applies the compute operations from top to bottom. 
 
-The end result will be the three data sets listed in the ```out``` attribute, _position_, _normal_ and _boneXform_.
+The end result will be the two data sets listed in the ```out``` attribute, _position_ and _normal_.
 
 By creating this dataflow template once we can now reference it from any ```<data>``` element (or even other ```<dataflow>``` elements) with one simple compute attribute:
 
@@ -136,7 +126,86 @@ By creating this dataflow template once we can now reference it from any ```<dat
 </data>
 ```
 
-Any element referencing this ```<data>``` element will "see" only the _position_, _normal_ and _boneXform_ outputs of the dataflow.
+Any element referencing this ```<data>``` element will "see" only the _position_ and _normal_ outputs of the dataflow.
 
-## Ciccio's animation data
+## Animating Ciccio
 
+Ciccio scene from the last tutorial: TODO
+
+Our meshes for the Ciccio robot already contain all the data necessary to create the skinning animation, but until now we've been missing the skinning dataflow which has been included in the .zip above. You'll find it in _dataflows.xml_. 
+
+First we'll need to apply this dataflow to the mesh data of our Ciccio robot. Lets open _ciccio.xml_ and do that now:
+
+```xml
+<!-- shared data -->
+<assetdata name="base" compute="dataflow['dataflows.xml#skinning']">
+   <data src="data/ciccio-mesh.xml#shared" />
+   <data src="data/ciccio-anims.xml#animation" />
+</assetdata>
+```
+
+Refreshing the page now will surprise us with some error messages from Xflow:
+
+```
+Xflow: operator xflow.lerpSeq: Input for key contains no data.
+Xflow: operator xflow.slerpSeq: Input for key contains no data.
+```
+
+While the _ciccio-mesh.xml_ and _ciccio-anims.xml_ files contain all the data necessary to create the animations we're still missing one key bit of information: the animation key. You'll notice it's listed as a parameter in the skinning dataflow above, and right now this parameter is missing.
+
+The animation key is our 'interface' to the animation. It lets us play the animation forwards or backwards, loop only certain sections of the animation or skip to any part of the animation. This is the only parameter that we need to override from inside our ```<model>``` tag. 
+
+Lets first add this missing element to our "base" assetdata:
+
+```xml
+<assetdata name="base" compute="dataflow['dataflows.xml#skinning']">
+   <float name="key">0.0</float>
+   <data src="data/ciccio-mesh.xml#shared" />
+   <data src="data/ciccio-anims.xml#animation" />
+</assetdata>
+```
+
+Refreshing the page now should clear the error messages, and we once again see our Ciccio robot from before. By changing the value of the key we can change his pose:
+
+```xml
+<float name="key">3.0</float>
+```
+
+IMAGE HERE
+
+Lets automate this to loop through all of his animations in sequence. First, we need to override this key from our ```<model>``` tag:
+
+```xml
+<model src="ciccio.xml#ciccio" transform="#ciccio_transform">
+   <assetdata name="base">
+      <float name="key" id="animationKey">0.0</float>
+   </assetdata>
+   <assetmesh name="armor">
+      <float3 name="emissiveColor">0.2 0.6 0.8</float3>
+   </assetmesh>
+   <assetmesh name="glass">
+      <float3 name="diffuseColor">1.0 0.2 0.2</float3>
+   </assetmesh>
+</model>
+```
+
+Refresh the page and you'll see Ciccio is now back to his original pose, verifying that the key value of 0.0 from our ```<model>``` is overriding the value of 3.0 inside our asset. 
+
+Now lets add a simple JavaScript function to our page to loop the key through the valid range of values. This range is of course specific to the model that we're animating, in this case it's defined by the range of "rotation" and "translation" keyframes defined in _ciccio-anims.xml_: between 0 and 16.875. 
+
+```html
+<script type="text/javascript">
+   var keyValue = 0.0;
+
+   function loopAnimationKey() {
+      keyValue = (keyValue + 0.05) % 17;
+      document.getElementById("animationKey").textContent = keyValue;
+   }
+
+   setInterval(loopAnimationKey, 30);
+</script>
+```
+
+IMAGE HERE
+
+And there we have it! Feel free to experiment with the key value. Or maybe add a second Ciccio to the scene with his own animation key. 
