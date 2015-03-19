@@ -214,4 +214,6 @@ Now lets add a simple JavaScript function to our page to loop the key through th
 
 ![The animated Ciccio](http://xml3d.org/xml3d/tutorial/images/animation_final.gif)
 
-And there we have it! Feel free to experiment with the key value. Or maybe add a second Ciccio to the scene with his own animation key. 
+And there we have it! Here we see the reactive nature of Xflow in action. By changing just one input parameter we trigger a re-evaluation of every piece of data that depends on it. What's more, this re-evaluation will only happen the next time the data is requested (for example when drawing the mesh for the next frame).
+
+Feel free to experiment with the key value, or maybe add a second Ciccio to the scene with his own animation key. 
