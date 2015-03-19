@@ -171,7 +171,7 @@ Refreshing the page now should clear the error messages, and we once again see o
 <float name="key">3.0</float>
 ```
 
-IMAGE HERE
+![Adding the animation key](http://xml3d.org/xml3d/tutorial/images/anim_override.jpg)
 
 Lets automate this to loop through all of his animations in sequence. First, we need to override this key from our ```<model>``` tag:
 
