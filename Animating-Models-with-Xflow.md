@@ -169,8 +169,6 @@ Lets first add this missing element to our "base" assetdata:
 
 Refreshing the page now should clear the error messages, and we once again see our Ciccio robot from before. 
 
-![Back to the original pose](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
-
 By changing the value of the key we can change his pose:
 
 ```xml
@@ -196,6 +194,8 @@ Lets automate this to loop through all of his animations in sequence. First, we 
 ```
 
 Refresh the page and you'll see Ciccio is now back to his original pose, verifying that the key value of 0.0 from our ```<model>``` is overriding the value of 3.0 inside our asset. 
+
+![Back to the original pose](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
 
 Now lets add a simple JavaScript function to our page to loop the key through the valid range of values. This range is of course specific to the model that we're animating, in this case it's defined by the range of "rotation" and "translation" keyframes defined in _ciccio-anims.xml_: between 0 and 16.875. 
 
