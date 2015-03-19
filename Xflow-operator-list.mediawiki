@@ -50,6 +50,16 @@ When using the resulting transformation on a vector, value1 is applied FIRST and
  @param  float4x4 value2  second transformation
  @return float4x4 result  multiplied transformation
 
+=== xflow.flipNormal ===
+
+Invert the supplied normals
+
+''' Signature '''
+ result = xflow.flipNormal(value)
+
+ @param float3      value       float3 value
+ @return float3     result      value * -1
+
 == Transformations ==
 
 === xflow.createTransform ===
