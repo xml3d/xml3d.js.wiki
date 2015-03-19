@@ -93,15 +93,15 @@ And we can do just that using Dataflows. Lets look at the skinning dataflow that
 
 ```xml
 <dataflow id="skinning" out="position, normal">
-   <float3 name="position" param="true" />
-   <float3 name="normal" param="true" />
-   <int4 name="boneIdx" param="true" />
-   <float4 name="boneWeight" param="true" />
-   <int name="boneParent" param="true" />
-   <float3 name="translation" param="true" />
-   <float4 name="rotation" param="true" />
-   <float4x4 name="inverseBindPose" param="true" />
-   <float name="key" param="true" />
+   <float3   name="position" param="true"></float3>
+   <float3   name="normal" param="true"></float3>
+   <int4     name="boneIdx" param="true"></int4>
+   <float4   name="boneWeight" param="true"></float4>
+   <int      name="boneParent" param="true"></int>
+   <float3   name="translation" param="true"></float3>
+   <float4   name="rotation" param="true"></float4>
+   <float4x4 name="inverseBindPose" param="true"></float4x4>
+   <float    name="key" param="true"></float>
    <compute>
       rot       = xflow.slerpSeq(rotation, key);
       trans     = xflow.lerpSeq(translation, key);
@@ -130,7 +130,7 @@ Any element referencing this ```<data>``` element will "see" only the _position_
 
 ## Animating Ciccio
 
-Ciccio scene from the last tutorial: TODO
+Ciccio scene from the last tutorial: [ciccio_animation.zip](http://xml3d.org/xml3d/tutorial/files/ciccio_animation.zip)
 
 Our meshes for the Ciccio robot already contain all the data necessary to create the skinning animation, but until now we've been missing the skinning dataflow which has been included in the .zip above. You'll find it in _dataflows.xml_. 
 
@@ -206,6 +206,6 @@ Now lets add a simple JavaScript function to our page to loop the key through th
 </script>
 ```
 
-IMAGE HERE
+![The animated Ciccio](http://xml3d.org/xml3d/tutorial/images/animation_final.gif)
 
 And there we have it! Feel free to experiment with the key value. Or maybe add a second Ciccio to the scene with his own animation key. 
