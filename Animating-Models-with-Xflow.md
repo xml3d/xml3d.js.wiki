@@ -167,7 +167,11 @@ Lets first add this missing element to our "base" assetdata:
 </assetdata>
 ```
 
-Refreshing the page now should clear the error messages, and we once again see our Ciccio robot from before. By changing the value of the key we can change his pose:
+Refreshing the page now should clear the error messages, and we once again see our Ciccio robot from before. 
+
+![Back to the original pose](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
+
+By changing the value of the key we can change his pose:
 
 ```xml
 <float name="key">3.0</float>
