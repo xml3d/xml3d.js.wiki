@@ -44,7 +44,7 @@ In this instance the ```<data>``` element does nothing more than collect the dat
 
 There's a lot going on here, but again each ```<data>``` element acts as a collector for the data beneath it. When we reference ```#simplePlane``` from another element we'll receive the same data that we did in the more simple representation... well, _almost_. 
 
-Notice that we've added another set of ```normal``` data with inverted values. Because Xflow evaluates in a bottom-up approach this second set of normals will overwrite our original normals, which we've stored one level deeper in the hierarchy. So the end result when referencing ```#simplePlane``` will be our original plane mesh with flipped normals. 
+Notice that we've added another set of ```normal``` data with inverted values. Because Xflow evaluates in a bottom-up approach this second set of normals will override our original normals, which we've stored one level deeper in the hierarchy. So the end result when referencing ```#simplePlane``` will be our original plane mesh with flipped normals. 
 
 This is one of the core concepts in Xflow. Each level of the hierarchy can change, add or remove data without destroying the original.
 
