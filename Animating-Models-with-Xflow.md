@@ -132,6 +132,8 @@ Any element referencing this ```<data>``` element will "see" only the _position_
 
 Ciccio scene from the last tutorial: [ciccio_animation.zip](http://xml3d.org/xml3d/tutorial/files/ciccio_animation.zip)
 
+![Ciccio as of the last tutorial](http://xml3d.org/xml3d/tutorial/images/asset_step3.jpg)
+
 Our meshes for the Ciccio robot already contain all the data necessary to create the skinning animation, but until now we've been missing the skinning dataflow which has been included in the .zip above. You'll find it in _dataflows.xml_. 
 
 First we'll need to apply this dataflow to the mesh data of our Ciccio robot. Lets open _ciccio.xml_ and do that now:
