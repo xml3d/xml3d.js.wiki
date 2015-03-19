@@ -13,6 +13,7 @@ Welcome to the xml3d.js wiki!
 * [[The Basics of XML3D]]
 * [[Adding Interactivity With Event Listeners]]
 * [[Using Assets and Models]]
+* [[Animating Models with Xflow]]
 
 ### Documentation
 
