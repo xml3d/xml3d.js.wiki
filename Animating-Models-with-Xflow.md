@@ -204,7 +204,7 @@ Now lets add a simple JavaScript function to our page to loop the key through th
    var keyValue = 0.0;
 
    function loopAnimationKey() {
-      keyValue = (keyValue + 0.05) % 17;
+      keyValue = (keyValue + 0.05) % 16.875;
       document.getElementById("animationKey").textContent = keyValue;
    }
 
