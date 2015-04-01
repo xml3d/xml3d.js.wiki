@@ -1,5 +1,5 @@
 ## General Issues ##
-* A valid XHTML Doctype **must ** be provided in XHTML documents, otherwise event listeners may not work correctly.
+* A valid XHTML Doctype **must** be provided in XHTML documents, otherwise event listeners may not work correctly.
 
 ## Platform Specific ##
 
