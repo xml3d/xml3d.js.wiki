@@ -31,6 +31,7 @@ Find more detailed documentation about xml3d.js
 * [[Rendering Internals]]
 
 ### How-Tos
+* [[Migrate to XML3D 5.0]]
 * [[How to add a frame counter to XML3D?]]
 * [[Format XML3D nicely?]]
 
