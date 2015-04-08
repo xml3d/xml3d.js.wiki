@@ -4,3 +4,10 @@ The 5.0 release of XML3D is not backwards compatible to 4.x. Here is a list of c
 activeview, fieldofview, wraps, wrapt, wrapu, filtermin, filtermax, filtermip, scaleorientation
 * You can still use ```getAttribute``` and ```setAttribute``` with camel-cased names (eg. setAttribute("fieldOfView", 0.5) ). These will automatically be lowercased in XML3D 5.0
 * Element properties (eg. viewElement.fieldOfView) are still camel-cased. 
+
+### getBoundingBox() changed ###
+getBoundingBox() is no longer available on ```xml3d```, ```group```, ```mesh``` and ```model``` elements. There are now two separate functions available:
+* getLocalBoundingBox() - Get the bounding box of the element in object space
+* getWorldBoundingBox() - Get the bounding box of the element in world space (including all parent transformations).
+
+If you are using getBoundingBox() now you should choose one of the two new functions instead, depending on what kind of bounding box you need.
