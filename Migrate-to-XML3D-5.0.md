@@ -2,5 +2,5 @@ The 5.0 release of XML3D is not backwards compatible to 4.x. Here is a list of c
 
 ### Change all previously camel-cased attribute names to lowercase ###
 activeview, fieldofview, wraps, wrapt, wrapu, filtermin, filtermax, filtermip, scaleorientation
-* You can still use getAttribute and setAttribute with camel-cased names (eg. setAttribute("fieldOfView", 0.5) ). These will automatically be lowercased in XML3D 5.0
+* You can still use ```getAttribute``` and ```setAttribute``` with camel-cased names (eg. setAttribute("fieldOfView", 0.5) ). These will automatically be lowercased in XML3D 5.0
 * Element properties (eg. viewElement.fieldOfView) are still camel-cased. 
