@@ -11,3 +11,6 @@ getBoundingBox() is no longer available on ```xml3d```, ```group```, ```mesh``` 
 * getWorldBoundingBox() - Get the bounding box of the element in world space (including all parent transformations).
 
 If you are using getBoundingBox() now you should choose one of the two new functions instead, depending on what kind of bounding box you need.
+
+### ```<view>``` element "perspective" attribute is now "projection" ###
+This attribute was renamed for clarity. Like before it should contain a URI to a ```<data>``` element with a ```<float4x4>``` value element named "projection". The supplied matrix will replace the camera's projection matrix.
