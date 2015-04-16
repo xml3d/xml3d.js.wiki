@@ -14,3 +14,12 @@ If you are using getBoundingBox() now you should choose one of the two new funct
 
 ### ```<view>``` element "perspective" attribute is now "projection" ###
 This attribute was renamed for clarity. Like before it should contain a URI to a ```<data>``` element with a ```<float4x4>``` value element named "projection". The supplied matrix will replace the camera's projection matrix.
+
+### No ``<lightshader>`` anymore
+The definition of lights has changed in XML3D 5.0 (see [this issue](https://github.com/xml3d/xml3d.js/issues/111)). The simplest way migrating is to 
+* Move the value of the lightshader's ``script`` attribute to the lights ``model`` attribute (specifying the light model)
+* Rename ``urn:xml3d:lightshader:xxx`` to ``urn:xml3d:light:xxx`` in the light model defintion
+* Rename the ``<lightshader>`` element to ``<data>``
+* Rename the light's ``shader`` attribute to ``src``
+
+Voilà!
