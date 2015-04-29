@@ -12,10 +12,10 @@ This Wiki page collects ways to convert existing content and ways to export exis
 
 ### Feature comparison
 
-|                        | XML3D Versions | Assets    | Materials | Rigid Body Animations | Skeletal Animations |
-|------------------------|----------------|-----------|-----------|-----------------------|---------------------|
-| ATLAS                  |                | yes (xml) |           |                       |                     |
-| xml3d-blender-exporter | 4.8, 4.9       | yes (xml) | phong     | no                    | yes                 |
-| Cinema4D-Exporter      |                | no        |           |                       | no                  |
+| | Development | XML3D Versions | Assets    | Materials | Rigid Body Animations | Skeletal Animations |
+|------|:------:|----------------|:-----------:|:----------:|:--------------------:|:---------------------:|
+| ATLAS                  |  active |             | yes (xml) |           |                       |                     |
+|  [xml3d-blender-exporter](https://github.com/ksons/xml3d-blender-exporter) | active | 4.8, 4.9       | yes (xml) | phong     | no                    | yes                 |
+| [Cinema4D-Exporter](https://github.com/xml3d/Cinema4D-Exporter)      |                | no        |           |                       | no                  |
 
 
