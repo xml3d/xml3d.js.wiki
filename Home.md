@@ -36,7 +36,7 @@ Find more detailed documentation about xml3d.js
 * [[Format XML3D nicely?]]
 
 ### Content
-* [[Converting existing content]]
+* [[Converting models to XML3D]]
 
 ## XML3D for Developers
 
