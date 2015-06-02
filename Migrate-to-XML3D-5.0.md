@@ -1,25 +1,30 @@
 The 5.0 release of XML3D is not backwards compatible to 4.x. Here is a list of changes you have to apply to your scene to migrate to version 5.0:
 
-### Change all previously camel-cased attribute names to lowercase ###
+## Change all previously camel-cased attribute names to lowercase ##
 activeview, fieldofview, wraps, wrapt, wrapu, filtermin, filtermax, filtermip, scaleorientation
 * You can still use ```getAttribute``` and ```setAttribute``` with camel-cased names (eg. setAttribute("fieldOfView", 0.5) ). These will automatically be lowercased in XML3D 5.0
 * Element properties (eg. viewElement.fieldOfView) are still camel-cased. 
 
-### getBoundingBox() changed ###
+## getBoundingBox() changed ##
 getBoundingBox() is no longer available on ```xml3d```, ```group```, ```mesh``` and ```model``` elements. There are now two separate functions available:
 * getLocalBoundingBox() - Get the bounding box of the element in object space
 * getWorldBoundingBox() - Get the bounding box of the element in world space (including all parent transformations).
 
 If you are using getBoundingBox() now you should choose one of the two new functions instead, depending on what kind of bounding box you need.
 
-### ```<view>``` element "perspective" attribute is now "projection" ###
+## ```<view>``` element "perspective" attribute is now "projection" ##
 This attribute was renamed for clarity. Like before it should contain a URI to a ```<data>``` element with a ```<float4x4>``` value element named "projection". The supplied matrix will replace the camera's projection matrix.
 
-### No ``<lightshader>`` anymore
+## No ``<lightshader>`` anymore
 The definition of lights has changed in XML3D 5.0 (see [this issue](https://github.com/xml3d/xml3d.js/issues/111)). The simplest way migrating is to 
 * Move the value of the lightshader's ``script`` attribute to the lights ``model`` attribute (specifying the light model)
 * Rename ``urn:xml3d:lightshader:xxx`` to ``urn:xml3d:light:xxx`` in the light model defintion
 * Rename the ``<lightshader>`` element to ``<data>``
 * Rename the light's ``shader`` attribute to ``src``
+
+## Texture sampling parameters changed
+The ``texture`` attributes to configure the texture sampling were not HTML5 compliant and thus we changed the names and merged some of them:
+* ``warpS`` and ``wrapT`` have been merged to ``wrap``. Specify the wrap type (clamp, repeat) for s and t direction in order or just one value for the same wrap type in all directions
+* ``filterMin`` and ``filerMag`` have been merged to ``filter``. Specify the filtering first for minification then for magnification (e.g. ``filter="linear-mipmap-linear linear"``). 
 
 Voilà!
