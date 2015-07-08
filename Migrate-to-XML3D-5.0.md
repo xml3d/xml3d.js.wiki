@@ -27,4 +27,30 @@ The ``texture`` attributes to configure the texture sampling were not HTML5 comp
 * ``warpS`` and ``wrapT`` have been merged to ``wrap``. Specify the wrap type (clamp, repeat) for s and t direction in order or just one value for the same wrap type in all directions
 * ``filterMin`` and ``filerMag`` have been merged to ``filter``. Specify the filtering first for minification then for magnification (e.g. ``filter="linear-mipmap-linear linear"``). 
 
+## Visibility is now set via CSS
+Instead of setting the visibility via attribute like this
+  <mesh src="teapot.json" visibility="false"></mesh>
+
+One can use the CSS ```display``` property now:
+
+``<mesh src="teapot.jsons" style="display: none;"></mesh>``
+
+or
+
+``document.querySelector("mesh").display = "none";``
+
+or (given there is a CSS style seletor setting class hidden)
+
+``<mesh src="teapot.jsons" class="hidden"></mesh>``
+
+or using jQuery:
+
+``
+$("mesh").hide(); // Hide all meshes
+$("mesh").toggle(); // Toggle visibility of meshes
+``
+
+Default is to inherit the display value from the parent element. Works for ```<xml3d>```, ```<group>```, ```<mesh>```, and ```<model>```.
+To migrate from 4.9, just change all occurances of ```visibility="false"``` to ```style="display: none;"```.
+
 Voilà!
