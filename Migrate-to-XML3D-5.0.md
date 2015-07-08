@@ -33,22 +33,24 @@ Instead of setting the visibility via attribute like this
 
 One can use the CSS ```display``` property now:
 
-``<mesh src="teapot.jsons" style="display: none;"></mesh>``
-
+```html
+<mesh src="teapot.jsons" style="display: none;"></mesh>
+```
 or
+```javascript
+document.querySelector("mesh").style.display = "none";
+```
+or (given there is a CSS style seletor setting class ```hidden```)
 
-``document.querySelector("mesh").display = "none";``
-
-or (given there is a CSS style seletor setting class hidden)
-
-``<mesh src="teapot.jsons" class="hidden"></mesh>``
-
+```html
+<mesh src="teapot.jsons" class="hidden"></mesh>
+```
 or using jQuery:
 
-``
+```javascript
 $("mesh").hide(); // Hide all meshes
 $("mesh").toggle(); // Toggle visibility of meshes
-``
+```
 
 Default is to inherit the display value from the parent element. Works for ```<xml3d>```, ```<group>```, ```<mesh>```, and ```<model>```.
 To migrate from 4.9, just change all occurances of ```visibility="false"``` to ```style="display: none;"```.
