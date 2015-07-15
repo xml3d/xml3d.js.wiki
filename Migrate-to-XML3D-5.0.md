@@ -56,3 +56,6 @@ Default is to inherit the display value from the parent element. Works for ```<x
 To migrate from 4.9, just change all occurances of ```visibility="false"``` to ```style="display: none;"```.
 
 Voilà!
+
+## Math types have been replaced
+XML3DRotation, XML3DVec3, XML3DBox, XML3DMatrix and XML3DRay are no longer available. New math types have been implemented that should be easier to work with and offer more functionality. For a full list and API description of the new math types see the [XML3D 5.0 specification](http://xml3d.org/xml3d/specification/5.0/#datatypes).
