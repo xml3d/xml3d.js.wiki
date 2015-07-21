@@ -23,6 +23,9 @@ We also have a [Gist for xml3d.js boilerplate code](https://gist.github.com/lach
 * Always add the xml3d.js library first for all JavaScript libraries! (Yes, even before jquery.) 
 * All XML3D elements, including the <xml3d> element currently only support '''inline style properties''' with the style attribute
 
+## Using XML3D locally
+XML3D, like all WebGL based frameworks, will not work properly when served from a filesystem! If you want to develop XML3D websites locally on your machine you should do it through a local HTTP server like [Wamp](http://www.wampserver.com/en/), [Apache](http://httpd.apache.org/) or a simple [Node.js web server](https://www.npmjs.com/package/http-server). [Python](https://www.python.org/) also includes [a simple built-in HTTP server](http://www.pythonforbeginners.com/modules-in-python/how-to-use-simplehttpserver/).
+
 ## Write XML3D 
 
 XML3D is an extension to **HTML**. It defines a small set of elements that allow you to add 3D content inside your web document.
