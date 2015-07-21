@@ -13,6 +13,8 @@ Requirements of this tutorial:
 
 * Basic understanding of HTML, CSS and JavaScript
 
+## Using XML3D locally
+XML3D, like all WebGL based frameworks, will not work properly when served from a filesystem! If you want to develop XML3D websites locally on your machine you should do it through a local HTTP server like [Wamp](http://www.wampserver.com/en/), [Apache](http://httpd.apache.org/) or a simple [Node.js web server](https://www.npmjs.com/package/http-server). 
 
 ## First steps
 
