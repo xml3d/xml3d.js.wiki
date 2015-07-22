@@ -127,9 +127,9 @@ As you can see, we now have a single ```<model>``` tag referencing the ```<asset
 
 ![Instantiating our asset](http://xml3d.org/xml3d/tutorial/images/asset_step1.jpg)
 
-## Overwriting parts of an Asset
+## Overriding parts of an Asset
 
-Lets liven our Ciccio up a bit with some brighter colors. To do this we're going to overwrite material colors from inside our scene. Lets start by making the emissive parts of his armor (the light grey, glowing bits) a nice shade of blue to match his glass dome:
+Lets liven our Ciccio up a bit with some brighter colors. To do this we're going to override material colors from inside our scene. Lets start by making the emissive parts of his armor (the light grey, glowing bits) a nice shade of blue to match his glass dome:
 
 ```xml
 <model src="ciccio.xml#ciccio" transform="#ciccio_transform">
