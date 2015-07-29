@@ -12,8 +12,25 @@ getBoundingBox() is no longer available on ```xml3d```, ```group```, ```mesh``` 
 
 If you are using getBoundingBox() now you should choose one of the two new functions instead, depending on what kind of bounding box you need.
 
-## ```<view>``` element "perspective" attribute is now "projection" ##
-This attribute was renamed for clarity. Like before it should contain a URI to a ```<data>``` element with a ```<float4x4>``` value element named "projection". The supplied matrix will replace the camera's projection matrix.
+## ```<view>``` element is configurable now ##
+The ```view``` element used to have a fieldOfView parameter to configure the perspective camera model that was used internally. Alternatively, one could use Xflow to set the projection matrix using the projection attribute.
+With 5.0, the view element is configurable similar to ```light``` and ```mesh```.  One can set the camera model using the model attribute. Default is ```urn:xml3d:view:perspective```. The ```fieldofview``` attribute is replaced by the ```fovVertical``` parameter:
+
+```html
+   <!-- Old way -->
+   <view fieldofview="0.87"></view>
+   <!-- New way -->
+   <view>
+      <float name="fovVertical">0.87</float>
+   </view>
+```  
+The perspective camera model has additional parameters now one can configure (e.g. far, near). The  ```projection``` attribute has been removed. Instead there is the ```urn:xml3d:view:projective``` camera model that accepts a ```projectionMatrix``` which can be the result of an Xflow graph:
+
+```html
+   <view model="urn:xml3d:view:perspective">
+      <float4x4 name="projectionMatrix">...</float4x4>
+   </view>
+```  
 
 ## No ``<lightshader>`` anymore
 The definition of lights has changed in XML3D 5.0 (see [this issue](https://github.com/xml3d/xml3d.js/issues/111)). The simplest way migrating is to 
