@@ -13,7 +13,7 @@ getBoundingBox() is no longer available on ```xml3d```, ```group```, ```mesh``` 
 If you are using getBoundingBox() now you should choose one of the two new functions instead, depending on what kind of bounding box you need.
 
 ## ```<view>``` element transformation changed ##
-The ```<view>``` element was transformable using its ```position``` and  ```orientation``` attributes. These attributes got removed. Instead, the ```<view>``` element is transformable just like ```<group>```, ```<mesh>`` and other elements using either CSS 3D Transforms or a reference to a ```<transform>``` element or to a dataflow graph using the ```<transform>``` attribute. The old ```position``` and  ```orientation``` attributes can easily be transformed:
+The ```<view>``` element was transformable using its ```position``` and  ```orientation``` attributes. These attributes got removed. Instead, the ```<view>``` element is transformable just like ```<group>```, ```<mesh>``` and other elements using either CSS 3D Transforms or a reference to a ```<transform>``` element or to a dataflow graph using the ```<transform>``` attribute. The old ```position``` and  ```orientation``` attributes can easily be transformed:
 
 ```html
    <!-- Old way -->
