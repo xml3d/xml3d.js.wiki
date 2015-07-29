@@ -12,6 +12,16 @@ getBoundingBox() is no longer available on ```xml3d```, ```group```, ```mesh``` 
 
 If you are using getBoundingBox() now you should choose one of the two new functions instead, depending on what kind of bounding box you need.
 
+## ```<view>``` element transformation changed ##
+The ```<view>``` element was transformable using its ```position``` and  ```orientation``` attributes. These attributes got removed. Instead, the ```<view>``` element is transformable just like ```<group>```, ```<mesh>`` and other elements using either CSS 3D Transforms or a reference to a ```<transform>``` element or to a dataflow graph using the ```<transform>``` attribute. The old ```position``` and  ```orientation``` attributes can easily be transformed:
+
+```html
+   <!-- Old way -->
+   <view position="1 2 3" orientation="0 1 0 1.57"></view>
+   <!-- New way -->
+   <view style="transform: translate3d(1px, 2px, 3px) rotate3d(0, 1, 0, 90deg);"></view>
+```  
+
 ## ```<view>``` element is configurable now ##
 The ```view``` element used to have a fieldOfView parameter to configure the perspective camera model that was used internally. Alternatively, one could use Xflow to set the projection matrix using the projection attribute.
 With 5.0, the view element is configurable similar to ```light``` and ```mesh```.  One can set the camera model using the model attribute. Default is ```urn:xml3d:view:perspective```. The ```fieldofview``` attribute is replaced by the ```fovVertical``` parameter:
