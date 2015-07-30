@@ -12,6 +12,23 @@ getBoundingBox() is no longer available on ```xml3d```, ```group```, ```mesh``` 
 
 If you are using getBoundingBox() now you should choose one of the two new functions instead, depending on what kind of bounding box you need.
 
+## ```<xml3d>``` activeView renamed to view ##
+To get rid of unnecessary camel-case attributes, we renamed ```activeView``` to just ```view``` in  ```<xml3d>``` elements:
+```html
+   <!-- Old way -->
+   <xml3d activeView="#defaultView">...</xml3d>
+   <!-- New way -->
+   <xml3d view="#defaultView">...</xml3d>
+```  
+
+Also, the IDL value of view is 'view' now, if no attribute is set. This way, you can get the active view by using querySelector on the ```<xml3d>``` element (selecting first view if no attribute is given):
+```javascript
+   var xml3d = document.querySelector("xml3d"); 
+   var view = xml3d.querySelector(xml3d.view); 
+```  
+
+
+
 ## ```<view>``` element transformation changed ##
 The ```<view>``` element was transformable using its ```position``` and  ```orientation``` attributes. These attributes got removed. Instead, the ```<view>``` element is transformable just like ```<group>```, ```<mesh>``` and other elements using either CSS 3D Transforms or a reference to a ```<transform>``` element or to a dataflow graph using the ```<transform>``` attribute. The old ```position``` and  ```orientation``` attributes can easily be transformed:
 
