@@ -27,6 +27,15 @@ Also, the IDL value of view is 'view' now, if no attribute is set. This way, you
    var view = xml3d.querySelector(xml3d.view); 
 ```  
 
+## ```<shader>``` element renamed to ```<material>``` ##
+In XML3D we have distinguishable concepts for materials (the former shader element and [shade.js]()) and for vertex and general data processing (Xflow). Both may end up in a generated shader. Thus ```<shader>``` is misleading as it concerns the material aspect only and we decided to rename it to ```<material>```. The URNs that reference the predefined material models have been renamed accordingly. Additionally, the ```script``` attribute has been renamed to ```model`` because it references the material model to use:
+
+```html
+   <!-- Old way -->
+   <shader script="urn:xml3d:shader:phong">...</shader>
+   <!-- New way -->
+   <material model="urn:xml3d:material:phong">...</material>
+``` 
 
 
 ## ```<view>``` element transformation changed ##
