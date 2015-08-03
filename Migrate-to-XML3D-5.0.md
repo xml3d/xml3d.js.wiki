@@ -75,6 +75,9 @@ The definition of lights has changed in XML3D 5.0 (see [this issue](https://gith
 * Rename the ``<lightshader>`` element to ``<data>``
 * Rename the light's ``shader`` attribute to ``src``
 
+## Spotlight 'falloffAngle' renamed to 'cutoffAngle'
+The parameter ```falloffAngle``` was renamed to ```cutoffAngle```. No change to functionality so a simple find/replace is all that's needed to update a scene. 
+
 ## Texture sampling parameters changed
 The ``texture`` attributes to configure the texture sampling were not HTML5 compliant and thus we changed the names and merged some of them:
 * ``warpS`` and ``wrapT`` have been merged to ``wrap``. Specify the wrap type (clamp, repeat) for s and t direction in order or just one value for the same wrap type in all directions
