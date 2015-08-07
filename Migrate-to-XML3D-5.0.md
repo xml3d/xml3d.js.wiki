@@ -122,3 +122,23 @@ If your scene used the old math types in Javascript it will need to be adjusted 
 Referencing another Xflow node through the ```src``` attribute no longer causes all child nodes to be ignored. Instead the referenced node is now treated as an implicit first child of the referencing node.
 
 This change shouldn't impact the majority of scenes, but you should check for instances of Xflow elements (eg. ```<data>``` or ```<mesh>```) with a ```src``` attribute _and_ having child nodes. To get the same behavior as before simply delete the child nodes in these cases. 
+
+## 'meshTransform' is no longer supported
+Before 5.0 it was possible to specify a transformation matrix for a mesh or an assetmesh in the following way:
+```
+<mesh>
+   <float4x4 name="meshTransform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</float4x4>
+</mesh>
+```
+This is no longer supported. Instead you should either provide the matrix with a CSS transform:
+```
+<mesh style="transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)">
+</mesh>
+```
+Or using the ```transform``` attribute to reference a ```data``` element that contains a float4x4 with name 'transform':
+```
+<data id="myTransform">
+   <float4x4 name="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</float4x4>
+</data>
+<mesh transform="#myTransform"></mesh>
+```
