@@ -63,7 +63,7 @@ With 5.0, the view element is configurable similar to ```light``` and ```mesh```
 The perspective camera model has additional parameters now one can configure (e.g. far, near). The  ```projection``` attribute has been removed. Instead there is the ```urn:xml3d:view:projective``` camera model that accepts a ```projectionMatrix``` which can be the result of an Xflow graph:
 
 ```html
-   <view model="urn:xml3d:view:perspective">
+   <view model="urn:xml3d:view:projective">
       <float4x4 name="projectionMatrix">...</float4x4>
    </view>
 ```  
