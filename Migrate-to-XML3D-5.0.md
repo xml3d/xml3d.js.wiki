@@ -113,10 +113,12 @@ To migrate from 4.9, just change all occurances of ```visibility="false"``` to `
 
 Voilà!
 
-## Math types have been replaced
-XML3DRotation, XML3DVec3, XML3DBox, XML3DMatrix and XML3DRay are no longer available. New math types have been implemented that should be easier to work with and offer more functionality. For a full list and API description of the new math types see the [XML3D 5.0 specification](http://xml3d.org/xml3d/specification/5.0/#datatypes).
+## Datatypes have been replaced
+XML3DRotation, XML3DVec3, XML3DBox, XML3DMatrix and XML3DRay are no longer available. New datatypes have been implemented that should be easier to work with and offer more functionality. For a full list and API description of the new math types see the [XML3D 5.0 specification](http://xml3d.org/xml3d/specification/5.0/#datatypes).
 
 If your scene used the old math types in Javascript it will need to be adjusted to use the new ones instead. All XML3D interfaces (eg. getElementByPoint or getWorldMatrix) now return and expect the new math types.
+
+**Attention! Datatype APIs are still subject to change **
 
 ## 'src' attribute on Xflow nodes behavior changed
 Referencing another Xflow node through the ```src``` attribute no longer causes all child nodes to be ignored. Instead the referenced node is now treated as an implicit first child of the referencing node.
