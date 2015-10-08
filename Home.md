@@ -15,6 +15,9 @@ Welcome to the xml3d.js wiki!
 * [[Using Assets and Models]]
 * [[Animating Models with Xflow]]
 
+### Troubleshooting
+* [[Common Problems]]
+
 ### Documentation
 
 Find more detailed documentation about xml3d.js
