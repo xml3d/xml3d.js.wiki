@@ -1,6 +1,6 @@
 This page lists some common problems and solutions that may be encountered when using XML3D.
 
-When troubleshooting a problem with XML3D it's helpful to open the developer console (Ctrl+Shift+J in Chrome) and check the console output for errors from XML3D. It's also helpful to reload the page with the **logging level** set to **all** by appending ```?loglevel=all``` to the end of the page URL. 
+When troubleshooting a problem with XML3D it's helpful to open the developer console in your browser and check the console output for errors from XML3D. It's also helpful to reload the page with the **logging level** set to **all** by appending ```?loglevel=all``` to the end of the page URL. 
 
 ###I can't move the camera###
 xml3d.js doesn't include a camera controller by default. Never fear! We've released a standard camera as a plugin that should be included separately in your scene and then initialized:
