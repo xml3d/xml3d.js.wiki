@@ -18,17 +18,17 @@ A RenderInterface currently provides the following members and functions:
 * ```getShaderProgram(name)``` - gets or creates a copy of the shader program with the given name, which must be registered with the ```XML3D.materials.register``` function prior to being created.
 
 The ```opt``` parameter in creating a RenderTarget takes the following parameters, which correspond to WebGL framebuffer options:
-* width - the width of the target, can be ```renderInterface.context.canvasTarget.width``` to match the canvas size
-* height - the height of the target, can be ```renderInterface.context.canvasTarget.height``` to match the canvas size
+* ```width``` - the width of the target, can be ```renderInterface.context.canvasTarget.width``` to match the canvas size
+* ```height``` - the height of the target, can be ```renderInterface.context.canvasTarget.height``` to match the canvas size
 * [wrapS](http://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html)
 * [wrapT](http://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html)
 * [minFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
 * [magFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
-* colorFormat - should be ```gl.RGBA``` or ```gl.FLOAT``` if the platform supports floating point textures. If  left blank this RenderTarget will not have a color buffer.
-* colorAsRenderbuffer - should generally be ```false``` or blank, since you'll often want to use this output as an input texture for a subsequent shader
-* depthFormat - should be ```gl.DEPTH_COMPONENT_16``` or blank if the target doesn't require a depth buffer
-* depthAsRenderbuffer - should be ```true``` unless the depth buffer is going to be used as a texture in a shader
-* stencilFormat - controls the format of the stencil buffer. If left blank this RenderTarget won't have a stencil buffer.
+* ```colorFormat``` - should be ```gl.RGBA``` or ```gl.FLOAT``` if the platform supports floating point textures. If  left blank this RenderTarget will not have a color buffer.
+* ```colorAsRenderbuffer``` - should generally be ```false``` or blank, since you'll often want to use this output as an input texture for a subsequent shader
+* ```depthFormat``` - should be ```gl.DEPTH_COMPONENT_16``` or blank if the target doesn't require a depth buffer
+* ```depthAsRenderbuffer``` - should be ```true``` unless the depth buffer is going to be used as a texture in a shader
+* ```stencilFormat``` - controls the format of the stencil buffer. If left blank this RenderTarget won't have a stencil buffer.
 
 
 ### Defining a custom RenderTree
