@@ -144,3 +144,7 @@ Or using the ```transform``` attribute to reference a ```data``` element that co
 </data>
 <mesh transform="#myTransform"></mesh>
 ```
+
+## Material 'transparency' is now 'opacity'
+
+We've renamed the ```transparency``` parameter of our default materials to ```opacity``` to be more consistent with CSS. This means the value will be inverted ('1' now means fully opaque instead of fully transparent), so when changing the name of the parameter remember to also adapt the value as well!
