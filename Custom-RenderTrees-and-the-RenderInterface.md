@@ -7,10 +7,29 @@ xml3d.js provides a RenderInterface object to define and use render pipelines, a
 `var renderInterface = document.getElementById("myXml3dElement").getRenderInterface();`
 
 A RenderInterface currently provides the following members and functions:
-* scene - The scene tree including all lights, groups, views and meshes as they are defined in the DOM. 
-* context - An XML3D context object, which provides access to the WebGL rendering context and several helpful services.
-* getRenderTree/getRenderPipeline(deprecated) - Returns the current render pipeline. Initially this will be the internal ForwardRenderTree.
-* setRenderTree/setRenderPipeline(deprecated) - Accepts a custom render pipeline to be used for drawing the scene in all subsequent frames.
+* ```scene``` - The scene tree including all lights, groups, views and meshes as they are defined in the DOM. 
+* ```context``` - A GLContext object, which provides access to the WebGL rendering context and several helpful services.
+* ```getRenderTree```- Returns the current render pipeline. Initially this will be the internal ForwardRenderTree that XML3D uses to draw the scene.
+* ```setRenderTree```- Accepts a custom render pipeline to be used for drawing the scene in all subsequent frames.
+* ```createRenderTarget(opt)``` - Creates a new GLRenderTarget that can be rendered to and (optionally) as a texture in subsequent render passes (see below for a description of the ```opt``` parameter)
+* ```createScaledRenderTarget(maxDimension, opt) - Creates a down scaled GLRenderTarget with a set maximum size. Useful if you don't need full precision during rendering (eg. when Gaussian blurring the scene)
+* ```createFullScreenQuad``` - Creates a simple quad mesh that covers the entire screen. Useful for post-processing effects.
+* ```createSceneRenderPass(enableSSAO, target)``` - Creates a copy of the same scene render pass that XML3D uses internally to draw the scene. Useful if you want to draw the scene normally at some point during your rendering process. ```target``` should be a GLRenderTarget or left blank if you want it to render directly to the canvas, ```enableSSAO``` controls whether screen space ambient occlusion is applied.
+* ```getShaderProgram(name)``` - gets or creates a copy of the shader program with the given name, which must be registered with the ```XML3D.materials.register``` function prior to being created.
+
+The ```opt``` parameter in creating a RenderTarget takes the following parameters, which correspond to WebGL framebuffer options:
+* width - the width of the target, can be ```renderInterface.context.canvasTarget.width``` to match the canvas size
+* height - the height of the target, can be ```renderInterface.context.canvasTarget.height``` to match the canvas size
+* [wrapS](http://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html)
+* [wrapT](http://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html)
+* [minFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
+* [magFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
+* colorFormat - should be ```gl.RGBA``` or ```gl.FLOAT``` if the platform supports floating point textures. If  left blank this RenderTarget will not have a color buffer.
+* colorAsRenderbuffer - should generally be ```false``` or blank, since you'll often want to use this output as an input texture for a subsequent shader
+* depthFormat - should be ```gl.DEPTH_COMPONENT_16``` or blank if the target doesn't require a depth buffer
+* depthAsRenderbuffer - should be ```true``` unless the depth buffer is going to be used as a texture in a shader
+* stencilFormat - controls the format of the stencil buffer. If left blank this RenderTarget won't have a stencil buffer.
+
 
 ### Defining a custom RenderTree
 RenderTrees should be defined using the following interface:
@@ -83,10 +102,10 @@ XML3D.extend(CustomRenderPass.prototype, {
 });
 ```
 
-Custom render passes should always "extend" the BaseRenderPass class as shown above. Each RenderPass requires an output (typically a FrameBuffer). The render() function can (and should) be overridden and should ensure that the output target is filled. 
+Custom render passes should always "extend" the BaseRenderPass class as shown above. Each RenderPass requires an output (typically a GLRenderTarget). The render() function can (and should) be overridden and should ensure that the output target is filled. 
 
 The _opt_ parameter may contain the following members:
-* inputs - A map of input names (typically the names of texture attributes in a shader) to input values. Typically these inputs would be Framebuffer targets provided by other RenderPasses, which should be registered through addPrePass during the RenderTree creation.
+* inputs - A map of input names (typically the names of texture attributes in a shader) to input values. Typically these inputs would be GLRenderTargets provided by other RenderPasses, which should be registered through addPrePass during the RenderTree creation.
 * id - An optional string id for this RenderPass
 
 ### Full example: Post-processing box blur
@@ -94,7 +113,7 @@ Lets take a look at all the code required to create a simple box blur effect in 
 ```js
 (function() {
 // Register the shader
-	XML3D.shaders.register("box-blur-shader", {
+	XML3D.materials.register("box-blur-shader", {
 		vertex: [
 			"attribute vec3 position;",
 
@@ -145,17 +164,17 @@ Lets take a look at all the code required to create a simple box blur effect in 
 		XML3D.webgl.BaseRenderPass.call(this, renderInterface, output, opt);
 
 		// XML3D provides a Fullscreen Quad as a helper for post processing effects
-		this.fullscreenQuad = new XML3D.webgl.FullscreenQuad(renderInterface.context);
+		this.fullscreenQuad = renderInterface.createFullscreenQuad();
 
-		// The programFactory can be used to get instances of custom shaders that were registered through XML3D.shaders.register
-		this.shaderProgram = renderInterface.context.programFactory.getProgramByName(opt.shader);
+		// The programFactory can be used to get instances of custom shaders that were registered through XML3D.materials.register
+		this.shaderProgram = renderInterface.getShaderProgram(opt.shader);
 		this.blurOffset = [1.0, 1.0];
 	};
 	XML3D.createClass(BoxBlurPass, XML3D.webgl.BaseRenderPass);
 	XML3D.extend(BoxBlurPass.prototype, {
 		render : function(scene) {
 			var gl = this.renderInterface.context.gl;
-			this.output.bind(); // Bind the output Framebuffer
+			this.output.bind(); // Bind the output GLRenderTarget
 			this.shaderProgram.bind(); // Bind the box blur shader
 
 			gl.clear(gl.COLOR_BUFFER_BIT);
@@ -191,25 +210,27 @@ Lets take a look at all the code required to create a simple box blur effect in 
 			var context = this.renderInterface.context;
 
 			// Create the Framebuffer that we'll need to draw the blur effect
-			var backBuffer = new XML3D.webgl.GLRenderTarget(context, {
+			var backBuffer = this.renderInterface.createRenderTarget({
 				width: context.canvasTarget.width,
 				height: context.canvasTarget.height,
 				colorFormat: context.gl.RGBA,
-				depthFormat: null,
+				depthFormat: null, //Blurring doesn't require a depth buffer
 				stencilFormat: null
 			});
 
 			// ForwardRenderPass is provided by XML3D and simply draws all objects to the given target
 			// In this case we draw them to an offscreen buffer to be used as input for the blur pass
-			var drawObjectsPass = new XML3D.webgl.ForwardRenderPass(this.renderInterface, backBuffer);
+			var drawObjectsPass = new XML3D.webgl.ForwardRenderPass(this.renderInterface, /*enableSSAO:*/ false, backBuffer);
 			var opts = {
 				inputs : { sInTexture : backBuffer },
 				shader : "horizontal-blur-shader",
 				id	   : "horizontalBlur"
 			};
 
-			// context.canvasTarget is always available and draws to the screen
+			// canvasTarget is always available and draws to the screen
 			var boxBlurPass = new BoxBlurPass(this.renderInterface, context.canvasTarget, opts);
+
+			// Add the regular scene drawing pass as a pre-pass to our box blur
 			boxBlurPass.addPrePass(drawObjectsPass);
 			this.mainRenderPass = boxBlurPass;
 		},
