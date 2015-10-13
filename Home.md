@@ -68,4 +68,4 @@ A good starting point is found in the [Documentation Section of the root README.
 
 These features are not for production purposes. Only use them if you know what you are doing!
 
-* [[WebCL API]] Support. Thanks to [Cyberlightning ](http://www.cyberlightning.com/)
+* [[Custom RenderTrees and the RenderInterface]]
