@@ -224,9 +224,9 @@ Lets take a look at all the code required to create a simple box blur effect in 
 				stencilFormat: null
 			});
 
-			// ForwardRenderPass is provided by XML3D and simply draws all objects to the given target
+			// Create an instance of the standard scene render pass that XML3D uses to draw all the objects
 			// In this case we draw them to an offscreen buffer to be used as input for the blur pass
-			var drawObjectsPass = new XML3D.webgl.ForwardRenderPass(this.renderInterface, /*enableSSAO:*/ false, backBuffer);
+			var drawObjectsPass = this.renderInterface.createSceneRenderPass(/*enableSSAO:*/ false, backBuffer);
 			var opts = {
 				inputs : { 'sInTexture' : backBuffer },
 				shader : "horizontal-blur-shader",
