@@ -228,7 +228,7 @@ Lets take a look at all the code required to create a simple box blur effect in 
 			// In this case we draw them to an offscreen buffer to be used as input for the blur pass
 			var drawObjectsPass = new XML3D.webgl.ForwardRenderPass(this.renderInterface, /*enableSSAO:*/ false, backBuffer);
 			var opts = {
-				inputs : { sInTexture : backBuffer },
+				inputs : { 'sInTexture' : backBuffer },
 				shader : "horizontal-blur-shader",
 				id	   : "horizontalBlur"
 			};
