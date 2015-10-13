@@ -66,6 +66,6 @@ A good starting point is found in the [Documentation Section of the root README.
 
 ### Experimental features
 
-These features are not for production purposes. Only use them if you know what you are doing!
+These features are not for production purposes. Please be aware that they could change at any time!
 
 * [[Custom RenderTrees and the RenderInterface]]
