@@ -3,7 +3,7 @@ Note: This is an experimental feature that isn't officially supported yet! An ov
 ### What are RenderTrees?
 In xml3d.js a RenderTree is a container for one or more RenderPasses that are typically rendered in a fixed hierarchy. A RenderPass may draw objects to the screen, draw a post processing effect, or can even be used to perform pre-processing steps, such as pre-render frustum culling, without actually drawing anything. They can be used to complement the internal rendering pass or to replace it entirely, giving the user full control over how the scene is rendered.
 
-By creating your own RenderTree you are essentially replacing XML3D's internal rendering process with your own, giving you much more control over how the scene is drawn. This enables even complicated effects like Screen Space Ambient Occlusion, which is part of the internal RenderTree.
+By creating your own RenderTree you are essentially replacing XML3D's internal rendering process with your own, giving you much more control over how the scene is drawn. This enables even complicated effects like SSAO, which is part of the internal RenderTree.
 
 ### The RenderInterface
 xml3d.js provides a RenderInterface object to define and use render trees, as well as set various rendering options. Each XML3D element provides its own RenderInterface and any changes made to it are specific to that XML3D element:
@@ -13,8 +13,8 @@ xml3d.js provides a RenderInterface object to define and use render trees, as we
 A RenderInterface currently provides the following members and functions:
 * ```scene``` - The scene tree including all lights, groups, views and meshes as they are defined in the DOM. 
 * ```context``` - A GLContext object, which provides access to the WebGL rendering context and several helpful services.
-* ```getRenderTree```- Returns the current render pipeline. Initially this will be the internal ForwardRenderTree that XML3D uses to draw the scene.
-* ```setRenderTree```- Accepts a custom render pipeline to be used for drawing the scene in all subsequent frames.
+* ```getRenderTree```- Returns the current render tree. Initially this will be the internal ForwardRenderTree that XML3D uses to draw the scene.
+* ```setRenderTree```- Accepts a custom render tree to be used for drawing the scene in all subsequent frames.
 * ```createRenderTarget(opt)``` - Creates a new GLRenderTarget that can be rendered to and (optionally) as a texture in subsequent render passes (see below for a description of the ```opt``` parameter)
 * ```createScaledRenderTarget(maxDimension, opt)``` - Creates a down scaled GLRenderTarget with a set maximum size. Useful if you don't need full precision during rendering (eg. when Gaussian blurring the scene)
 * ```createFullScreenQuad``` - Creates a simple quad mesh that covers the entire screen. Useful for post-processing effects.
@@ -28,7 +28,7 @@ The ```opt``` parameter in creating a RenderTarget takes the following parameter
 * [wrapT](http://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html)
 * [minFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
 * [magFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
-* ```colorFormat``` - should be ```gl.RGBA``` or ```gl.FLOAT``` if the platform supports floating point textures. If  left blank this RenderTarget will not have a color buffer.
+* ```colorFormat``` - should be ```gl.RGBA``` or ```gl.FLOAT``` if the platform supports floating point textures. If  left blank this RenderTarget will not have a color buffer. NOTE: In WebGL it's currently not possible (or very unreliable) to use a gl.FLOAT target as an input texture for a shader!
 * ```colorAsRenderbuffer``` - should generally be ```false``` or blank, since you'll often want to use this output as an input texture for a subsequent shader
 * ```depthFormat``` - should be ```gl.DEPTH_COMPONENT_16``` or blank if the target doesn't require a depth buffer
 * ```depthAsRenderbuffer``` - should be ```true``` unless the depth buffer is going to be used as a texture in a shader
@@ -109,8 +109,9 @@ XML3D.extend(CustomRenderPass.prototype, {
 Custom render passes should always "extend" the BaseRenderPass class as shown above. Each RenderPass requires an output (typically a GLRenderTarget). The render() function can (and should) be overridden and should ensure that the output target is filled. 
 
 The _opt_ parameter may contain the following members:
-* inputs - A map of input names (typically the names of texture attributes in a shader) to input values. Typically these inputs would be GLRenderTargets provided by other RenderPasses, which should be registered through addPrePass during the RenderTree creation.
-* id - An optional string id for this RenderPass
+* ```inputs``` - A map of input names (typically the names of texture attributes in a shader) to input values. Typically these inputs would be GLRenderTargets provided by other RenderPasses, which should be registered with this pass through addPrePass during the RenderTree creation.
+* ```id``` - An optional string id for this RenderPass
+* Any other data that your RenderPass can make use of
 
 ### Full example: Post-processing box blur
 Lets take a look at all the code required to create a simple box blur effect in post-processing. This includes registering the custom shaders, creating and linking the RenderPasses, creating the RenderTree and activating it through the RenderInterface.
@@ -194,7 +195,8 @@ Lets take a look at all the code required to create a simple box blur effect in 
 			// Draw the full screen quad using the given shader program
 			this.fullscreenQuad.draw(this.program);
 
-			// It's good practice to "clean up" the WebGL state after each pass
+			// It's good practice to undo any changes you've made to the GL state after rendering
+			// failure to do so can have unintended side effects in subsequent render passes!
 			this.shaderProgram.unbind();
 			this.output.unbind();
 			gl.enable(gl.DEPTH_TEST);
@@ -208,8 +210,8 @@ Lets take a look at all the code required to create a simple box blur effect in 
 		// Intialization code (eg. building render targets, render passes, etc.) goes here
 		this.createRenderPasses();
 	};
-	XML3D.createClass(BlurExampleTree , XML3D.webgl.BaseRenderTree);
-	XML3D.extend(BlurExampleTree .prototype, {
+	XML3D.createClass(BlurExampleTree, XML3D.webgl.BaseRenderTree);
+	XML3D.extend(BlurExampleTree.prototype, {
 		createRenderPasses : function() {
 			var context = this.renderInterface.context;
 
@@ -236,6 +238,8 @@ Lets take a look at all the code required to create a simple box blur effect in 
 
 			// Add the regular scene drawing pass as a pre-pass to our box blur
 			boxBlurPass.addPrePass(drawObjectsPass);
+
+			// mainRenderPass is required and should always be the final render pass that draws to the screen, in this case our box blur pass
 			this.mainRenderPass = boxBlurPass;
 		},
 
