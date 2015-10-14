@@ -1,4 +1,6 @@
-The 5.0 release of XML3D is not backwards compatible to 4.x. Here is a list of changes you have to apply to your scene to migrate to version 5.0:
+The 5.0 release of XML3D is not backwards compatible to 4.x. We provide the [xml3d-4to5 script](https://github.com/xml3d/xml3d-4to5.js) to help adapt your existing scenes but some manual changes may be necessary too (particularly for XML3D asset files as these are not covered by the script). 
+
+Here is a list of changes you have to apply to your scene to migrate to version 5.0:
 
 ## Change all previously camel-cased attribute names to lowercase ##
 activeview, fieldofview, wraps, wrapt, wrapu, filtermin, filtermax, filtermip, scaleorientation
