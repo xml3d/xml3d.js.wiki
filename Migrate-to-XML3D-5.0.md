@@ -87,7 +87,9 @@ The ``texture`` attributes to configure the texture sampling were not HTML5 comp
 
 ## Visibility is now set via CSS
 Instead of setting the visibility via attribute like this
+```html
   <mesh src="teapot.json" visibility="false"></mesh>
+```
 
 One can use the CSS ```display``` property now:
 
