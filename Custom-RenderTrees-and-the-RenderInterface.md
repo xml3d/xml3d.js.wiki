@@ -18,7 +18,7 @@ A RenderInterface currently provides the following members and functions:
 * ```createRenderTarget(opt)``` - Creates a new GLRenderTarget that can be rendered to and (optionally) as a texture in subsequent render passes (see below for a description of the ```opt``` parameter)
 * ```createScaledRenderTarget(maxDimension, opt)``` - Creates a down scaled GLRenderTarget with a set maximum size. Useful if you don't need full precision during rendering (eg. when Gaussian blurring the scene)
 * ```createFullScreenQuad``` - Creates a simple quad mesh that covers the entire screen. Useful for post-processing effects.
-* ```createSceneRenderPass(enableSSAO, target)``` - Creates a copy of the same scene render pass that XML3D uses internally to draw the scene. Useful if you want to draw the scene normally at some point during your rendering process. ```target``` should be a GLRenderTarget or left blank if you want it to render directly to the canvas, ```enableSSAO``` controls whether screen space ambient occlusion is applied.
+* ```createSceneRenderPass(target)``` - Creates a copy of the same scene render pass that XML3D uses internally to draw the scene. Useful if you want to draw the scene normally at some point during your rendering process. ```target``` should be a GLRenderTarget or left blank if you want it to render directly to the canvas.
 * ```getShaderProgram(name)``` - gets or creates a copy of the shader program with the given name, which must be registered with the ```XML3D.materials.register``` function prior to being created.
 
 The ```opt``` parameter in creating a RenderTarget takes the following parameters, which correspond to WebGL framebuffer options:
