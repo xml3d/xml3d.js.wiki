@@ -14,28 +14,11 @@ The load event is triggered when all resources connected to the target have been
 :the event is fired once the src-model and all <code><model></code> <code><assetdata></code> and <code><assetmesh></code> children have been completely loaded.
 
 
-For the xml3d element, the load event fires whenever all external resources finished loading. Thus when an external reference is modified that results in the loading of a (non-cached) external resource, the load event will fire again, once this resource (an all other loading resources) have finished loading.
+For the xml3d element, the load event fires the first time all external resources finished loading. If an external reference is modified that results in the loading of a (non-cached) external resource, the load event will *not* fire again. For these cases you can attach a load listener directly to the element that initiated the request.
 
 For all other element, the load event will fire again whenever any '''potentially external reference''' (such as a '''src''' attribute) within the content of the element is modified.
 
 In addition to load events, all these elements provide the <code>complete</code> property which returns false if resources are currently loading for the element and true if everything has been loaded.
-
-=== progress ===
-
-On elements: data, dataflow, mesh, shader, lightshader, asset, model
-
-The progress events behaves similar to the load event but gives more detailed feedback about the loaded content. It is fired whenever the <code>progressLevel</code> of an elements changes.
-
-The progressLevel describes what content is exactly loaded:
-
-;0
-:Both mesh and texture data is loading
-;1
-:Only texture data is loading
-;Infinity
-:Everything has been loaded
-
-In the future there are plans that the "loadLevel" or "loadPriority" can be annotated for resources which will be reflected by the progressLevel and progressEvent.
 
 === unsupported ===
 
