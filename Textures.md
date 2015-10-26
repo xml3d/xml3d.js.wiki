@@ -13,7 +13,7 @@ The texture's pixel source is given by its children. Currently supported childre
 
 ## Filtering parameters
 <pre>
-filter := (<min-filter-mode> <mag-filter-mode>) | <mag-filter-mode>
+filter := (&lt;min-filter-mode&gt; &lt;mag-filter-mode&gt;) | &lt;mag-filter-mode&gt;
         min-filter-mode := nearest | linear | nearest-mipmap-nearest | nearest-mipmap-linear | linear-mipmap-nearest | linear-mipmap-linear
         mag-filter-mode := nearest | linear
 </pre>
