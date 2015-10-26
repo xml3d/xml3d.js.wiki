@@ -28,7 +28,8 @@ The ```opt``` parameter in creating a RenderTarget takes the following parameter
 * [wrapT](http://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html)
 * [minFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
 * [magFilter](http://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html)
-* ```colorFormat``` - should be ```gl.RGBA``` or ```gl.FLOAT``` if the platform supports floating point textures. If  left blank this RenderTarget will not have a color buffer. NOTE: In WebGL it's currently not possible (or very unreliable) to use a gl.FLOAT target as an input texture for a shader!
+* ```colorFormat``` - should be ```gl.RGBA``` usually. If  left blank this RenderTarget will not have a color buffer. 
+* ```colorType``` - ```gl.UNSIGNED_BYTE``` normally. Use ```gl.FLOAT``` if you want a floating point buffer, note you'll have to enable the appropriate WebGL extensions first. NOTE: In WebGL it's currently not possible (or very unreliable) to use a gl.FLOAT target as an input texture for a shader!
 * ```colorAsRenderbuffer``` - should generally be ```false``` or blank, since you'll often want to use this output as an input texture for a subsequent shader
 * ```depthFormat``` - should be ```gl.DEPTH_COMPONENT_16``` or blank if the target doesn't require a depth buffer
 * ```depthAsRenderbuffer``` - should be ```true``` unless the depth buffer is going to be used as a texture in a shader
