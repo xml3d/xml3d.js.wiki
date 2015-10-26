@@ -1,9 +1,9 @@
-xml3d.js has three predefined light shaders:
+xml3d.js has three predefined light models:
 
 === Point Light ===
 A simple point light with attenuation.
 ;'''URN'''
-: urn:xml3d:lightshader:point
+: urn:xml3d:light:point
 
 ;'''Supported parameters'''
 :
@@ -22,7 +22,7 @@ The point light derives its position from the position of the referencing light 
 A simple directional light.
 
 ;'''URN'''
-: urn:xml3d:lightshader:directional
+: urn:xml3d:light:directional
 
 ;'''Supported parameters'''
 :
@@ -40,7 +40,7 @@ The directional light derives its direction from the orientation of the referenc
 A simple spot light.
 
 ;'''URN'''
-: urn:xml3d:lightshader:spot
+: urn:xml3d:light:spot
 
 ;'''Supported parameters'''
 :
@@ -52,11 +52,11 @@ A simple spot light.
 |-
 | attenuation || &lt;float3&gt; || 0 0 1 || The attenuation of the point light given as its constant, linear, e.g quadratic component.
 |-
-| falloffAngle || &lt;float&gt; || Math.PI/4 || Spot angle in radians. Controls the size of the outer cone of a spot light, i.e. the circular area a spot light covers.
+| cutOffAngle || &lt;float&gt; || Math.PI/4 || Spot angle in radians. Controls the size of the outer cone of a spot light, i.e. the circular area a spot light covers.
 |-
 | softness || &lt;float&gt; || 0 || Softness of the spot light in the range [0;1].
 |}
 The spot light derives its position and orientation from the position and orientation of the referencing light element. The default orientation is along the negative z-axis.
 
 
-Custom lightshaders are not yet available.
+Custom light models are not yet available.
