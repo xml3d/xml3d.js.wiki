@@ -37,16 +37,16 @@ Lets take a closer look at the Asset file *ciccio.xml*:
 
 ```xml
 <xml3d xmlns="http://www.xml3d.org/2009/xml3d" >
-    <shader id="glassShader" script="urn:xml3d:shader:phong">
+    <material id="glassShader" model="urn:xml3d:material:phong">
         <float3 name="emissiveColor">0.5 0.5 0.5</float3>
         <float3 name="diffuseColor">0.1936 0.636474 0.8</float3>
         <float3 name="specularColor">0.5 0.5 0.5</float3>
         <float name="shininess">0.15625</float>
         <float name="ambientIntensity">0.0</float>
-        <float name="transparency">0.154467</float>
-    </shader>
+        <float name="opacity">0.85</float>
+    </material>
 
-    <shader id="armorShader" script="urn:xml3d:shader:phong">
+    <material id="armorShader" model="urn:xml3d:material:phong">
         <float3 name="emissiveColor">0.5 0.5 0.5</float3>
         <float name="ambientIntensity">0.1</float>
         <texture name="diffuseTexture">
@@ -60,8 +60,8 @@ Lets take a closer look at the Asset file *ciccio.xml*:
         </texture>
         <float3 name="specularColor">0.5 0.5 0.5</float3>
         <float name="shininess">0.05625</float>
-        <float name="transparency">0.01</float>
-    </shader>
+        <float name="opacity">0.99</float>
+    </material>
 
     <asset id="ciccio" >
 
@@ -72,24 +72,24 @@ Lets take a closer look at the Asset file *ciccio.xml*:
         </assetdata>
 
         <!-- meshes -->
-        <assetmesh name="armor" shader="#armorShader" includes="base" >
+        <assetmesh name="armor" material="#armorShader" includes="base" >
             <data src="data/ciccio-mesh.xml#index1" />
         </assetmesh>
-        <assetmesh name="glass" shader="#glassShader" includes="base" >
+        <assetmesh name="glass" material="#glassShader" includes="base" >
             <data src="data/ciccio-mesh.xml#index2" />
         </assetmesh>
     </asset>
 </xml3d>
 ```
 
-The shader definitions should be familiar to us (although here we use a slightly more complicated Phong shader with three textures). The interesting bit begins at the ```<asset>``` tag, which defines an object that can be referenced from inside our scene with a ```<model>``` tag through its ```id```.
+The material definitions should be familiar to us (although here we use a slightly more complicated Phong material with three textures). The interesting bit begins at the ```<asset>``` tag, which defines an object that can be referenced from inside our scene with a ```<model>``` tag through its ```id```.
 
 Inside the ```<asset>``` element we have an ```<assetdata>``` block, which functions much like a normal ```<data>``` element. You'll notice that instead of being given an ```id```, these elements are given a ```name``` instead. Unlike an ```id```, which must be unique per document, the ```name``` attribute is always relative to its parent ```<asset>``` element.
 
-Finally we have two ```<assetmesh>``` elements which define the two meshes that make up this Asset. Again, each is given a ```name```. Each mesh references its shader through the ```shader``` attribute. We also use the ```includes``` attribute to reference the ```<assetdata>``` element "base", which includes all the mesh data that is shared by both meshes. This is semantically equivalent to:
+Finally we have two ```<assetmesh>``` elements which define the two meshes that make up this Asset. Again, each is given a ```name```. Each mesh references its material through the ```material``` attribute. We also use the ```includes``` attribute to reference the ```<assetdata>``` element "base", which includes all the mesh data that is shared by both meshes. This is semantically equivalent to:
 
 ```xml
-<assetmesh name="armor" shader="#armorShader">
+<assetmesh name="armor" material="#armorShader">
     <data src="data/ciccio-mesh.xml#shared" />
     <data src="data/ciccio-anims.xml#animation" />
     <data src="data/ciccio-mesh.xml#index1" />
@@ -111,13 +111,13 @@ Now that the hard work is done, adding an instance of the Ciccio robot to a scen
     <transform id="ciccio_transform" scale="0.5 0.5 0.5"></transform>
 
     <!-- Our viewpoint from where we see the 3D content -->
-    <view position="0 0 40"></view>
+    <transform id="cameraTransform" translation="0 0 40"></transform>
+    <view transform="#cameraTransform"></view>
 
     <!-- Some light source in our scene -->
-    <lightshader id="light1" script="urn:xml3d:lightshader:directional">
+    <light id="light1" model="urn:xml3d:light:directional">
         <float3 name="intensity">1 1 1</float3>
-    </lightshader>
-    <light shader="#light1"></light>
+    </light>
 
     <model src="ciccio.xml#ciccio" transform="#ciccio_transform"></model>
 </xml3d>
@@ -171,13 +171,13 @@ That's it for this time. Our final scene now looks like this:
     <transform id="ciccio_transform" scale="0.5 0.5 0.5"></transform>
 		
     <!-- Our viewpoint from where we see the 3D content -->
-    <view position="0 0 40" ></view>
-		
+    <transform id="cameraTransform" translation="0 0 40"></transform>
+    <view transform="#cameraTransform"></view>
+
     <!-- Some light source in our scene -->
-    <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
-        <float3 name="intensity" >1 1 1</float3>
-    </lightshader>
-    <light shader="#light1" ></light>
+    <light id="light1" model="urn:xml3d:light:directional">
+        <float3 name="intensity">1 1 1</float3>
+    </light>
 	
     <model src="ciccio.xml#ciccio" transform="#ciccio_transform">
         <assetmesh name="armor">
