@@ -1,6 +1,6 @@
 # Textures
 
-The `<texture>` tag specifies a texture in the XML3D scene. It may be used in `<shader>` elements, `<data>` elements and `<mesh>` elements. The  `<texture>` itself specifies the name, the wrapping parameters and the filtering parameters of the texture. 
+The `<texture>` tag specifies a texture in the XML3D scene. It may be used in `<material>` elements, `<data>` elements and `<mesh>` elements. The  `<texture>` itself specifies the name, the wrapping parameters and the filtering parameters of the texture. 
 
 ## Pixel Source
 The texture's pixel source is given by its children. Currently supported children are the HTML elements `<img>` and `<video>`.
@@ -8,16 +8,17 @@ The texture's pixel source is given by its children. Currently supported childre
 ## Wrapping parameters
 | attribute | values        | default | description                                      |
 |-----------|---------------|---------|--------------------------------------------------|
-| wrapS     | clamp, repeat | clamp   | Sets the wrap parameter for texture coordinate s. The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter).|
-| wrapT     | clamp, repeat | clamp   | Sets the wrap parameter for texture coordinate t. The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter). |
+| wrap     | clamp, repeat | clamp clamp   | Sets the wrap parameter for texture coordinates in the s and t dimensions. The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter).|
 
 
 ## Filtering parameters
+<pre>
+filter := (<min-filter-mode> <mag-filter-mode>) | <mag-filter-mode>
+        min-filter-mode := nearest | linear | nearest-mipmap-nearest | nearest-mipmap-linear | linear-mipmap-nearest | linear-mipmap-linear
+        mag-filter-mode := nearest | linear
+</pre>
 
-| attribute | values                                                                                                    | default              | description |
-|-----------|-----------------------------------------------------------------------------------------------------------|----------------------|-------------|
-| filterMin | nearest,linear,nearest-mipmap-nearest, linear-mipmap-nearest, nearest-mipmap-linear, linear-mipmap-linear | linear-mipmap-linear |  Texture minifying function that is used whenever the pixel being textured maps to an area greater than one texture element. The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)           |
-| filterMag | nearest,linear | linear |  Texture magnification function is used when the pixel being textured maps to an area less than or equal to one texture element . The values correspond to those available in [OpenGL](http://docs.gl/es2/glTexParameter)          |
+If only the mag-filter-mode is given, the specified function is used for both, minifying and magnification. Otherwise, the min-filter-mode is used for minifying and the mag-filter-mode is used for magnification. The functions specified by the filter modes correspond to those in OpenGL (NEAREST, LINEAR, NEAREST_MIPMAP_NEAREST, NEAREST_MIPMAP_LINEAR, LINEAR_MIPMAP_NEAREST, and LINEAR_MIPMAP_LINEAR). The default filter mode is "linear-mipmap-linear linear".
 
 ## Power of Two Textures
 In WebGL a power of two (POT) texture is one where both dimensions (x and y) are a power of two (eg. 256x512 or 64x64). Any other texture is considered non-power of two (NPOT).
