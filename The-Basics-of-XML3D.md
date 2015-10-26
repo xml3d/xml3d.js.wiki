@@ -254,7 +254,12 @@ As a last step, how about adding the following script to your document:
 <script src="http://www.xml3d.org/xml3d/script/tools/camera.js"></script>
 ```
 
-This will allow you to rotate and scale the camera around the teapot by clicking and dragging with the left or right mouse button over the visible 3D scene.
+This will allow you to rotate and scale the camera around the teapot by clicking and dragging with the left or right mouse button over the visible 3D scene. However, this camera controller doesn't support CSS transforms yet so we'll want to change our ```<view>``` element to use a ```<transform>``` element instead:
+
+```html
+<transform id="cameraTransform" translation="0 0 100"></transform>
+<view transform="#cameraTransform"></view>
+```
 
 Now you can inspect your nicely shaded teapot from all angles!
 
