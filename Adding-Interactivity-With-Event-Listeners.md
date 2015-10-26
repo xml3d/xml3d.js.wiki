@@ -71,7 +71,7 @@ We now have a mouseover listener bound to our teapot mesh, but it isn't doing an
 The easiest way to change an object's color is to first create a second material. Lets create a new green phong material:
 
 ```html
-<material id="greenPhong" script="urn:xml3d:material:phong">
+<material id="greenPhong" model="urn:xml3d:material:phong">
     <float3 name="diffuseColor" >0.1 0.8 0.1</float3>
     <float name="ambientIntensity" >0.5</float>
 </material>
