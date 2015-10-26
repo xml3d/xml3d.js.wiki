@@ -50,7 +50,6 @@ We have already established that all our 3D content is placed inside an ```<xml3
 <html>
 <head>
   <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/xml3d.js"></script>
-  <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/tools/camera.js"></script>
   <title>My very first XML3D teapot</title>
 </head>
 <body>
@@ -93,7 +92,7 @@ Let's change the viewpoint to get some distance to the object. XML3D provides th
 
 ```html
 <xml3d>
-  <view position="0 0 100"></view>
+  <view style="transform: translate3d(0, 0, 100px)"></view>
   <mesh src="resource/teapot.json"></mesh>
 </xml3d>
 ```
@@ -109,12 +108,12 @@ We could simply move the viewpoint up a bit again, however, thanks to relativity
 
 In order to move the mesh we first have to wrap it inside a ```<group>``` element. The group element can enclose multiple ```<mesh>``` and other ```<group>``` elements and _transform_ all of it's content.
 
-To declare the transformation we can simply use  __CSS 3D Transformations__ :
+To declare the transformation we can simply use  __CSS 3D Transformations__ as we did above :
 
 ```html
 <xml3d>
-  <view position="0 0 100"></view>
-  <group  style="transform: translate3d(0px,-20px, 0px)" >
+  <view style="transform: translate3d(0, 0, 100px)"></view>
+  <group  style="transform: translate3d(0px, -20px, 0px)" >
     <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
@@ -126,47 +125,47 @@ The declared transformation moves the teapot downwards, placing it nicely center
 
 ## Shading the teapot
 
-You might have noticed that our teapot is actually just a red silhouette. We should expect more from 3D graphics, so let's change the _shading_ of our 3D object. XML3D provides the ```<shader>``` element to define shaders. However, as you will see, we define ```<shader>``` not quite like other XML3D nodes. Here an example shader:
+You might have noticed that our teapot is actually just a red silhouette. We should expect more from 3D graphics, so let's change the _shading_ of our 3D object. XML3D provides the ```<material>``` element to define materials. However, as you will see, we define ```<material>``` not quite like other XML3D nodes. Here an example material:
 
 ```html
-<shader id="orange" script="urn:xml3d:shader:matte">
-</shader>
+<material id="orange" model="urn:xml3d:material:matte">
+</material>
 ```
 
-We specify a _document id_ for our ```<shader>``` (just as we do with other HTML elements) and a script which defines the behaviour or type of the shader. "urn:xml3d:shader:matte" is a predefined behavior that simply fills the element with the specified color. 
+We specify a _document id_ for our ```<material>``` (just as we do with other HTML elements) and a shading model which defines the behaviour or type of the material. "urn:xml3d:material:matte" is a predefined behavior that simply fills the element with the specified color. 
 
-But wait, how do we specify the color for our new "orange" matte shader, anyway?
+But wait, how do we specify the color for our new "orange" matte material, anyway?
 
-We don't use any more attributes to further configure our ```<shader>```. Instead, we place generic __ValueElements__ such as ```<float3>``` inside of ```<shader>```:
+We don't use any more attributes to further configure our ```<material>```. Instead, we place generic __ValueElements__ such as ```<float3>``` inside of ```<material>```:
 
 ```html
-<shader id="orange" script="urn:xml3d:shader:matte">
+<material id="orange" model="urn:xml3d:material:matte">
   <float3 name="diffuseColor" >1 0.5 0</float3>
-</shader>
+</material>
 ```
 
-We added a ValueElement of type _float3_ (reads: 3 floating point numbers) with name _diffuseColor_ and values 1, 0.5, and 0. The ```<shader>``` will evaluate the input provided by it's child ValueElements to shade as requested. Each float value is used as a color component of an RGB color. The names of these elements are important as they must match up with what the shader requires as input.
+We added a ValueElement of type _float3_ (reads: 3 floating point numbers) with name _diffuseColor_ and values 1, 0.5, and 0. The ```<material>``` will evaluate the input provided by it's child ValueElements to shade as requested. Each float value is used as a color component of an RGB color. The names of these elements are important as they must match up with what the material shader requires as input.
 
-The ```<shader>``` element is a generic __DataContainer__, just like several other XML3D elements.
+The ```<material>``` element is a generic __DataContainer__, just like several other XML3D elements.
 To understand why we choose this rather elaborate way of configuring your element, hava a look at [[Generic Data in XML3D]].
 
-Now we have our new shader! All that remains is connecting it with our ```<mesh>```.
-We do this using the _shader_ attribute of the ```<group>```:
+Now we have our new material! All that remains is connecting it with our ```<mesh>```.
+We do this using the _material_ attribute of the ```<group>```:
 
 ```html
 <xml3d>
-  <shader id="orange" script="urn:xml3d:shader:matte">
+  <material id="orange" model="urn:xml3d:material:matte">
     <float3 name="diffuseColor" >1 0.5 0</float3>
-  </shader>
+  </material>
 
-  <view position="0 0 100"></view>
-  <group shader="#orange" style="transform: translate3d(0px,-20px, 0px)" >
+  <view style="transform: translate3d(0, 0, 100px)"></view>
+  <group material="#orange" style="transform: translate3d(0px,-20px, 0px)" >
     <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
 ```
 
-Note the __#__ sign before _orange_: This is the syntax to refer an  __element of the same document__ via document id. Note that XML3D also allows us to refer shaders from external files e.g. ```shader="shader.xml#wood"```.
+Note the __#__ sign before _orange_: This is the syntax to refer an  __element of the same document__ via document id. Note that XML3D also allows us to refer materials from external files e.g. ```material="materials.xml#wood"```.
 
 Now we've finally got our newly shaded, orange teapot:
 
@@ -175,16 +174,16 @@ Now we've finally got our newly shaded, orange teapot:
 But wait... that's just a different silhouette! 
 We wanted to get some decent shading with a 3D feel to it.
 
-For that we need a different kind of shader: a _phong shader_.
+For that we need a different kind of material model: a _phong material_.
 
 ```html
 <xml3d>
-  <shader id="orangePhong" script="urn:xml3d:shader:phong">
+  <material id="orange" model="urn:xml3d:material:phong">
     <float3 name="diffuseColor" >1 0.5 0</float3>
-  </shader>
+  </material>
 
-  <view position="0 0 100"></view>
-  <group shader="#orangePhong" style="transform: translate3d(0px, -20px, 0px)" >
+  <view style="transform: translate3d(0, 0, 100px)"></view>
+  <group material="#orange" style="transform: translate3d(0px,-20px, 0px)" >
     <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
@@ -198,13 +197,13 @@ So now we get...
 
 We're still missing one crucial piece: The _light source_.
 Phong shading will only look interesting with a light source placed somewhere inside the scene.
-We can, in fact, configure our phong shader to have some _ambientIntensity_, that will make the defined diffuseColor visible even without any light source:
+We can, in fact, configure our phong material to have some _ambientIntensity_, that will make the defined diffuseColor visible even without any light source:
 
 ```html
-  <shader id="orangePhong" script="urn:xml3d:shader:phong">
+  <material id="orangePhong" model="urn:xml3d:material:phong">
     <float3 name="diffuseColor" >1 0.5 0</float3>
     <float name="ambientIntensity" >0.5</float>
-  </shader>
+  </material>
 ```
 
 However, this will just result in a differently colored silhouette:
@@ -212,35 +211,32 @@ However, this will just result in a differently colored silhouette:
 ![step6](http://xml3d.org/xml3d/tutorial/images/step6.png)
 
 So there is no way around it, we have to add a light source.
-To add a light source we need to define two elements: a ```<lightshader>``` and a ```<light>```, which is connected to that lightshader. There are different types of ```<lightshaders>```. For now, let's only consider a _directional light source_:
+To add a light source we use the ```<light>``` element. Much like the ```<material>``` element uses material models, the ```<light>``` element uses light models. For now, let's only consider a _directional light source_:
 
 ```html
-<lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+<light id="light1" model="urn:xml3d:light:directional" >
   <float3 name="intensity" >1 1 1</float3>
-</lightshader>
+</light>
 ```
 
-The ```<lightshader>``` is similar to ```<shader>``` in that it also accepts a script (here referring to a urn) and is itself a generic DataContainer.
+The ```<light>``` is similar to ```<material>``` in that it also accepts a model (here referring to a urn) and is itself a generic DataContainer.
 For directional lightsources, we can specify an intensity value with a ```<float3>``` (each float is the intensity of a channel from an RGB color).
 
-Now we add the ```<light>``` element that will refer our new ```<lightshader>```.
 The final scene looks like this:
 
 ```html
 <xml3d>
-  <shader id="orangePhong" script="urn:xml3d:shader:phong">
+  <material id="orangePhong" model="urn:xml3d:material:phong">
     <float3 name="diffuseColor" >1 0.5 0</float3>
     <float name="ambientIntensity" >0.5</float>
-  </shader>
+  </material>
 
-  <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+  <light id="light1" model="urn:xml3d:light:directional">
     <float3 name="intensity" >1 1 1</float3>
-  </lightshader>
+  </light>
 
-  <light shader="#light1"></light>
-
-  <view position="0 0 100"></view>
-  <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
+  <view style="transform: translate3d(0, 0, 100px)"></view>
+  <group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
     <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
@@ -273,23 +269,17 @@ Here the final document (don't forget to place the _teapot.json_ in the same fol
 </head>
 <body>
     <xml3d>
-      <!-- The surface shader of our teapot: -->
-      <shader id="orangePhong" script="urn:xml3d:shader:phong">
+      <material id="orangePhong" model="urn:xml3d:material:phong">
         <float3 name="diffuseColor" >1 0.5 0</float3>
         <float name="ambientIntensity" >0.5</float>
-      </shader>
+      </material>
 
-      <!-- Some light source in our scene -->
-      <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+      <light id="light1" model="urn:xml3d:light:directional">
         <float3 name="intensity" >1 1 1</float3>
-      </lightshader>
-      <light shader="#light1"></light>
+      </light>
 
-      <!-- Our viewpoint from where we see the 3D content -->
-      <view position="0 0 100"></view>
-
-      <!-- Teapot. The one and only. Also orange. -->
-      <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
+      <view style="transform: translate3d(0, 0, 100px)"></view>
+      <group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
         <mesh src="resource/teapot.json"></mesh>
       </group>
     </xml3d>
