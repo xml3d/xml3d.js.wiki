@@ -16,6 +16,8 @@ xml3d.js doesn't include a camera controller by default. Never fear! We've relea
 ```
 This is a simple camera that's meant to provide basic interaction with your scene for both mouse and touch devices. You're free to use it as a basis for developing more complicated camera controllers.
 
+If left alone the camera controller will try to initialize itself with the first ```<view>``` element that it finds.
+
 ###My model isn't being rendered at all###
 There are a lot of different causes for this, the first thing we should do is check the Javascript console for any errors. HTML errors such as 404 or 500 can point to broken links or server problems. These will often be followed by ```Mesh Error: Mesh does not have 'position' attribute.``` which is XML3D indicating that it didn't find valid data for the model.
 
