@@ -1,11 +1,11 @@
 == Predefined shaders ==
-xml3d.js has three predefined material models, which are probably sufficient for most of the use-cases. If not, it's easy to add custom shaders.
+xml3d.js has three predefined material models, which are probably sufficient for most of the use-cases. If not, it's easy to define custom material shaders.
 
 === Matte ===
 Renders an object with a solid color, without taking into account any light sources.
 
 ;'''URN'''
-: urn:xml3d:shader:matte
+: urn:xml3d:material:matte
 
 ;'''Supported parameters'''
 : 
@@ -22,10 +22,10 @@ Renders an object with a solid color, without taking into account any light sour
 : None
 
 === Diffuse ===
-Renders a diffuse shaded object without specular highlights. This shader does not assume an implicit light source in scenes with no lights defined. 
+Renders a diffuse shaded object without specular highlights. This material does not assume an implicit light source in scenes with no lights defined. 
 
 ;'''URN'''
-: urn:xml3d:shader:diffuse 
+: urn:xml3d:material:diffuse 
 
 ;'''Supported parameters'''
 : 
@@ -39,7 +39,7 @@ Renders a diffuse shaded object without specular highlights. This shader does no
 |-
 | ambientIntensity || &lt;float&gt; || 0 || The ambient lighting component of the object, to be multiplied with its diffuseColor.
 |-
-| transparency || &lt;float&gt; || 0 || The transparency of the object, with 0 being opaque and 1 being fully transparent.
+| opacity || &lt;float&gt; || 1 || The opacity of the object, with 1 being opaque and 0 being fully transparent.
 |-
 | useVertexColor || &lt;bool&gt; || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
 |}
@@ -50,16 +50,16 @@ Renders a diffuse shaded object without specular highlights. This shader does no
 |-
 ! Name !! Behavior
 |-
-| diffuseTexture || ''RGB'' multiplied with diffuseColor, ''A'' multiplied with (1 - transparency)
+| diffuseTexture || ''RGB'' multiplied with diffuseColor, ''A'' multiplied with opacity
 |-
 | emissiveTexture || ''RGB'' multiplied with emissiveColor, ''A'' ignored
 |}
 
 === Phong ===
-Renders a phong shaded object with specular highlights. In scenes without any visible lights defined this shader will effectively render the object with only its emissive color and/or texture.
+Renders a phong shaded object with specular highlights. In scenes without any visible lights defined this material will effectively render the object with only its emissive color and/or texture.
 
 ;'''URN'''
-: urn:xml3d:shader:phong
+: urn:xml3d:material:phong
 
 ;'''Supported parameters'''
 :
@@ -77,7 +77,7 @@ Renders a phong shaded object with specular highlights. In scenes without any vi
 |-
 | ambientIntensity || &lt;float&gt; || 0 || The ambient lighting component of the object, to be multiplied with its diffuseColor.
 |-
-| transparency || &lt;float&gt; || 0 || The transparency of the object, with 0 being opaque and 1 being fully transparent.
+| opacity || &lt;float&gt; || 1 || The opacity of the object, with 1 being opaque and 0 being fully transparent.
 |-
 | useVertexColor || &lt;bool&gt; || false || Setting this to "true" will render the object using the supplied vertex colors. If no vertex colors are supplied the object will be rendered with a flat red fallback shader.
 |}
@@ -88,19 +88,19 @@ Renders a phong shaded object with specular highlights. In scenes without any vi
 |-
 ! Name !! Behavior
 |-
-| diffuseTexture || ''RGB'' multiplied with diffuseColor, ''A'' multiplied with (1 - transparency)
+| diffuseTexture || ''RGB'' multiplied with diffuseColor, ''A'' multiplied with opacity
 |-
 | emissiveTexture || ''RGB'' multiplied with emissiveColor, ''A'' ignored
 |-
 | specularTexture || ''RGB'' multiplied with specularColor, ''A'' ignored
 |}
 
-== Custom shaders ==
+== Custom material shaders==
 
 Registering a custom shader to the system is easy, here shown for a simple eyelight shader:
 
-<pre>
-XML3D.shaders.register("eyelight", {
+```javascript
+XML3D.materials.register("eyelight", {
 
     vertex : [
         "attribute vec3 position;",
@@ -136,7 +136,7 @@ XML3D.shaders.register("eyelight", {
         "uniform vec3 emissiveColor;",
         "uniform float shininess;",
         "uniform vec3 specularColor;",
-        "uniform float transparency;",
+        "uniform float opacity;",
         "uniform mat4 viewMatrix;",
         "uniform bool useVertexColor;",
 
@@ -146,7 +146,7 @@ XML3D.shaders.register("eyelight", {
         "varying vec3 fragVertexColor;",
 
         "void main(void) {",
-        "  if (transparency > 0.95) discard;\n",
+        "  if (opacity < 0.95) discard;\n",
         "  vec3 objDiffuse = diffuseColor;",
         "  if (useVertexColor) ",
         "     objDiffuse *= fragVertexColor;",
@@ -160,7 +160,7 @@ XML3D.shaders.register("eyelight", {
         "  float specular = pow(max(0.0, dot(normal, eyeVec)), shininess*128.0);",
 
         "  color = color + diffuse*objDiffuse + specular*specularColor;",
-        "  gl_FragColor = vec4(color, max(0.0, 1.0 - transparency));",
+        "  gl_FragColor = vec4(color, max(0.0, opacity));",
         "}"
     ].join("\n"),
 
@@ -176,7 +176,7 @@ XML3D.shaders.register("eyelight", {
         diffuseColor    : [1.0, 1.0, 1.0],
         emissiveColor   : [0.0, 0.0, 0.0],
         specularColor   : [1.0, 1.0, 1.0],
-        transparency    : 0.0,
+        opacity         : 1.0,
         shininess       : 0.5,
         ambientIntensity: 0.0,
         useVertexColor : false
@@ -185,14 +185,14 @@ XML3D.shaders.register("eyelight", {
     samplers: { // Add name of samplers the shader needs
     }
 });
-</pre>
+```
 
-Now one can refer to the new shader via the URN: <tt>urn:xml3d:shader:eyelight</tt>, e.g. like this:
+Now one can refer to the new material via the URN: <tt>urn:xml3d:material:eyelight</tt>, e.g. like this:
 
-<pre>
-  <shader id="eyelight-blue" script="urn:xml3d:shader:eyelight">
+```html
+  <material id="eyelight-blue" model="urn:xml3d:material:eyelight">
      <float3 name="diffuseColor">0 0 0.8</float3>
-  </shader>
-</pre>
+  </material>
+```
 
-The predefined shaders work the same way. For a more complex example, see the [https://github.com/xml3d/xml3d.js/blob/develop/src/renderer/shader/phong.js phong shader definition].
+The predefined materials work the same way. For a more complex example, see the [https://github.com/xml3d/xml3d.js/blob/develop/src/renderer/shader/phong.js phong shader definition].
