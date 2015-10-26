@@ -283,7 +283,9 @@ Here the final document (don't forget to place the _teapot.json_ in the same fol
         <float3 name="intensity" >1 1 1</float3>
       </light>
 
-      <view style="transform: translate3d(0, 0, 100px)"></view>
+      <transform id="cameraTransform" translation="0 0 100"></transform>
+      <view transform="#cameraTransform"></view>
+
       <group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)" >
         <mesh src="resource/teapot.json"></mesh>
       </group>
