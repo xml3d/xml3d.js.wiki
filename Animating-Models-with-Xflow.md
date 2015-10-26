@@ -83,7 +83,7 @@ Here the output of ```offsetX``` will be a single set of positions with the foll
 
 In other words, our simple plane shifted +10 units on the Z axis and +1 unit on the X axis.
 
-xml3d.js includes many operators as standard (a full list is available [here](https://github.com/xml3d/xml3d.js/wiki/Xflow-operator-list)). You can of course create your own custom operators to use, although that's beyond the scope of this tutorial.
+xml3d.js includes many operators as standard (a full list is available [here](https://github.com/xml3d/xml3d.js/wiki/Xflow-operator-list)). You can of course create your own custom operators to use, but that's beyond the scope of this tutorial.
 
 ## Combining a chain of Operators into a Dataflow
 
