@@ -21,22 +21,22 @@ After the previous tutorial our teapot scene now looks like this:
 <body>
     <xml3d>
       <!-- The surface shader of our teapot: -->
-      <shader id="orangePhong" script="urn:xml3d:shader:phong">
+      <material id="orangePhong" script="urn:xml3d:material:phong">
         <float3 name="diffuseColor">1 0.5 0</float3>
         <float name="ambientIntensity">0.5</float>
-      </shader>
+      </material>
 
       <!-- Some light source in our scene -->
-      <lightshader id="light1" script="urn:xml3d:lightshader:directional" >
+      <light id="light1" model="urn:xml3d:light:directional" >
         <float3 name="intensity">1 1 1</float3>
-      </lightshader>
-      <light shader="#light1"></light>
+      </light>
 
       <!-- Our viewpoint from where we see the 3D content -->
-      <view position="0 0 100"></view>
+      <transform id="cameraTransform" translation="0 0 100"></transform>
+      <view transform="#cameraTransform"></view>
 
       <!-- Teapot. The one and only. Also orange. -->
-      <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
+      <group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
         <mesh src="resource/teapot.json"></mesh>
       </group>
     </xml3d>
@@ -53,7 +53,7 @@ function mouseOverTeapot(event) {
 ```
 
 ```html
-<group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
+<group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
    <mesh src="resource/teapot.json" onmouseover="mouseOverTeapot(event)"></mesh>
 </group>
 ```
@@ -68,40 +68,40 @@ We now have a mouseover listener bound to our teapot mesh, but it isn't doing an
 
 ## Changing the color of an object
 
-The easiest way to change an object's color is to first create a second shader. Lets create a new green phong shader:
+The easiest way to change an object's color is to first create a second material. Lets create a new green phong material:
 
 ```html
-<shader id="greenPhong" script="urn:xml3d:shader:phong">
+<material id="greenPhong" script="urn:xml3d:material:phong">
     <float3 name="diffuseColor" >0.1 0.8 0.1</float3>
     <float name="ambientIntensity" >0.5</float>
-</shader>
+</material>
 ```
 
-The next step is to assign this green shader to our teapot object whenever the mouse pointer is over it. Lets change our _mouseOverTeapot_ function to do just that:
+The next step is to assign this green material to our teapot object whenever the mouse pointer is over it. Lets change our _mouseOverTeapot_ function to do just that:
 
 ```javascript
 function mouseOverTeapot(event) {
-   event.target.setAttribute("shader", "#greenPhong");
+   event.target.setAttribute("material", "#greenPhong");
 }
 ```
 
-That's all there is to it! You may notice we've set the _shader_ attribute of the ```<mesh>``` element here. Because this attribute appears deeper in the DOM hierarchy it will override the shader of the parent ```<group>``` element (which is still orange). 
+That's all there is to it! You may notice we've set the _material_ attribute of the ```<mesh>``` element here. Because this attribute appears deeper in the DOM hierarchy it will override the material of the parent ```<group>``` element (which is still orange). 
 
-To change back to the orange shader when the mouse leaves the teapot lets add a second listener for the _onmouseout_ event:
+To change back to the orange material when the mouse leaves the teapot lets add a second listener for the _onmouseout_ event:
 
 ```html
-<group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
+<group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
    <mesh src="resource/teapot.json" onmouseover="mouseOverTeapot(event)" onmouseout="mouseOut(event)"></mesh>
 </group>
 ```
 
 ```javascript
 function mouseOut(event) {
-   event.target.setAttribute("shader", "");
+   event.target.setAttribute("material", "");
 }
 ```
 
-By setting the ```<mesh>``` element's shader attribute back to empty string the ```<group>```'s orange shader will automatically apply again. 
+By setting the ```<mesh>``` element's material attribute back to empty string the ```<group>```'s orange material will automatically apply again. 
 
 ![Highlighting our teapot](http://xml3d.org/xml3d/tutorial/images/mouseoverlistener.gif)
 
@@ -115,7 +115,7 @@ Just for fun, we're going to add our _mousedown_ and _mouseup_ listeners to a ne
 
 ```html
 <group onmousedown="mouseDown(event)" onmouseup="mouseUp(event)">
-    <group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
+    <group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
        <mesh src="teapot.json" onmouseover="mouseOverTeapot(event)" onmouseout="mouseOut(event)"></mesh>
     </group>
 </group>
@@ -139,7 +139,7 @@ function mouseUp(event) {
 }
 ```
 
-As you can see the process is much the same as with our highlight shader. Because transformations stack the teapot will shrink when one of its parent groups (in this case the one with the _mousedown_ and _mouseup_ listeners) is given a smaller scaling. To revert it back to full size we just remove the reference to the scaling ```<transform>``` in the _mouseUp_ listener. 
+As you can see the process is much the same as with our highlight material. Because transformations stack the teapot will shrink when one of its parent groups (in this case the one with the _mousedown_ and _mouseup_ listeners) is given a smaller scaling. To revert it back to full size we just remove the reference to the scaling ```<transform>``` in the _mouseUp_ listener. 
 
 ![Scaling our teapot](http://xml3d.org/xml3d/tutorial/images/clicklistener.gif)
 
@@ -155,11 +155,11 @@ That's it for this time. The whole scene should now look like:
   <title>My very first XML3D teapot</title>
   <script type="text/javascript">
 	function mouseOverTeapot(event) {
-		event.target.setAttribute("shader", "#greenPhong");
+		event.target.setAttribute("material", "#greenPhong");
 	}
 	
 	function mouseOut(event) {
-		event.target.setAttribute("shader", "");
+		event.target.setAttribute("material", "");
 	}
 	
 	function mouseDown(event) {
@@ -174,33 +174,33 @@ That's it for this time. The whole scene should now look like:
 <body>
     <xml3d>
       <!-- The surface shader of our teapot: -->
-      <shader id="orangePhong" script="urn:xml3d:shader:phong">
+      <material id="orangePhong" model="urn:xml3d:material:phong">
         <float3 name="diffuseColor">1 0.5 0</float3>
         <float name="ambientIntensity">0.5</float>
-      </shader>
-	  <shader id="greenPhong" script="urn:xml3d:shader:phong">
+      </material>
+      <material id="greenPhong" model="urn:xml3d:material:phong">
         <float3 name="diffuseColor">0.1 0.8 0.1</float3>
         <float name="ambientIntensity">0.5</float>
-      </shader>
+      </material>
 	  
-	  <!-- A transform to scale an object down to 80% of its original size -->
-	  <transform id="scaleSmaller" scale="0.8 0.8 0.8"></transform>
+      <!-- A transform to scale an object down to 80% of its original size -->
+      <transform id="scaleSmaller" scale="0.8 0.8 0.8"></transform>
 
       <!-- Some light source in our scene -->
-      <lightshader id="light1" script="urn:xml3d:lightshader:directional">
+      <light id="light1" model="urn:xml3d:light:directional">
         <float3 name="intensity">1 1 1</float3>
-      </lightshader>
-      <light shader="#light1"></light>
+      </light>
 
       <!-- Our viewpoint from where we see the 3D content -->
-      <view position="0 0 100"></view>
+      <transform id="cameraTransform" translation="0 0 100"></transform>
+      <view transform="#cameraTransform"></view>
 
       <!-- Teapot. The one and only. Also orange, and now sometimes green! -->
       <group onmousedown="mouseDown(event)" onmouseup="mouseUp(event)">
-		<group shader="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
-		   <mesh src="teapot.json" onmouseover="mouseOverTeapot(event)" onmouseout="mouseOut(event)"></mesh>
-		</group>
-	  </group>
+	 <group material="#orangePhong" style="transform: translate3d(0px,-20px,0px)">
+		   <mesh src="teapot.json" onmouseover="mouseOverTeapot(event)" onmouseout="mouseOut(event)" </mesh>
+	 </group>
+      </group>
     </xml3d>
 </body>
 </html>
