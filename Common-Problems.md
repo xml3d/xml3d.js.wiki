@@ -33,3 +33,10 @@ Finally you could try removing the material from the model. This will cause it t
 First, make sure the model is using a shaded material such as ```urn:xml3d:material:phong``` and that the model includes surface normals. Make sure the ```ambientIntensity``` field of the material is less than 1, otherwise it will wash out the diffuse and specular shading entirely. 
 
 If the shaded surface of your model looks patchy where it should be smooth this usually points to incorrect ```normal``` values in your model data. Try exporting it again or using a different exporter/converter. 
+
+### I'm getting errors about missing content-type headers ###
+XML3D expects a valid Content-Type header for every external document that it needs to load. In some cases you may need to change your server configuration to supply the right content type for a particular file type, especially if you're using BLAST with its unique .blst extension. 
+
+Content types don't need to match the file contents exactly, for instance it's enough to use a content type of ```application/xml``` for any xml file, regardless if it's an asset or a collection of mesh data. Binary file types (including BLAST) can be sent with the generic ```application/octet-stream``` MIME type. For binary files it's important to use either a .bin, .bson or .blst extension.
+
+If you encounter this error and you're not sure what content type (if any) is being sent by your server then check the Network tab in the Chrome Developer Tools (Ctrl+Shift+J). Here you can check the Response Headers for a valid content-type.
