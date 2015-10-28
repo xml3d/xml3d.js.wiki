@@ -26,6 +26,8 @@ We also have a [Gist for xml3d.js boilerplate code](https://gist.github.com/lach
 ## Using XML3D locally
 XML3D, like all WebGL based frameworks, will not work properly when served from a filesystem! If you want to develop XML3D websites locally on your machine you should do it through a local HTTP server like [Wamp](http://www.wampserver.com/en/), [Apache](http://httpd.apache.org/) or a simple [Node.js web server](https://www.npmjs.com/package/http-server). [Python](https://www.python.org/) also includes [a simple built-in HTTP server](http://www.pythonforbeginners.com/modules-in-python/how-to-use-simplehttpserver/).
 
+Be sure your server always supplies a Content-Type header for all files that XML3D may need to load. More information can be found in the troubleshooting section [I'm getting errors about missing content-type headers](https://github.com/xml3d/xml3d.js/wiki/Common-Problems#im-getting-errors-about-missing-content-type-headers)
+
 ## Write XML3D 
 
 XML3D is an extension to **HTML**. It defines a small set of elements that allow you to add 3D content inside your web document.
