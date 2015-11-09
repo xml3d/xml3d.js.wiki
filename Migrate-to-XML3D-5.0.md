@@ -48,6 +48,9 @@ The ```<view>``` element was transformable using its ```position``` and  ```orie
    <view position="1 2 3" orientation="0 1 0 1.57"></view>
    <!-- New way -->
    <view style="transform: translate3d(1px, 2px, 3px) rotate3d(0, 1, 0, 90deg);"></view>
+   <!-- or -->
+   <transform id="viewTransform" translation="1 2 3" rotation="0 1 0 1.57"></transform>
+   <view transform="#viewTransform"></view>
 ```  
 
 ## ```<view>``` element is configurable now ##
