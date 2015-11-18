@@ -32,6 +32,7 @@ Find more detailed documentation about xml3d.js
 * [[Events]]
 * [[Options]]
 * [[Rendering Internals]]
+* [[StandardCamera (camera.js)]]
 
 ### How-Tos
 * [[Migrate to XML3D 5.0]]
