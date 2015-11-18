@@ -37,3 +37,10 @@ In addition the controller provides a few functions:
 * ```attach()``` - Re-attaches the input listeners
 
 The ```camera.js``` file also includes a ```TransformInterface```. If you want to build your own camera controller this would be a good place to start as it handles a lot of the common tasks involved in setting the transformation of the element that the camera is bound to.
+
+**NOTE:** Currently the StandardCamera doesn't support CSS transforms. If you want to set the initial position of the camera through the DOM it's best to use a ```<transform>``` element referenced from the element you're using as the camera:
+
+```html
+<transform translation="0 0 10"></transform>
+<view id="myCamera" transform="#cameraTransform"></view>
+```
