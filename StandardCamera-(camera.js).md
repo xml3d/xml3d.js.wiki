@@ -4,7 +4,7 @@ There are many kinds of camera controllers out there. Some might let you fly thr
 
 For this reason we don't consider the camera controller to be part of XML3D. The way the camera behaves is often specific to the application or scene that you're creating and so should be part of your application code. 
 
-But! We realize that in a lot of cases a simple controller that moves the camera around based on input is all that's needed, so we provide the ```XML3D.StandardCamera``` as a plugin. Simply include it in your page alongside xml3d.js and it will automatically create a camera controller for the first ```<view>``` element that it finds:
+But! We realize that in a lot of cases a simple controller that moves the camera around based on input is all that's needed, so we provide the ```XML3D.StandardCamera``` as a plugin. Simply include it in your page alongside xml3d.js and it will automatically create a camera controller for the first ```<view>``` element that it finds, or the ```<view>``` referenced in the XML3D element's ```view``` attribute:
 
 ```html
 <script type="text/javascript" src="www.xml3d.org/xml3d/scripts/xml3d.js"></script>
