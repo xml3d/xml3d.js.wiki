@@ -33,6 +33,8 @@ MeshLabFormatHandler.prototype.getAdapter = function(data, aspect, canvasId) {
    // Given the data (which may be a part of or the whole document generated in getFormatData) return a 
    // usable Adapter object that puts the data into an Xflow graph that XML3D can render
 };
+
+XML3D.resource.registerFormatHandler(new MeshLabFormatHandler());
 ```
 
 Note the 'response' parameter. As of 5.1 XML3D uses the [Fetch API](https://developer.mozilla.org/en/docs/Web/API/Fetch_API) to handle all external resource requests. Our FormatHandler will be given the raw Response object associated with these requests and the standard Fetch API rules apply (for instance the response body can only be read once unless the response is cloned before hand).
