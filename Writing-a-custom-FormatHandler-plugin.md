@@ -21,7 +21,8 @@ MeshLabFormatHandler.prototype.isFormatSupported = function (response) {
 };
 
 MeshLabFormatHandler.prototype.getFormatData = function (response) {
-   // Parse the response body and return a usable document, or throw an exception if the body can't be parsed by this FormatHandler
+   // Parse the response body and return a usable document, or throw an exception if the 
+   // body can't be understood by this FormatHandler
 };
 
 MeshLabFormatHandler.prototype.getFragmentData = function(data, fragment) {
