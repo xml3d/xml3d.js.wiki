@@ -42,6 +42,7 @@ Find more detailed documentation about xml3d.js
 ### Content
 * [[Converting models to XML3D]]
 * [[Writing a custom FormatHandler plugin]]
+* [[Adding custom headers (eg. Auth) to requests]]
 
 ## XML3D for Developers
 
