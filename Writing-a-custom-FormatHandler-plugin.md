@@ -107,3 +107,38 @@ DataNode
   |- InputNode (index) [UInt32Array]
 ``` 
 
+The nodes for this graph are exposed through the global ```Xflow``` object. The root DataNode doesn't need any special handling, in our case it only acts as a data aggregator for the child InputNodes:
+
+```javascript
+function createXflowNode(jsonData) {
+   var node = new Xflow.DataNode();
+
+   // ... add child InputNodes containing the mesh data ...
+
+   return node;
+}
+```
+
+Each InputNode consists of a name and an ```Xflow.BufferEntry```, which is a small wrapper around the actual data. For simplicity lets pretend the vertex data for the mesh's "position" attribute is located in ```jsonData.position``` as a Float32Array. To create the appropriate InputNode we would do the following:
+
+```javascript
+var positionInput = new Xflow.InputNode();
+positionInput.name = "position";
+positionInput.data = new Xflow.BufferEntry(Xflow.constants.DATA_TYPE.FLOAT3, jsonData.position);
+
+node.appendChild(positionInput);
+```
+
+The BufferEntry constructor expects a ```DATA_TYPE``` enum specifying how the data in the Float32Array should be interpreted. In this case our mesh positions are 3 component tuples (x,y,z) so we give it the ```FLOAT3``` data type.
+
+This is all the code that's needed to build the Xflow graph, the rest of the code in ```createXflowNode``` is concerned with finding and interpreting the JSON data and will differ from format to format. No matter how your data is encoded you always want to bring it into the same form: a root DataNode with named child InputNodes each containing a BufferEntry.  
+
+The very last step is perhaps the most important, we need to register our new FormatHandler with XML3D:
+
+```javascript
+// Create an instance of our MeshLabFormatHandler and register it with XML3D
+XML3D.resource.registerFormatHandler(new MeshLabFormatHandler());
+```
+
+The finished loader (including the createXflowNode bits that we've glossed over here) [can be found here.](http://xml3d.github.io/xml3d-examples/examples/meshlab/meshlab-loader.js)
+ Be sure to check the other loaders at the top of this article for more example code, and remember that you can easily use third party libraries in your loader to do the heavy lifting of parsing the data. This is done in the [stl loader](https://github.com/xml3d/xml3d-stl-plugin), for example.
