@@ -41,6 +41,7 @@ Find more detailed documentation about xml3d.js
 
 ### Content
 * [[Converting models to XML3D]]
+* [[Writing a custom FormatHandler plugin]]
 
 ## XML3D for Developers
 
