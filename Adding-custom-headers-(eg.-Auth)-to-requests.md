@@ -14,7 +14,8 @@ We can register as many handlers as we want. For every outgoing request XML3D wi
 var opt = {
   headers : {},  // Add custom HTTP headers here
   priority : 0,  // All requests are priority 0 by default, higher priorities will be requested before lower ones
-  abort : false  // true will cause this request to be aborted and a RequestAbortedException will be logged to the console
+  abort : false,  // true will cause this request to be aborted and a RequestAbortedException will be logged to the console
+  allowCaching : true // false will disable XML3D's internal document caching for this request, useful for dynamic urls
 }
 ```
 
