@@ -135,8 +135,6 @@ Lets take a look at all the code required to create a simple box blur effect in 
             "uniform vec2 canvasSize;",
             "uniform vec2 blurOffset;",
 
-            "const float blurSize = 1.0/256.0;",
-
             "void main(void) {",
             "   vec2 texcoord = (gl_FragCoord.xy / canvasSize.xy);",
             "   vec4 sum = vec4(0.0);",
