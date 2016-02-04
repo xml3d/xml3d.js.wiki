@@ -262,7 +262,7 @@ Lets take a look at all the code required to create a simple box blur effect in 
 
 // Create and activate an instance of the box blur RenderTree
     window.addEventListener("load", function() {
-        var xml3dElement = document.getElementById("myxml3delement");
+        var xml3dElement = document.getElementById("myXml3dElement");
         var renderInterface = xml3dElement.getRenderInterface();
         var boxBlurRenderTree = new BlurExampleTree(renderInterface);
         renderInterface.setRenderTree(boxBlurRenderTree);
