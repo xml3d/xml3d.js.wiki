@@ -53,6 +53,8 @@ XML3D.extend(MyRenderTree.prototype, {
    },
    render : function(scene) {
       // Any per-frame pre-rendering operations can be performed here, before any passes are rendered
+      // Remember to set all your render passes to unprocessed or they wont be drawn again!
+      this.mainRenderPass.setProcessed(false);
 
       // The base render function simply calls .render() on the mainRenderPass
       XML3D.webgl.BaseRenderTree.prototype.render.call(this, scene);
@@ -119,145 +121,152 @@ Lets take a look at all the code required to create a simple box blur effect in 
 ```js
 (function() {
 // Register the shader
-	XML3D.materials.register("box-blur-shader", {
-		vertex: [
-			"attribute vec3 position;",
+    XML3D.materials.register("box-blur-shader", {
+        vertex: [
+            "attribute vec3 position;",
 
-			"void main(void) {",
-			"   gl_Position = vec4(position, 1.0);",
-			"}"
-		].join("\n"),
+            "void main(void) {",
+            "   gl_Position = vec4(position, 1.0);",
+            "}"
+        ].join("\n"),
 
-		fragment: [
-			"uniform sampler2D sInTexture;",
-			"uniform vec2 canvasSize;",
-			"uniform vec2 blurOffset;",
+        fragment: [
+            "uniform sampler2D sInTexture;",
+            "uniform vec2 canvasSize;",
+            "uniform vec2 blurOffset;",
 
-			"const float blurSize = 1.0/512.0;",
+            "const float blurSize = 1.0/256.0;",
 
-			"void main(void) {",
-			"   vec2 texcoord = (gl_FragCoord.xy / canvasSize.xy);",
-			"   vec4 sum = vec4(0.0);",
-			"   float blurSizeY = blurOffset.y / canvasSize.y;",
-			"   float blurSizeX = blurOffset.x / canvasSize.x;",
+            "void main(void) {",
+            "   vec2 texcoord = (gl_FragCoord.xy / canvasSize.xy);",
+            "   vec4 sum = vec4(0.0);",
+            "   float blurSizeY = blurOffset.y / canvasSize.y;",
+            "   float blurSizeX = blurOffset.x / canvasSize.x;",
 
-			"   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y - 2.0*blurSizeY));",
-			"   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y - blurSizeY));",
-			"   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y + blurSizeY));",
-			"   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y + 2.0*blurSizeY));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y - 2.0*blurSizeY));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y - blurSizeY));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y + blurSizeY));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x, texcoord.y + 2.0*blurSizeY));",
 
-			"   sum += texture2D(sInTexture, vec2(texcoord.x - 2.0*blurSizeX, texcoord.y));",
-			"   sum += texture2D(sInTexture, vec2(texcoord.x - blurSizeX, texcoord.y));",
-			"   sum += texture2D(sInTexture, vec2(texcoord.x + blurSizeX, texcoord.y));",
-			"   sum += texture2D(sInTexture, vec2(texcoord.x + 2.0*blurSizeX, texcoord.y));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x - 2.0*blurSizeX, texcoord.y));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x - blurSizeX, texcoord.y));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x + blurSizeX, texcoord.y));",
+            "   sum += texture2D(sInTexture, vec2(texcoord.x + 2.0*blurSizeX, texcoord.y));",
 
-			"    gl_FragColor = sum / 8.0;",
-			"}"
-		].join("\n"),
+            "    gl_FragColor = sum / 8.0;",
+            "}"
+        ].join("\n"),
 
-		uniforms: {
-			canvasSize : [512, 512],
-			blurOffset : [1.0, 1.0]
-		},
+        uniforms: {
+            canvasSize : [512, 512],
+            blurOffset : [1.0, 1.0]
+        },
 
-		samplers: {
-			sInTexture : null
-		}
-	});
+        samplers: {
+            sInTexture : null
+        }
+    });
 
 // Define the box blur RenderPass
-	var BoxBlurPass = function (renderInterface, output, opt) {
-		XML3D.webgl.BaseRenderPass.call(this, renderInterface, output, opt);
+    var BoxBlurPass = function (renderInterface, output, opt) {
+        XML3D.webgl.BaseRenderPass.call(this, renderInterface, output, opt);
 
-		// XML3D provides a Fullscreen Quad as a helper for post processing effects
-		this.fullscreenQuad = renderInterface.createFullscreenQuad();
+        // XML3D provides a Fullscreen Quad as a helper for post processing effects
+        this.fullscreenQuad = renderInterface.createFullscreenQuad();
 
-		// The programFactory can be used to get instances of custom shaders that were registered through XML3D.materials.register
-		this.shaderProgram = renderInterface.getShaderProgram(opt.shader);
-		this.blurOffset = [1.0, 1.0];
-	};
-	XML3D.createClass(BoxBlurPass, XML3D.webgl.BaseRenderPass);
-	XML3D.extend(BoxBlurPass.prototype, {
-		render : function(scene) {
-			var gl = this.renderInterface.context.gl;
-			this.output.bind(); // Bind the output GLRenderTarget
-			this.shaderProgram.bind(); // Bind the box blur shader
+        // The programFactory can be used to get instances of custom shaders that were registered through XML3D.materials.register
+        this.shaderProgram = renderInterface.getShaderProgram(opt.shader);
+        this.blurOffset = [1.0, 1.0];
+    };
+    XML3D.createClass(BoxBlurPass, XML3D.webgl.BaseRenderPass);
+    XML3D.extend(BoxBlurPass.prototype, {
+        render : function(scene) {
+            var gl = this.renderInterface.context.gl;
+            this.output.bind(); // Bind the output GLRenderTarget
+            this.shaderProgram.bind(); // Bind the box blur shader
 
-			gl.clear(gl.COLOR_BUFFER_BIT);
-			gl.disable(gl.DEPTH_TEST);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.disable(gl.DEPTH_TEST);
 
-			// Set the uniform variables required by the shader 
-			var uniformVariables = {};
-			uniformVariables.canvasSize = [this.output.width, this.output.height];
-			uniformVariables.sInTexture = [this.inputs.sInTexture.colorTarget.handle];
-			uniformVariables.blurOffset = this.blurOffset;
-			this.shaderProgram.setSystemUniformVariables(uniformVariables.keys, uniformVariables);
+            // Set the uniform variables required by the shader 
+            var uniformVariables = {};
+            uniformVariables.canvasSize = [this.output.width, this.output.height];
+            uniformVariables.sInTexture = [this.inputs.sInTexture.colorTarget.handle];
+            uniformVariables.blurOffset = this.blurOffset;
+            this.shaderProgram.setSystemUniformVariables(Object.keys(uniformVariables), uniformVariables);
 
-			// Draw the full screen quad using the given shader program
-			this.fullscreenQuad.draw(this.program);
+            // Draw the full screen quad using the given shader program
+            this.fullscreenQuad.draw(this.shaderProgram);
 
-			// It's good practice to undo any changes you've made to the GL state after rendering
-			// failure to do so can have unintended side effects in subsequent render passes!
-			this.shaderProgram.unbind();
-			this.output.unbind();
-			gl.enable(gl.DEPTH_TEST);
+            // It's good practice to undo any changes you've made to the GL state after rendering
+            // failure to do so can have unintended side effects in subsequent render passes!
+            this.shaderProgram.unbind();
+            this.output.unbind();
+            gl.enable(gl.DEPTH_TEST);
+        },
+		
+		setProcessed : function(processed) {
+			this.processed = processed;
+			this.prePasses[0].processed = processed;
 		}
-	});
+    });
 
 
 // Define the RenderTree
-	var BlurExampleTree = function(renderInterface) {
-		XML3D.webgl.BaseRenderTree.call(this, renderInterface);
-		// Intialization code (eg. building render targets, render passes, etc.) goes here
-		this.createRenderPasses();
-	};
-	XML3D.createClass(BlurExampleTree, XML3D.webgl.BaseRenderTree);
-	XML3D.extend(BlurExampleTree.prototype, {
-		createRenderPasses : function() {
-			var context = this.renderInterface.context;
+    var BlurExampleTree = function(renderInterface) {
+        XML3D.webgl.BaseRenderTree.call(this, renderInterface);
+        // Intialization code (eg. building render targets, render passes, etc.) goes here
+        this.createRenderPasses();
+    };
+    XML3D.createClass(BlurExampleTree, XML3D.webgl.BaseRenderTree);
+    XML3D.extend(BlurExampleTree.prototype, {
+        createRenderPasses : function() {
+            var context = this.renderInterface.context;
 
-			// Create the Framebuffer that we'll need to draw the blur effect
-			var backBuffer = this.renderInterface.createRenderTarget({
-				width: context.canvasTarget.width,
-				height: context.canvasTarget.height,
-				colorFormat: context.gl.RGBA,
-				depthFormat: null, //Blurring doesn't require a depth buffer
-				stencilFormat: null
-			});
+            // Create the Framebuffer that we'll need to draw the blur effect
+            var backBuffer = this.renderInterface.createRenderTarget({
+                width: context.canvasTarget.width,
+                height: context.canvasTarget.height,
+                colorFormat: context.gl.RGBA,
+                depthFormat: context.gl.DEPTH_COMPONENT16,
+				depthAsRenderbuffer: true,
+                stencilFormat: null
+            });
 
-			// Create an instance of the standard scene render pass that XML3D uses to draw all the objects
-			// In this case we draw them to an offscreen buffer to be used as input for the blur pass
-			var drawObjectsPass = this.renderInterface.createSceneRenderPass(/*enableSSAO:*/ false, backBuffer);
-			var opts = {
-				inputs : { 'sInTexture' : backBuffer },
-				shader : "horizontal-blur-shader",
-				id	   : "horizontalBlur"
-			};
+            // Create an instance of the standard scene render pass that XML3D uses to draw all the objects
+            // In this case we draw them to an offscreen buffer to be used as input for the blur pass
+            var drawObjectsPass = this.renderInterface.createSceneRenderPass(backBuffer);
+            var opts = {
+                inputs : { 'sInTexture' : backBuffer },
+                shader : "box-blur-shader",
+                id     : "boxblur"
+            };
 
-			// canvasTarget is always available and draws to the screen
-			var boxBlurPass = new BoxBlurPass(this.renderInterface, context.canvasTarget, opts);
+            // canvasTarget is always available and draws to the screen
+            var boxBlurPass = new BoxBlurPass(this.renderInterface, context.canvasTarget, opts);
 
-			// Add the regular scene drawing pass as a pre-pass to our box blur
-			boxBlurPass.addPrePass(drawObjectsPass);
+            // Add the regular scene drawing pass as a pre-pass to our box blur
+            boxBlurPass.addPrePass(drawObjectsPass);
 
-			// mainRenderPass is required and should always be the final render pass that draws to the screen, in this case our box blur pass
-			this.mainRenderPass = boxBlurPass;
-		},
+            // mainRenderPass is required and should always be the final render pass that draws to the screen, in this case our box blur pass
+            this.mainRenderPass = boxBlurPass;
+        },
 
-		// Since we don't need to do anything special here this render function could be left out, but we include it
-		// for completeness
-		render : function(scene) {
-			XML3D.webgl.BaseRenderTree.prototype.render.call(this, scene);
-		}
-	});
+        // Since we don't need to do anything special here this render function could be left out, but we include it
+        // for completeness
+        render : function(scene) {
+			this.mainRenderPass.setProcessed(false);
+            XML3D.webgl.BaseRenderTree.prototype.render.call(this, scene);
+        }
+    });
 
 // Create and activate an instance of the box blur RenderTree
-	window.addEventListener("load", function() {
-		var xml3dElement = document.getElementById("myXml3dElement");
-		var renderInterface = xml3dElement.getRenderInterface();
-		var boxBlurRenderTree = new BlurExampleTree(renderInterface);
-		renderInterface.setRenderTree(boxBlurRenderTree);
-	});
+    window.addEventListener("load", function() {
+        var xml3dElement = document.getElementById("myxml3delement");
+        var renderInterface = xml3dElement.getRenderInterface();
+        var boxBlurRenderTree = new BlurExampleTree(renderInterface);
+        renderInterface.setRenderTree(boxBlurRenderTree);
+    });
 
 })();
 ```
