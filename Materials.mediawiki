@@ -195,4 +195,4 @@ Now one can refer to the new material via the URN: <tt>urn:xml3d:material:eyelig
   </material>
 ```
 
-The predefined materials work the same way. For a more complex example, see the [https://github.com/xml3d/xml3d.js/blob/develop/src/renderer/shader/phong.js phong shader definition].
+The predefined materials work the same way. For a more complex example, see the [https://github.com/xml3d/xml3d.js/blob/master/src/renderer/webgl/materials/urn/phong.js phong shader definition].
