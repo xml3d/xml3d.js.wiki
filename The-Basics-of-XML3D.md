@@ -106,15 +106,24 @@ Now we get this:
 Now we start to recognize our teapot, but it's still a bit high up, not quite inside the center.
 We could simply move the viewpoint up a bit again, however, thanks to relativity there is a second option: Let's move the mesh instead.
 
-In order to move the mesh we first have to wrap it inside a ```<group>``` element. The group element can enclose multiple ```<mesh>``` and other ```<group>``` elements and _transform_ all of it's content.
+In order to move the mesh we can either add a transformation to it directly or put it inside a ```<group>``` element with a transformation. The group element can enclose multiple ```<mesh>``` and other ```<group>``` elements and _transform_ all of it's content.
 
 To declare the transformation we can simply use  __CSS 3D Transformations__ as we did above :
 
 ```html
 <xml3d>
   <view style="transform: translate3d(0, 0, 100px)"></view>
-  <group  style="transform: translate3d(0px, -20px, 0px)" >
-    <mesh src="resource/teapot.json"></mesh>
+  <mesh src="resource/teapot.json" style="transform: translate3d(0px, -20px, 0px)"></mesh>
+</xml3d>
+```
+
+Or alternatively, with a `<group>` element:
+
+```html
+<xml3d>
+  <view style="transform: translate3d(0, 0, 100px)"></view>
+  <group style="transform: translate3d(0px, -20px, 0px)">
+     <mesh src="resource/teapot.json"></mesh>
   </group>
 </xml3d>
 ```
@@ -147,9 +156,9 @@ We don't use any more attributes to further configure our ```<material>```. Inst
 We added a ValueElement of type _float3_ (reads: 3 floating point numbers) with name _diffuseColor_ and values 1, 0.5, and 0. The ```<material>``` will evaluate the input provided by it's child ValueElements to shade as requested. Each float value is used as a color component of an RGB color. The names of these elements are important as they must match up with what the material shader requires as input.
 
 The ```<material>``` element is a generic __DataContainer__, just like several other XML3D elements.
-To understand why we choose this rather elaborate way of configuring your element, hava a look at [[Generic Data in XML3D]].
+This is a very powerful concept that allows all kinds of nifty data processing, but we'll save that for a later tutorial.
 
-Now we have our new material! All that remains is connecting it with our ```<mesh>```.
+For now we have our new material! All that remains is connecting it with our ```<mesh>```.
 We do this using the _material_ attribute of the ```<group>```:
 
 ```html
@@ -165,7 +174,7 @@ We do this using the _material_ attribute of the ```<group>```:
 </xml3d>
 ```
 
-Note the __#__ sign before _orange_: This is the syntax to refer an  __element of the same document__ via document id. Note that XML3D also allows us to refer materials from external files e.g. ```material="materials.xml#wood"```.
+Note the __#__ sign before _orange_: This is the syntax to refer an  __element of the same document__ via document id. Note that XML3D also allows us to refer materials from external files e.g. ```material="materials.xml#wood"```. And as with the transformation we could also reference the material directly from the `<mesh>` element instead.
 
 Now we've finally got our newly shaded, orange teapot:
 
@@ -220,7 +229,7 @@ To add a light source we use the ```<light>``` element. Much like the ```<materi
 ```
 
 The ```<light>``` is similar to ```<material>``` in that it also accepts a model (here referring to a urn) and is itself a generic DataContainer.
-For directional lightsources, we can specify an intensity value with a ```<float3>``` (each float is the intensity of a channel from an RGB color).
+For directional light sources we can specify an intensity value with a ```<float3>``` (each float is the intensity of a channel from an RGB color).
 
 The final scene looks like this:
 
