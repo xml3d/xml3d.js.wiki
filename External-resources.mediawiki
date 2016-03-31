@@ -194,7 +194,7 @@ Any resource inside the XML3D scene graph that is referred via document id can b
 
 XML3D Code (Inline):
 ```xml
-<material id="blueShader" script="urn:xml3d:material:phong">
+<material id="blueShader" model="urn:xml3d:material:phong">
     <float name="ambientIntensity">0.5</float>
     <float3 name="diffuseColor">0 0 1</float3>
     <float3 name="specularColor">0.5 0.5 0.5</float3>
@@ -222,7 +222,7 @@ File '''external.xml''':
 <?xml version="1.0" encoding="UTF-8"?>
 <xml3d xmlns="http://www.w3.org/1999/xhtml">
 
-    <material id="blueShader" script="urn:xml3d:material:phong">
+    <material id="blueShader" model="urn:xml3d:material:phong">
         <float name="ambientIntensity">0.5</float>
         <float3 name="diffuseColor">0 0 1</float3>
         <float3 name="specularColor">0.5 0.5 0.5</float3>
