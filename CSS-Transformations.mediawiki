@@ -1,9 +1,8 @@
-Starting with version 4.3, xml3d.js adds first experimental support for CSS transformations.
+Starting with version 4.3 xml3d.js includes support for CSS transformations.
 
 CSS transformations currently have following limitations:
-* CSS transformations can only be assigned via the '''style''' attribute, global css assignments are not supported
-* CSS transformations can only be assigned to <code><group></code> nodes
-* The camera controller won't work on nodes that use css transformations
+* CSS transformations can only be assigned via the '''style''' attribute, global CSS assignments are not supported
+* The camera controller won't work properly on nodes that use CSS transformations
 * CSS transformations are only parsed from the 'transform' property without any browser prefix (e.g. '-mox-transform')
 * When defining translations, make sure to use appropriate units. The default unit is '''px'''
 
@@ -12,9 +11,9 @@ CSS transformations currently have following limitations:
 === Example ===
 
 Old transform style:
-```xml
+```html
 <transform id="xfm" rotation="0 0 1 0.5" scale="1 2 3" 
-  translation="4 5 6" center="0 0 5" scaleOrientation="0 0 1 0.785398163" />
+  translation="4 5 6" center="0 0 5" scaleOrientation="0 0 1 0.785398163"></transform>
 
 <group transform="#xfm" >
    ...
@@ -23,10 +22,21 @@ Old transform style:
 
 Equivalent with css transforms:
 
-```xml
+```html
 <group style="transform: translate3d(4px, 5px, 6px) translate3d(0px, 0px, 5px) 
-  rotate3d(0, 0, 1, 0.5rad) rotate3d(0, 0, 1, 45deg) scale(1,2,3) 
+  rotate3d(0, 0, 1, 0.5rad) rotate3d(0, 0, 1, 45deg) scale3d(1,2,3) 
   rotate3d(0, 0, 1, -45deg) translate3d(0px, 0px, -5px)" >
   ...
 </group>
 ```
+
+=== CSS Transitions ===
+
+Starting with v5.2 XML3D includes some basic support for CSS transitions on the `transform` property. This can be used to animate transformations purely through CSS. For example, the following CSS smoothly moves the mesh from left to right over a 3 second period:
+
+```html
+// Move the mesh 600 units to the right over a 3 second period
+<mesh src="myMesh.xml" style="transform: translate3d(600px, 0, 0); transition: transform 3000ms ease;"></mesh>
+```
+
+This is great but keep in mind that transition support is still experimental. Because CSS doesn't include any form of change notification system XML3D is forced to detect transitions and poll the changes manually over the duration of the animation. For now using lots of transitions simultaneously should be avoided, as should changing a transition while it's already running. 
