@@ -52,7 +52,7 @@ You find documentation of the code when **browsing the files in GitHub**.
 
 A good starting point is found in the [Documentation Section of the root README.md](https://github.com/xml3d/xml3d.js/tree/develop#documentation)
 
-Additionally, XML3D 5.0 introduced a new [specification and API document](http://xml3d.org/spec).
+Additionally, XML3D 5.0 introduced a new [specification and API document](http://xml3d.org/xml3d/specification/latest).
 
 ### Development Process
 
