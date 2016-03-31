@@ -29,6 +29,11 @@ Alternatively, global options can be set via query string of the URL. Then the o
 | exception, error, warning, info, debug
 | Configure the verbosity of the console logger
 |-
+| resource-crossorigin-attribute
+| anonymous
+| anonymous, use-credentials
+| The value attached to the crossorigin field of all img and video elements fetched by XML3D
+|-
 | renderer-frustumculling
 | true
 | true, false
@@ -58,6 +63,11 @@ Alternatively, global options can be set via query string of the URL. Then the o
 | false
 | true, false
 | Setting this true will force the renderer to draw new frames at a continuous 30 fps. If false a new frame will only be drawn when something has changed.
+|- 
+| renderer-ssao
+| false
+| true, false
+| Experimental Screen Space Ambient Occlusion effect. Usually requires tinkering with the rest of the renderer-ssao parameters on a per-scene basis to get a decent result.
 |- 
 |}
 === Per-element options ===
