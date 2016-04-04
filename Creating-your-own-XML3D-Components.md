@@ -1,3 +1,5 @@
+### WIP ###
+
 XML3D 5.2 adds a new feature based on concept of [web components](http://webcomponents.org/) which we're calling XML3D components. Before we get into the details lets look at a quick use case.
 
 ### Use case: Bounding Box ###
