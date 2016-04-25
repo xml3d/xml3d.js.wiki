@@ -28,6 +28,7 @@ Find more detailed documentation about xml3d.js
 * [[Xflow]]
 * [[Lights]]
 * [[Materials]]
+* [[Materials: GL state changes]]
 * [[Textures]]
 * [[Events]]
 * [[Options]]
