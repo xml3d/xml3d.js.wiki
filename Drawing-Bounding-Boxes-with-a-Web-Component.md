@@ -30,7 +30,7 @@ Now lets add the XML3D elements to draw the bounding box:
    </material>
 
    <mesh type="lines" material="#bboxMaterial">
-      <data compute="position = bbox.createPositionsFromBBox(bbox)">
+      <data compute="position = bbox.genLinesFromBBox(bbox)">
          <float3 name="bbox">0 0 0 0 0 0</float3>
       </data>
    </mesh>
@@ -132,6 +132,7 @@ Finally all that preparation is done and we're ready to create our very own `<xm
   <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/xml3d.js"></script>
   <script type="text/javascript" src="http://www.xml3d.org/xml3d/script/tools/camera.js"></script>
 
+  <script type="text/javascript" src="genLinesFromBBox.js"></script>
   <script type="text/javascript" src="boundingbox-component.js"></script>
 
   <script type="text/javascript">
@@ -166,6 +167,6 @@ Finally all that preparation is done and we're ready to create our very own `<xm
 </html>
 ```
 
-We've included the `boundingbox-component.js` file that we created earlier with our custom element prototype. This loads and registers the component with XML3D. We then wait on the Promise that we exported to `window` earlier which resolves when the component is ready to be used. 
+We've included the custom Xflow operator and the `boundingbox-component.js` file that we created earlier with our custom element prototype. This loads and registers the component with XML3D. We then wait on the Promise that we exported to `window` earlier which resolves when the component is ready to be used. 
 
 Once the Promise resolves we create an instance of our component using the standard `document.createElement` function and append it to the `<xml3d>` element. Then we use the `showBBoxFor` function on our element to show the bounding box of the first (and only) `<mesh>` element in the scene.
