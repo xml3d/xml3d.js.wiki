@@ -171,4 +171,11 @@ In the example you might have noticed the template for the bounding box element 
 </template>
 ```
 
-Any time the attribute changes XML3D automatically carries that change over into the Xflow element for you. Note that the value in the attribute is carried over as-is, so it needs to be in the right format to be used in Xflow (generally that means space separated and with the correct number of values). 
+Any time the attribute changes XML3D automatically carries that change over into the Xflow element for you. In this case the color of the bounding box can be changed simply by changing the `color` attribute of any instance:
+
+```html
+<!-- Make the bounding box red -->
+<xml3d-boundingbox color="1 0 0"></xml3d-boundingbox>
+```
+
+Note that the value in the attribute is carried over as-is, so it needs to be in the right format to be used in Xflow (generally that means space separated and with the correct number of values). 
