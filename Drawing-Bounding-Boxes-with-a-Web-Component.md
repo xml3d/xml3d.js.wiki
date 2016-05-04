@@ -146,9 +146,9 @@ window.componentReady.then(function() {
    var bboxElement = document.createElement("xml3d-boundingbox");
    document.querySelector("xml3d").appendChild(bboxElement);
 
-   // When a teapot is clicked, use it as the target for our boundingbox element
+   // Add a click listener to the group surrounding the teapots
    document.querySelector("#teapotGroup").addEventListener("click", function(evt) {
-      // Set the target of the boundingbox web component to the target of the click event
+      // Set the target of the boundingbox web component to the clicked teapot
       document.querySelector("xml3d-boundingbox").showBBoxFor(evt.target);
    });
 });
