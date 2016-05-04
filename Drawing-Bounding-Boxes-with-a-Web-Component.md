@@ -157,3 +157,18 @@ window.componentReady.then(function() {
 Once the Promise resolves we create an instance of our component using the standard `document.createElement` function and append it to the `<xml3d>` element. Then we use the `showBBoxFor` function on our element to show the bounding box of a teapot mesh whenever one is clicked.
 
 You can find the full source code to the final scene in our [examples GitHub repository](https://github.com/xml3d/xml3d-examples/tree/master/examples/bboxcomp).
+
+## Extra credit
+
+In the example you might have noticed the template for the bounding box element has one more attribute: `color`. XML3D provides a built-in way of linking attributes to Xflow inputs. What that means is you can define an attribute on your template, then use the value of that attribute inside any Xflow value element (like `<float3>`) using handlebar notation:
+
+```html
+<template name="xml3d-boundingbox" target="" color="0.2 0.5 1.0">
+    <material id="bboxMaterial" model="urn:xml3d:material:flat">
+        <float3 name="diffuseColor">{{color}}</float3>
+    </material>
+    ...
+</template>
+```
+
+Any time the attribute changes XML3D automatically carries that change over into the Xflow element for you. Note that the value in the attribute is carried over as-is, so it needs to be in the right format to be used in Xflow (generally that means space separated and with the correct number of values). 
