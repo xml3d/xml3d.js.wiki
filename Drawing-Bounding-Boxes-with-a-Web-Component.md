@@ -141,7 +141,7 @@ Finally all that preparation is done and we're ready to create our very own `<xm
 We've included the custom Xflow operator and the `boundingbox-component.js` file that we created earlier with our custom element prototype. This loads and registers the component with XML3D. We then wait on the Promise that we exported to `window` earlier which resolves when the component is ready to be used:
 
 ```javascript
-Promise.all(window.componentReady).then(function() {
+window.componentReady.then(function() {
    // Create an instance of the <xml3d-boundingbox> element
    var bboxElement = document.createElement("xml3d-boundingbox");
    document.querySelector("xml3d").appendChild(bboxElement);
