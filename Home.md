@@ -14,6 +14,7 @@ Welcome to the xml3d.js wiki!
 * [[Adding Interactivity With Event Listeners]]
 * [[Using Assets and Models]]
 * [[Animating Models with Xflow]]
+* [Creating a Web Component](https://github.com/xml3d/xml3d.js/wiki/Drawing-Bounding-Boxes-with-a-Web-Component)
 
 ### Troubleshooting
 * [[Common Problems]]
