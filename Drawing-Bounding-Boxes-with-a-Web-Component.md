@@ -9,6 +9,8 @@ In this tutorial we'll use the Web Component support added in XML3D 5.2 to creat
 
 Before we begin you may want to familiarize yourself with [Web Components](http://webcomponents.org/) and how they work. Also, some browsers don't support web components yet so you may need to use a [polyfill](http://webcomponents.org/polyfills/) alongside xml3d.js to provide the missing functionality!
 
+Note: This tutorial more or less replicates the component used in the [XML3D Bounding Box example](https://xml3d.github.io/xml3d-examples/examples/bboxcomp/index.html), so check that out for an idea of where we're going with this tutorial.
+
 ## Creating the HTML Template
 
 The first step in creating a web component is to craft an HTML `<template>`. The body of this template is what will be created inside the Shadow DOM of every instance of our custom element. In our case we'll need some XML3D elements in here that turn the bounding box of an object into an actual box of lines to be drawn by XML3D. Lets start with the template element itself:
